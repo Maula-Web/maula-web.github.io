@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T02:47:38.815Z",
+  "updatedAt": "2026-11-29T03:21:40.035Z",
   "available": false,
   "matchCountWithTarget": 0,
   "isMidweek": true,
@@ -40,8 +40,8 @@
       "comment": "Nunca se han cruzado en la Copa del Rey. Albacete y Las Palmas se citan este martes en el Carlos Belmonte, en la segunda ronda, con el pase a dieciseisavos en juego. A los de Joseba Etxeberria, metidos en la zona baja de LaLiga Hypermotion, el torneo les da una ocasión para recobrar el pulso. En su estreno se impusieron con autoridad al Calvo Sotelo (3-0). Más trabajo le costó avanzar al cuadro de Albert Sánchez, que necesitó la prórroga para tumbar a la RSD Alcalá (3-1). Los canarios parten con ventaja por su plaza en la zona media-alta de Segunda, pero los manchegos cuentan con el empuje de su grada para discutir el pronóstico en un cruce entre dos equipos de la misma categoría.",
       "percentages": {
         "quinielista": {
-          "1": 33,
-          "2": 34,
+          "1": 32,
+          "2": 35,
           "X": 33
         },
         "lae": null,
@@ -151,9 +151,9 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 35,
+          "1": 36,
           "2": 32,
-          "X": 33
+          "X": 32
         },
         "lae": null,
         "real": {
@@ -312,8 +312,8 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 2,
-          "2": 98,
+          "1": 1,
+          "2": 99,
           "X": 0
         },
         "lae": null,
@@ -343,7 +343,7 @@
         "real": {
           "1": 11,
           "2": 27,
-          "X": 25
+          "X": 24
         }
       },
       "recommended": null
