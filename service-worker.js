@@ -5,7 +5,7 @@
  * 1. App Shell Pre-caching & Offline Fallback (PWA)
  * 2. Firebase Cloud Messaging (FCM) Compat en segundo plano
  * 3. W3C Web Push Protocol (Apple APNs en iOS 16.4+ y Google FCM en Android)
- * Versión de caché: maulas-pwa-v2.60
+ * Versión de caché: maulas-pwa-v2.61
  * =========================================================================
  */
 
@@ -60,7 +60,7 @@ try {
     console.warn('[service-worker.js] Aviso cargando Firebase Messaging en SW:', e);
 }
 
-const CACHE_NAME = 'maulas-pwa-v2.60';
+const CACHE_NAME = 'maulas-pwa-v2.61';
 
 // Recursos críticos para precachear (App Shell completo)
 const CORE_ASSETS = [
@@ -205,6 +205,8 @@ self.addEventListener('fetch', (event) => {
         url.pathname.includes('jornadas_2.js') ||
         url.pathname.includes('pronosticos.js') ||
         url.pathname.includes('quiniela-service.js') ||
+        url.pathname.includes('dashboard_2.js') ||
+        url.pathname.includes('teletipo.js') ||
         url.pathname.includes('datos_auxiliares/')
     ) {
         event.respondWith(

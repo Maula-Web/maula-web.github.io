@@ -1900,10 +1900,10 @@ class Dashboard2AppController {
         // ANUNCIOS DE NOVEDADES DE LA WEB (Vigencia máxima estricta: 5 días)
         const webNews = [
             {
-                id: 'ayuda-sellado-marcas-20261105',
-                createdAt: 1793898975000, // 2026-11-05T18:16:15+01:00
-                text: '📌 <strong class="text-cyan-400">Novedad en Ayuda de Sellado:</strong> Los boletos de ayuda (físico y web oficial) muestran ahora marcadas con X las casillas exactas de la quiniela de dobles de la semana.',
-                action: 'sellador'
+                id: 'aviso-columnas-duplicadas-20261130',
+                createdAt: Date.UTC(2026, 10, 30, 17, 51, 30), // 2026-11-30T18:51:30+01:00 (caduca a los 5 días)
+                text: '⚠️ <strong class="text-amber-300">Novedad en Pronósticos:</strong> Nuevo detector de columnas duplicadas (P1–P14) frente al resto de socios y a las 16 columnas de dobles para optimizar nuestras jugadas.',
+                url: 'pronosticos_2.html'
             }
         ];
         let seenMap = {};
@@ -1914,7 +1914,7 @@ class Dashboard2AppController {
             const ageFromCreated = now >= n.createdAt ? (now - n.createdAt) : 0;
             const ageFromSeen = now >= seenMap[n.id] ? (now - seenMap[n.id]) : 0;
             if (ageFromCreated <= MAX_ANUNCIO_AGE_MS && ageFromSeen <= MAX_ANUNCIO_AGE_MS) {
-                items.push({ text: n.text, action: n.action });
+                items.push({ text: n.text, action: n.action, url: n.url });
             }
         });
         if (seenDirty) {
@@ -2019,12 +2019,6 @@ class Dashboard2AppController {
 
         // 15. Próxima Cena de la Peña
         items.push({ text: `🍽️ <strong class="text-amber-300">Cenas de la Peña:</strong> 1ª Vuelta el Vie 29 Ene 2027 • Fin de Temporada el Vie 04 Jun 2027.`, action: 'cenas' });
-
-        // 16. NOVEDAD WEB: Actualización de mecánicas de Maula Hero
-        items.push({
-            text: `💰 <strong class="text-emerald-400">Novedad en Bote:</strong> Entrada anticipada de jornadas selladas con coste de sellado y cuotas, activando penalizaciones con el 1º partido.`,
-            url: 'bote_2.html'
-        });
 
         // Asegurar que siempre hay un mínimo de elementos para rotación continua
         while (items.length < 15) {

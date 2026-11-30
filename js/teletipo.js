@@ -311,9 +311,9 @@
             // ANUNCIOS DE NOVEDADES DE LA WEB (Vigencia máxima estricta: 5 días)
             const webNews = [
                 {
-                    id: 'ayuda-sellado-marcas-20261105',
-                    createdAt: 1793898975000, // 2026-11-05T18:16:15+01:00
-                    text: '📌 <strong class="text-cyan-400">Novedad en Ayuda de Sellado:</strong> Los boletos de ayuda (físico y web oficial) muestran ahora marcadas con X las casillas exactas de la quiniela de dobles de la semana.',
+                    id: 'aviso-columnas-duplicadas-20261130',
+                    createdAt: Date.UTC(2026, 10, 30, 17, 51, 30), // 2026-11-30T18:51:30+01:00 (caduca a los 5 días)
+                    text: '⚠️ <strong class="text-amber-300">Novedad en Pronósticos:</strong> Nuevo detector de columnas duplicadas (P1–P14) frente al resto de socios y a las 16 columnas de dobles para optimizar nuestras jugadas.',
                     url: 'pronosticos_2.html'
                 }
             ];

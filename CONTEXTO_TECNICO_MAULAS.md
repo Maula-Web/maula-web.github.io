@@ -1853,6 +1853,7 @@ Se eliminaron los umbrales variables y se homogeneizó en toda la plataforma la 
   - `refreshJornadaForecastsFromCloud(jornadaId)`: Sincroniza en tiempo real desde Firestore (`pronosticos` y `pronosticos_extra` filtrados por `jId`) justo antes de validar para evitar condiciones de carrera entre dispositivos.
   - `findDuplicateColumnConflicts(params)`: Detecta colisiones en `saveForecast()` (frente a otros socios y a las 16 columnas de dobles si ya están hechas) y en `saveDoubles()` (comparando sus 16 columnas frente a todos los pronósticos individuales ya registrados, incluido el boleto individual del propio autor de dobles si ya lo rellenó).
   - `confirmDuplicateColumnModal(conflicts, mode, jornada)`: Renderiza el modal interactivo `#maulas-duplicate-warning-modal` con desglose visual de los 14 signos coincidentes (`1`/`X`/`2`) y soporte completo para **Modo Oscuro** (`css/styles.css`) y **Modo Claro** (`css/light-theme.css`).
+  - **Anuncio en Teletipo (`js/teletipo.js`, `js/dashboard_2.js`)**: Publicado aviso autorizado `aviso-columnas-duplicadas-20261130` con caducidad automática estricta a los 5 días (`MAX_ANUNCIO_AGE_MS`).
 
 ---
 
