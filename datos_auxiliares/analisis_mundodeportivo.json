@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T03:49:29.196Z",
+  "updatedAt": "2026-11-30T04:56:01.556Z",
   "available": false,
   "matchCountWithTarget": 0,
   "isMidweek": true,
@@ -254,8 +254,8 @@
         "lae": null,
         "real": {
           "1": 13,
-          "2": 68,
-          "X": 19
+          "2": 67,
+          "X": 20
         }
       },
       "recommended": "X2"
