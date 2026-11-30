@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T03:21:40.035Z",
+  "updatedAt": "2026-11-30T03:07:57.437Z",
   "available": false,
   "matchCountWithTarget": 0,
   "isMidweek": true,
@@ -17,15 +17,15 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 1,
-          "2": 51,
-          "X": 48
+          "1": 13,
+          "2": 58,
+          "X": 29
         },
         "lae": null,
         "real": {
           "1": 16,
-          "2": 66,
-          "X": 18
+          "2": 65,
+          "X": 19
         }
       },
       "recommended": "2"
@@ -40,15 +40,15 @@
       "comment": "Nunca se han cruzado en la Copa del Rey. Albacete y Las Palmas se citan este martes en el Carlos Belmonte, en la segunda ronda, con el pase a dieciseisavos en juego. A los de Joseba Etxeberria, metidos en la zona baja de LaLiga Hypermotion, el torneo les da una ocasión para recobrar el pulso. En su estreno se impusieron con autoridad al Calvo Sotelo (3-0). Más trabajo le costó avanzar al cuadro de Albert Sánchez, que necesitó la prórroga para tumbar a la RSD Alcalá (3-1). Los canarios parten con ventaja por su plaza en la zona media-alta de Segunda, pero los manchegos cuentan con el empuje de su grada para discutir el pronóstico en un cruce entre dos equipos de la misma categoría.",
       "percentages": {
         "quinielista": {
-          "1": 32,
-          "2": 35,
-          "X": 33
+          "1": 39,
+          "2": 37,
+          "X": 24
         },
         "lae": null,
         "real": {
-          "1": 44,
-          "2": 26,
-          "X": 30
+          "1": 40,
+          "2": 32,
+          "X": 28
         }
       },
       "recommended": "1X2"
@@ -63,15 +63,15 @@
       "comment": "El conjunto de Íñigo Vélez recibe este martes al de Martín Anselmi en el Cartagonova. Los albinegros, quintos en su grupo de Primera Federación y en zona de playoff de ascenso, llegan tras superar en la prórroga a la Deportiva Minera (1-2) y sueñan con dar la sorpresa ante un rival de Primera División. Los franjiverdes, por su parte, luchan por evitar el descenso a Segunda y afrontan el duelo con la necesidad de conseguir la victoria. Será el primer cruce entre ambos en esta competición tras muchos años. El equipo ilicitano eliminó en primera ronda a la UD Pinatar (1-3) y parte con mayor favoritismo por su categoría, pero el Cartagonova puede ser un escenario incómodo.",
       "percentages": {
         "quinielista": {
-          "1": 1,
-          "2": 98,
-          "X": 1
+          "1": 15,
+          "2": 74,
+          "X": 11
         },
         "lae": null,
         "real": {
-          "1": 20,
-          "2": 55,
-          "X": 25
+          "1": 26,
+          "2": 48,
+          "X": 26
         }
       },
       "recommended": "X2"
@@ -85,12 +85,16 @@
       "schedule": "MARTES, 21:00",
       "comment": "Al Extremadura le interesa que el marcador siga apretado cuando empiecen a pesar las piernas. El Betis llega al Francisco de la Hera con poco descanso y el aviso del Navalcarnero, que le llevó a la prórroga antes de caer por 3-2. En Almendralejo, el calendario ofrece al equipo de Primera Federación una baza en su primer cruce copero con los sevillanos. Los locales, en la mitad de la tabla de su grupo, saben lo que cuesta sacar adelante una eliminatoria larga. Se ganaron el sitio en la segunda ronda con un 2-4 ante el Don Benito tras 120 minutos. Cuartos en LaLiga EA Sports y en liza por Europa, los verdiblancos son favoritos y tienen un incentivo para golpear pronto y evitar otro examen de resistencia.",
       "percentages": {
-        "quinielista": null,
+        "quinielista": {
+          "1": 4,
+          "2": 91,
+          "X": 5
+        },
         "lae": null,
         "real": {
-          "1": 15,
-          "2": 64,
-          "X": 21
+          "1": 12,
+          "2": 70,
+          "X": 18
         }
       },
       "recommended": "2"
@@ -105,14 +109,14 @@
       "comment": "Ocho cruces en Primera y ninguno en la Copa del Rey. Numancia y Athletic abren un capítulo distinto en Los Pajaritos, donde el Oviedo ya comprobó cuánto cuesta apear a los sorianos. Los ´rojillos´ salieron vivos de un 3-3 y se llevaron la tanda de penaltis. Ahora quieren trasladar al torneo del KO el pulso que les mantiene arriba en su grupo de Segunda Federación. Enfrente, un equipo bilbaíno que aspira a Europa en la máxima categoría y luce veinticuatro títulos en esta competición. El equipo que dirige Edin Terzic tiene a favor la diferencia de categoría, pero harían bien en resolver cuanto antes. Si el marcador sigue abierto en los últimos minutos, puede pasar de todo.",
       "percentages": {
         "quinielista": {
-          "1": 30,
-          "2": 40,
-          "X": 30
+          "1": 13,
+          "2": 75,
+          "X": 12
         },
         "lae": null,
         "real": {
-          "1": 15,
-          "2": 68,
+          "1": 12,
+          "2": 71,
           "X": 17
         }
       },
@@ -125,21 +129,21 @@
       "homeRank": "",
       "awayRank": "",
       "schedule": "MIÉRCOLES, 20:00",
-      "comment": "",
+      "comment": "Anduva será el gran aliado del Mirandés en su empeño por superar esta ronda. El conjunto de Miranda de Ebro, décimo en la tercera categoría del fútbol español, ya sorteó el obstáculo anterior ante el Atlético Tordesillas, de Segunda Federación, con un 3-4 a su favor. Ahora el listón sube: el rival es un Leganés de la división de plata que no atraviesa un buen curso y ocupa el decimosexto lugar en LaLiga Hypermotion, aunque ha sacado siete de los últimos nueve puntos. Como precedente, el año pasado ambos se midieron en Segunda con un 0-0 en Anduva y un 1-0 en Butarque.",
       "percentages": {
         "quinielista": {
-          "1": 3,
-          "2": 94,
-          "X": 3
+          "1": 22,
+          "2": 59,
+          "X": 19
         },
         "lae": null,
         "real": {
-          "1": 29,
-          "2": 39,
-          "X": 32
+          "1": 30,
+          "2": 40,
+          "X": 30
         }
       },
-      "recommended": "2"
+      "recommended": "X2"
     },
     {
       "num": 7,
@@ -148,21 +152,21 @@
       "homeRank": "",
       "awayRank": "",
       "schedule": "MIÉRCOLES, 20:00",
-      "comment": "",
+      "comment": "Dos candidatos al ascenso a Primera se ven las caras en la Copa del Rey, en un choque de máximo nivel. El Almería, que dirige la clasificación liguera, quiere llevar al torneo del KO la buena imagen que ha ofrecido durante todo el curso. Para plantarse en esta ronda eliminó al Castellonense, de Segunda RFEF, con un 1-2. Por su parte, el Granada, que cumplió con su cometido ante el Cieza (0-3), también de Segunda Federación, aspira a no perder el ritmo que exhibe en LaLiga Hypermotion: transita tercero en la tabla y ha obtenido 22 de los últimos 24 puntos, con siete victorias y un empate.",
       "percentages": {
         "quinielista": {
-          "1": 36,
-          "2": 32,
-          "X": 32
+          "1": 50,
+          "2": 25,
+          "X": 25
         },
         "lae": null,
         "real": {
-          "1": 43,
-          "2": 30,
-          "X": 27
+          "1": 44,
+          "2": 28,
+          "X": 28
         }
       },
-      "recommended": "1"
+      "recommended": "1X2"
     },
     {
       "num": 8,
@@ -171,12 +175,12 @@
       "homeRank": "",
       "awayRank": "",
       "schedule": "MIÉRCOLES, 21:00",
-      "comment": "",
+      "comment": "Para olvidar por un rato los apuros que sufre en el torneo de la regularidad, el Rayo Majadahonda, penúltimo en el grupo 2 de Primera Federación, tiene en el Cerro del Espino una cita copera de las que ilusionan. Su pasaporte a esta ronda llegó a costa del Ciudad de Lucena, de Segunda RFEF. Enfrente se sitúa un Mallorca, octavo en Segunda División, al que le toca asumir el rol de favorito. Los baleares arrastran tres empates consecutivos en la competición liguera, aunque en la eliminatoria anterior sí supieron imponerse al Alcoyano, también de Segunda Federación, por 1-3.",
       "percentages": {
         "quinielista": {
-          "1": 0,
-          "2": 99,
-          "X": 1
+          "1": 11,
+          "2": 81,
+          "X": 8
         },
         "lae": null,
         "real": {
@@ -194,12 +198,12 @@
       "homeRank": "",
       "awayRank": "",
       "schedule": "MIÉRCOLES, 21:00",
-      "comment": "",
+      "comment": "Las Llanas se engalana de nuevo para una noche copera. El Sestao River aspira a firmar otra proeza en el torneo del KO después de dejar fuera al RCD Espanyol. Aquel 3-4 ante los periquitos, en un escenario épico con lluvia, barro y una afición volcada, deja paso ahora a un nuevo choque contra un equipo de Primera que, además, disputa la Champions. Líderes en el grupo 1 de Segunda Federación, los verdinegros vuelven a tener todo por ganar y nada que perder. Muy distinto es el panorama para el Villarreal, que no admite otro desenlace que la victoria. En LaLiga los groguets andan por la zona media de la tabla, y avanzar en la Copa es su vía para tener un título en el horizonte.",
       "percentages": {
         "quinielista": {
-          "1": 0,
-          "2": 99,
-          "X": 1
+          "1": 4,
+          "2": 87,
+          "X": 9
         },
         "lae": null,
         "real": {
@@ -217,18 +221,18 @@
       "homeRank": "",
       "awayRank": "",
       "schedule": "JUEVES, 18:00",
-      "comment": "",
+      "comment": "Una noche para el recuerdo aguarda al Atlético Paso, club de la isla de La Palma, que se verá las caras con un equipo de Primera División tras haber apeado al Córdoba, de Segunda, por 3-1 en la ronda previa. El conjunto canario compite en el grupo 5 de Segunda RFEF, donde se sitúa en la decimotercera plaza. El Sevilla intentará hacer los deberes para no hacer el viaje de vuelta con mal sabor de boca. El equipo de Luis García Plaza cumplió en la eliminatoria anterior con un 0-3 ante el Sporting Hortaleza, de categoría territorial.",
       "percentages": {
         "quinielista": {
-          "1": 1,
-          "2": 99,
-          "X": 0
+          "1": 2,
+          "2": 96,
+          "X": 2
         },
         "lae": null,
         "real": {
-          "1": 9,
-          "2": 75,
-          "X": 16
+          "1": 10,
+          "2": 76,
+          "X": 14
         }
       },
       "recommended": "2"
@@ -240,21 +244,21 @@
       "homeRank": "",
       "awayRank": "",
       "schedule": "JUEVES, 21:00",
-      "comment": "",
+      "comment": "El Amorebieta anda en zona media-alta en su grupo de segunda federación, donde el nivel es muy exigente. En casa firma una racha de cinco partidos sin perder, cuatro en liga y una en Copa. Fue el estreno ante el Logroñés, una sufrida clasificación que le ha valido enfrentarse a Osasuna, un primera que ha recurrido otra vez a Arrasate para enderezar el rumbo. Y ha mejorado sus prestaciones competitivas, aunque a domicilio le está costando mostrar el buen nivel de local. De momento, seis salidas sin ganar, aunque este domingo pudo empatar en Mestalla y romper una racha cinco salidas seguidas sin puntuar. A pesar de todo, el nivel de plantel lo hacen favorito.",
       "percentages": {
         "quinielista": {
-          "1": 1,
-          "2": 98,
-          "X": 1
+          "1": 7,
+          "2": 81,
+          "X": 12
         },
         "lae": null,
         "real": {
-          "1": 15,
-          "2": 67,
-          "X": 18
+          "1": 12,
+          "2": 69,
+          "X": 19
         }
       },
-      "recommended": "2"
+      "recommended": "X2"
     },
     {
       "num": 12,
@@ -266,15 +270,15 @@
       "comment": "El Zaragoza tiene el claro objetivo de ascender y, por ahora, camina como líder en su grupo de primera federación, aunque empató este sábado en Alcorcón. La Copa, con todo, es la competición ilusionante, donde no tiene la presión liguera. Y por ahora ya pasó el estreno con goleada en feudo del modesto Tudelano y esta vez recibe al Burgos, rival el curso pasado en liga y que, curiosamente, ya le eliminó en esta ronda copera en este mismo escenario en la prórroga. El cuadro burgalés, mientras, anda en zona media-alta en segunda, pero a domicilio se muestra más irregular que consistente. Con tres derrotas en sus últimas cuatro salidas ligueras, visitará la Romareda para un duelo que, si se puede, conviene cubrirse.",
       "percentages": {
         "quinielista": {
-          "1": 35,
-          "2": 33,
-          "X": 32
+          "1": 38,
+          "2": 34,
+          "X": 28
         },
         "lae": null,
         "real": {
-          "1": 34,
-          "2": 40,
-          "X": 26
+          "1": 35,
+          "2": 36,
+          "X": 29
         }
       },
       "recommended": "1X2"
@@ -289,15 +293,15 @@
       "comment": "Un Coria que lucha por la permanencia en su grupo de primera federación, se le presenta la Copa como una oportunidad de hacer algo grande. Lo hará en casa, donde le está costando hacerse fuerte: ha perdido tres veces en las últimas ocho jornadas ligueras. El Málaga, por su parte, no sabe lo que es ganar en la primera división. Tras el ascenso el curso pasado en playoff, en éste arrancaba con la máxima ilusión, pero el paso de las semanas está evidenciando que le falta plantilla para rendir como exige la categoría. El pasada sábado cayó en casa 3-4 ante el Athletic y sigue sin ganar después de catorce fechas. A pesar de ello, indudablemente es favorito.",
       "percentages": {
         "quinielista": {
-          "1": 31,
-          "2": 38,
-          "X": 31
+          "1": 16,
+          "2": 65,
+          "X": 19
         },
         "lae": null,
         "real": {
-          "1": 15,
-          "2": 64,
-          "X": 21
+          "1": 21,
+          "2": 56,
+          "X": 23
         }
       },
       "recommended": "2"
@@ -309,18 +313,18 @@
       "homeRank": "",
       "awayRank": "",
       "schedule": "JUEVES, 21:00",
-      "comment": "",
+      "comment": "El Jaén volvió a ganar después de tres derrotas seguidas en liga que habían frenado su escalada. El triunfo le permite mantenerse muy cerca de las plazas de playoff de ascenso desde su grupo de primera federación. Una situación cómoda que le permite afrontar el reto de un primera división en duelo copero. En esta ocasión, un Valencia con problemas de consistencia y que, desde la destitución de Corberán, ha sumado en las cuatro salidas disputas. Con el veterano Aguirre en el banquillo ha reforzado el espíritu combativo, y aunque aún parece lejos de su mejor fútbol (este domingo volvió a empatar en Mestalla y sigue sin ganar de local), al menos compite con cierta fiabilidad.",
       "percentages": {
         "quinielista": {
-          "1": 1,
-          "2": 99,
-          "X": 0
+          "1": 8,
+          "2": 83,
+          "X": 9
         },
         "lae": null,
         "real": {
-          "1": 21,
-          "2": 54,
-          "X": 25
+          "1": 15,
+          "2": 65,
+          "X": 20
         }
       },
       "recommended": "2"
@@ -332,12 +336,12 @@
       "homeRank": "1º",
       "awayRank": "2º",
       "schedule": "MIÉRCOLES, 21:30",
-      "comment": "",
+      "comment": "Un gran partido en la jornada liguera avanzada por la disputa de la Supercopa entre un Barça que goleó en Coruña y consolidó el liderato; y un Atlético que, esta temporada sí, demuestra su verdadero potencial de visitante. Y viaja al Camp Nou con una racha de seis triunfos seguidos fuera (el último este sábado en Elche, 2-3), con cuatro porterías a cero. El cuadro de Flick, por su parte, ha ganado ocho de sus nueve apariciones en casa, encajando goles en seis de ellas. Como ha sucedido en tres de los últimos cinco antecedentes entre ellos aquí, dos coperos incluidos llenos de llegadas y alternativas (4-4 y 0-3).",
       "percentages": {
         "quinielista": {
-          "1": 0,
-          "2": 91,
-          "X": 2
+          "1": 2,
+          "2": 53,
+          "X": 8
         },
         "lae": null,
         "real": {
@@ -346,7 +350,7 @@
           "X": 24
         }
       },
-      "recommended": null
+      "recommended": "2-1"
     }
   ],
   "standings": {
@@ -355,14 +359,14 @@
         "pos": 1,
         "team": "Barcelona",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/3.png?width=44&amp;height=44",
-        "pts": 36,
-        "pj": 13,
-        "pg": 12,
+        "pts": 39,
+        "pj": 14,
+        "pg": 13,
         "pe": 0,
         "pp": 1,
-        "gf": 51,
-        "gc": 15,
-        "dif": 36
+        "gf": 56,
+        "gc": 16,
+        "dif": 40
       },
       {
         "pos": 2,
@@ -405,19 +409,32 @@
       },
       {
         "pos": 5,
-        "team": "R. Sociedad",
-        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/16.png?width=44&amp;height=44",
+        "team": "Sevilla",
+        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/53.png?width=44&amp;height=44",
         "pts": 22,
-        "pj": 13,
-        "pg": 7,
-        "pe": 1,
-        "pp": 5,
-        "gf": 23,
-        "gc": 23,
+        "pj": 14,
+        "pg": 6,
+        "pe": 4,
+        "pp": 4,
+        "gf": 22,
+        "gc": 22,
         "dif": 0
       },
       {
         "pos": 6,
+        "team": "R. Sociedad",
+        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/16.png?width=44&amp;height=44",
+        "pts": 22,
+        "pj": 14,
+        "pg": 7,
+        "pe": 1,
+        "pp": 6,
+        "gf": 25,
+        "gc": 27,
+        "dif": -2
+      },
+      {
+        "pos": 7,
         "team": "Racing",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/15.png?width=44&amp;height=44",
         "pts": 20,
@@ -430,7 +447,7 @@
         "dif": -10
       },
       {
-        "pos": 7,
+        "pos": 8,
         "team": "Athletic",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/5.png?width=44&amp;height=44",
         "pts": 19,
@@ -443,7 +460,7 @@
         "dif": 4
       },
       {
-        "pos": 8,
+        "pos": 9,
         "team": "Alavés",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/4.png?width=44&amp;height=44",
         "pts": 19,
@@ -456,33 +473,33 @@
         "dif": 1
       },
       {
-        "pos": 9,
-        "team": "Sevilla",
-        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/53.png?width=44&amp;height=44",
-        "pts": 19,
-        "pj": 13,
-        "pg": 5,
-        "pe": 4,
-        "pp": 4,
-        "gf": 18,
-        "gc": 20,
-        "dif": -2
-      },
-      {
         "pos": 10,
         "team": "Villarreal",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/19.png?width=44&amp;height=44",
-        "pts": 15,
-        "pj": 13,
-        "pg": 4,
+        "pts": 18,
+        "pj": 14,
+        "pg": 5,
         "pe": 3,
         "pp": 6,
-        "gf": 19,
-        "gc": 18,
-        "dif": 1
+        "gf": 21,
+        "gc": 19,
+        "dif": 2
       },
       {
         "pos": 11,
+        "team": "Osasuna",
+        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/13.png?width=44&amp;height=44",
+        "pts": 16,
+        "pj": 14,
+        "pg": 4,
+        "pe": 4,
+        "pp": 6,
+        "gf": 14,
+        "gc": 24,
+        "dif": -10
+      },
+      {
+        "pos": 12,
         "team": "Espanyol",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/8.png?width=44&amp;height=44",
         "pts": 15,
@@ -495,20 +512,20 @@
         "dif": 0
       },
       {
-        "pos": 12,
+        "pos": 13,
         "team": "Deportivo",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/7.png?width=44&amp;height=44",
         "pts": 15,
-        "pj": 13,
+        "pj": 14,
         "pg": 3,
         "pe": 6,
-        "pp": 4,
-        "gf": 16,
-        "gc": 17,
-        "dif": -1
+        "pp": 5,
+        "gf": 17,
+        "gc": 22,
+        "dif": -5
       },
       {
-        "pos": 13,
+        "pos": 14,
         "team": "Rayo",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/2.png?width=44&amp;height=44",
         "pts": 15,
@@ -521,33 +538,33 @@
         "dif": -6
       },
       {
-        "pos": 14,
-        "team": "Osasuna",
-        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/13.png?width=44&amp;height=44",
-        "pts": 15,
-        "pj": 13,
-        "pg": 4,
-        "pe": 3,
-        "pp": 6,
-        "gf": 13,
-        "gc": 23,
-        "dif": -10
-      },
-      {
         "pos": 15,
         "team": "Celta",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/6.png?width=44&amp;height=44",
         "pts": 13,
-        "pj": 13,
+        "pj": 14,
         "pg": 2,
         "pe": 7,
-        "pp": 4,
-        "gf": 11,
-        "gc": 12,
-        "dif": -1
+        "pp": 5,
+        "gf": 12,
+        "gc": 14,
+        "dif": -2
       },
       {
         "pos": 16,
+        "team": "Valencia",
+        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/17.png?width=44&amp;height=44",
+        "pts": 13,
+        "pj": 14,
+        "pg": 3,
+        "pe": 4,
+        "pp": 7,
+        "gf": 10,
+        "gc": 21,
+        "dif": -11
+      },
+      {
+        "pos": 17,
         "team": "Levante",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/136.png?width=44&amp;height=44",
         "pts": 12,
@@ -558,19 +575,6 @@
         "gf": 18,
         "gc": 25,
         "dif": -7
-      },
-      {
-        "pos": 17,
-        "team": "Valencia",
-        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/17.png?width=44&amp;height=44",
-        "pts": 12,
-        "pj": 13,
-        "pg": 3,
-        "pe": 3,
-        "pp": 7,
-        "gf": 9,
-        "gc": 20,
-        "dif": -11
       },
       {
         "pos": 18,
@@ -617,23 +621,23 @@
         "pos": 1,
         "team": "Almería",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/85.png?width=44&amp;height=44",
-        "pts": 35,
-        "pj": 15,
-        "pg": 11,
+        "pts": 38,
+        "pj": 16,
+        "pg": 12,
         "pe": 2,
         "pp": 2,
-        "gf": 29,
+        "gf": 30,
         "gc": 13,
-        "dif": 16
+        "dif": 17
       },
       {
         "pos": 2,
         "team": "Castellón",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/122.png?width=44&amp;height=44",
-        "pts": 33,
-        "pj": 14,
+        "pts": 34,
+        "pj": 15,
         "pg": 10,
-        "pe": 3,
+        "pe": 4,
         "pp": 1,
         "gf": 26,
         "gc": 5,
@@ -641,6 +645,19 @@
       },
       {
         "pos": 3,
+        "team": "Granada",
+        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/347.png?width=44&amp;height=44",
+        "pts": 30,
+        "pj": 15,
+        "pg": 9,
+        "pe": 3,
+        "pp": 3,
+        "gf": 25,
+        "gc": 16,
+        "dif": 9
+      },
+      {
+        "pos": 4,
         "team": "Girona",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/648.png?width=44&amp;height=44",
         "pts": 27,
@@ -653,7 +670,7 @@
         "dif": 11
       },
       {
-        "pos": 4,
+        "pos": 5,
         "team": "Eibar",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/108.png?width=44&amp;height=44",
         "pts": 27,
@@ -664,19 +681,6 @@
         "gf": 26,
         "gc": 17,
         "dif": 9
-      },
-      {
-        "pos": 5,
-        "team": "Granada",
-        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/347.png?width=44&amp;height=44",
-        "pts": 27,
-        "pj": 14,
-        "pg": 8,
-        "pe": 3,
-        "pp": 3,
-        "gf": 22,
-        "gc": 15,
-        "dif": 7
       },
       {
         "pos": 6,
@@ -693,6 +697,19 @@
       },
       {
         "pos": 7,
+        "team": "Córdoba",
+        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/342.png?width=44&amp;height=44",
+        "pts": 26,
+        "pj": 16,
+        "pg": 8,
+        "pe": 2,
+        "pp": 6,
+        "gf": 31,
+        "gc": 26,
+        "dif": 5
+      },
+      {
+        "pos": 8,
         "team": "Las Palmas",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/9.png?width=44&amp;height=44",
         "pts": 26,
@@ -705,43 +722,30 @@
         "dif": 2
       },
       {
-        "pos": 8,
+        "pos": 9,
         "team": "Mallorca",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/11.png?width=44&amp;height=44",
-        "pts": 24,
-        "pj": 14,
+        "pts": 25,
+        "pj": 15,
         "pg": 6,
-        "pe": 6,
+        "pe": 7,
         "pp": 2,
         "gf": 18,
         "gc": 10,
         "dif": 8
       },
       {
-        "pos": 9,
-        "team": "Córdoba",
-        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/342.png?width=44&amp;height=44",
-        "pts": 23,
-        "pj": 15,
-        "pg": 7,
-        "pe": 2,
-        "pp": 6,
-        "gf": 28,
-        "gc": 25,
-        "dif": 3
-      },
-      {
         "pos": 10,
         "team": "Sporting",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/76.png?width=44&amp;height=44",
         "pts": 23,
-        "pj": 15,
+        "pj": 16,
         "pg": 7,
         "pe": 2,
-        "pp": 6,
+        "pp": 7,
         "gf": 16,
-        "gc": 19,
-        "dif": -3
+        "gc": 20,
+        "dif": -4
       },
       {
         "pos": 11,
@@ -839,13 +843,13 @@
         "team": "Cádiz",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/91.png?width=44&amp;height=44",
         "pts": 14,
-        "pj": 15,
+        "pj": 16,
         "pg": 3,
         "pe": 5,
-        "pp": 7,
-        "gf": 20,
-        "gc": 19,
-        "dif": 1
+        "pp": 8,
+        "gf": 21,
+        "gc": 22,
+        "dif": -1
       },
       {
         "pos": 19,
@@ -891,13 +895,13 @@
         "team": "A. D. Ceuta",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/4054.png?width=44&amp;height=44",
         "pts": 5,
-        "pj": 15,
+        "pj": 16,
         "pg": 1,
         "pe": 2,
-        "pp": 12,
-        "gf": 12,
-        "gc": 35,
-        "dif": -23
+        "pp": 13,
+        "gf": 13,
+        "gc": 38,
+        "dif": -25
       }
     ]
   }
