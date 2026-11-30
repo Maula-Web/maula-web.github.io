@@ -1838,6 +1838,24 @@ Se eliminaron los umbrales variables y se homogeneizó en toda la plataforma la 
 
 ---
 
+## 72. DETECCIÓN DE COLUMNAS DUPLICADAS Y OPTIMIZACIÓN VOLUNTARIA DE JUGADAS (P1–P14)
+- **Regla de Negocio**:
+  - Para maximizar la cobertura de combinaciones jugadas por la Peña Maulas cada jornada, cuando un socio guarda su **pronóstico individual** o la **Quiniela de Dobles**, el sistema comprueba si existe solapamiento exacto en los **14 primeros signos (`P1` al `P14`)**.
+  - **Exclusión del Pleno al 15**: El partido 15 (`Pleno al 15`) **no** interviene en la comparación de duplicidad; solo se comparan los 14 signos que conforman cada columna real de apuesta.
+  - **Alcance en Quiniela de Dobles (solo las 16 columnas selladas)**:
+    * Si es **7 Dobles Reducida al 13 (`R2`)**: se compara únicamente contra las **16 columnas oficiales** de la Reducción Segunda de SELAE (`ScoringSystem.reducciones.R2`), nunca contra las 128 directas no selladas.
+    * Si es **4 Dobles al Directo**: se compara contra sus **16 columnas directas ($2^4$)**.
+  - **Prioridad Cronológica del Primer Pronóstico y Libertad de Elección**:
+    * El primer pronóstico introducido en la jornada ostenta la prioridad (`columnTimestamp`); si un socio reedita únicamente su Pleno al 15 sin alterar sus 14 signos originales, conserva su marca temporal original y no pierde prioridad frente a pronósticos posteriores.
+    * El aviso es 100% informativo y no bloqueante: explica qué implica sellar una columna repetida y ofrece al socio la decisión libre entre **volver para cambiar algún signo** o **mantener la duplicidad y guardar**.
+- **Implementación Técnica (`js/pronosticos.js`, `css/styles.css`, `css/light-theme.css`)**:
+  - `expandSelectionTo14Columns(selection, isReduced)`: Desarrolla cualquier boleto individual o múltiple en sus columnas efectivas de 14 signos (`key14`).
+  - `refreshJornadaForecastsFromCloud(jornadaId)`: Sincroniza en tiempo real desde Firestore (`pronosticos` y `pronosticos_extra` filtrados por `jId`) justo antes de validar para evitar condiciones de carrera entre dispositivos.
+  - `findDuplicateColumnConflicts(params)`: Detecta colisiones en `saveForecast()` (frente a otros socios y a las 16 columnas de dobles si ya están hechas) y en `saveDoubles()` (comparando sus 16 columnas frente a todos los pronósticos individuales ya registrados, incluido el boleto individual del propio autor de dobles si ya lo rellenó).
+  - `confirmDuplicateColumnModal(conflicts, mode, jornada)`: Renderiza el modal interactivo `#maulas-duplicate-warning-modal` con desglose visual de los 14 signos coincidentes (`1`/`X`/`2`) y soporte completo para **Modo Oscuro** (`css/styles.css`) y **Modo Claro** (`css/light-theme.css`).
+
+---
+
 ## Recomendación de Flujo para la IA
 
 Cuando le pidas a una IA que retome el proyecto, la mejor instrucción es:

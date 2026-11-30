@@ -1534,13 +1534,45 @@ class PronosticoManager {
             }
 
             const id = `${this.currentJornadaId}_${this.currentMemberId}`;
+            const nowISO = new Date().toISOString();
+
+            // Determinar si los 14 primeros signos ya estaban guardados idénticos antes (preserva prioridad cronológica del primero)
+            let columnTimestamp = nowISO;
+            if (!isFullyEmpty && existing && Array.isArray(existing.selection)) {
+                const prevCols = this.expandSelectionTo14Columns(existing.selection, Boolean(existing.isReduced));
+                const nextCols = this.expandSelectionTo14Columns(selection, isReduced);
+                if (prevCols.length > 0 && prevCols.length === nextCols.length && prevCols.every((c, idx) => c.key14 === nextCols[idx].key14)) {
+                    columnTimestamp = existing.columnTimestamp || existing.timestamp || existing.date || nowISO;
+                }
+            }
+
+            // Comprobación de columnas duplicadas (solo P1..P14; Pleno al 15 no se compara)
+            if (!isFullyEmpty) {
+                const conflicts = await this.findDuplicateColumnConflicts({
+                    mode: 'base',
+                    jornadaId: this.currentJornadaId,
+                    memberId: this.currentMemberId,
+                    selection: selection,
+                    isReduced: isReduced,
+                    effectiveTimestamp: columnTimestamp
+                });
+
+                if (conflicts.length > 0) {
+                    const keepAnyway = await this.confirmDuplicateColumnModal(conflicts, 'base', jornada);
+                    if (!keepAnyway) {
+                        return;
+                    }
+                }
+            }
+
             const record = {
                 id: id,
                 jId: this.currentJornadaId,
                 mId: this.currentMemberId,
                 selection: selection,
                 isReduced: isReduced,
-                timestamp: new Date().toISOString(),
+                timestamp: nowISO,
+                columnTimestamp: columnTimestamp,
                 late: finalLate,
                 pardoned: existing ? (existing.pardoned || false) : false,
                 pardonReason: existing ? (existing.pardonReason || '') : '',
@@ -3559,14 +3591,50 @@ class PronosticoManager {
 
         const doubles = selection.filter((s, i) => i < 14 && s.length === 2).length;
         const isReduced = (doubles === 7);
+        const recordId = `${this.currentJornadaId}_${this.currentMemberId}`;
+        const nowISO = new Date().toISOString();
+
+        // Preservar timestamp de columnas previas idénticas si se está reeditando la misma quiniela de dobles
+        const prevExtra = (this.pronosticosExtra || []).find(p => String(p.id) === String(recordId));
+        let columnTimestamp = nowISO;
+        let prevColKeysSet = null;
+        if (prevExtra && Array.isArray(prevExtra.selection)) {
+            const prevCols = this.expandSelectionTo14Columns(prevExtra.selection, Boolean(prevExtra.isReduced));
+            const nextCols = this.expandSelectionTo14Columns(selection, isReduced);
+            prevColKeysSet = new Set(prevCols.map(c => c.key14));
+            if (prevCols.length > 0 && prevCols.length === nextCols.length && prevCols.every((c, idx) => c.key14 === nextCols[idx].key14)) {
+                columnTimestamp = prevExtra.columnTimestamp || prevExtra.date || prevExtra.timestamp || nowISO;
+            }
+        }
+
+        // Comprobación de columnas duplicadas entre las 16 columnas selladas y los pronósticos existentes (P1..P14)
+        const conflicts = await this.findDuplicateColumnConflicts({
+            mode: 'dobles',
+            jornadaId: this.currentJornadaId,
+            memberId: this.currentMemberId,
+            recordId: recordId,
+            selection: selection,
+            isReduced: isReduced,
+            effectiveTimestamp: nowISO,
+            prevExtraTimestamp: prevExtra ? (prevExtra.columnTimestamp || prevExtra.date || prevExtra.timestamp || null) : null,
+            prevColKeysSet: prevColKeysSet
+        });
+
+        if (conflicts.length > 0) {
+            const keepAnyway = await this.confirmDuplicateColumnModal(conflicts, 'dobles', jornada);
+            if (!keepAnyway) {
+                return;
+            }
+        }
 
         const data = {
-            id: `${this.currentJornadaId}_${this.currentMemberId}`,
+            id: recordId,
             jId: this.currentJornadaId,
             mId: this.currentMemberId,
             selection: selection,
             isReduced: isReduced,
-            date: new Date().toISOString()
+            date: nowISO,
+            columnTimestamp: columnTimestamp
         };
 
         try {
@@ -4823,6 +4891,448 @@ class PronosticoManager {
         const sheet = document.getElementById('modal-md-mobile-sheet');
         if (sheet) sheet.style.display = 'none';
         document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // OPTIMIZACIÓN DE JUGADAS: DETECCIÓN DE COLUMNAS DUPLICADAS (P1..P14)
+    // =========================================================================
+
+    /**
+     * Desarrolla un pronóstico en sus columnas reales selladas (solo P1..P14; el Pleno al 15 no se compara):
+     * - Pronóstico individual simple: 1 columna de 14 signos.
+     * - 7 Dobles Reducida (isReduced=true): las 16 columnas oficiales de la Reducción Segunda (R2) de SELAE.
+     * - 4 Dobles al Directo (isReduced=false): las 16 columnas directas (2^4).
+     */
+    expandSelectionTo14Columns(selection, isReduced = false) {
+        if (!Array.isArray(selection) || selection.length < 14) return [];
+
+        const parsed14 = [];
+        for (let i = 0; i < 14; i++) {
+            const raw = String(selection[i] !== undefined && selection[i] !== null ? selection[i] : '').trim().toUpperCase();
+            if (!raw || raw === '-') return [];
+            const ordered = ['1', 'X', '2'].filter(ch => raw.includes(ch));
+            if (ordered.length === 0) return [];
+            parsed14.push(ordered);
+        }
+
+        const multiIndices = [];
+        parsed14.forEach((opts, idx) => {
+            if (opts.length > 1) multiIndices.push(idx);
+        });
+
+        // 1. Columna simple (0 dobles/triples)
+        if (multiIndices.length === 0) {
+            const signs14 = parsed14.map(opts => opts[0]);
+            return [{
+                colNumber: 1,
+                totalCols: 1,
+                modeLabel: 'Pronóstico Individual',
+                signs14,
+                key14: signs14.join('-')
+            }];
+        }
+
+        // Matriz oficial SELAE Reducción Segunda (7 Dobles -> 16 apuestas)
+        const R2_FALLBACK = [
+            ['1', '1', '1', '1', '1', '1', '1'],
+            ['1', '1', '1', 'X', 'X', 'X', 'X'],
+            ['1', 'X', 'X', '1', '1', 'X', 'X'],
+            ['1', 'X', 'X', 'X', 'X', '1', '1'],
+            ['X', '1', 'X', '1', 'X', '1', 'X'],
+            ['X', '1', 'X', 'X', '1', 'X', '1'],
+            ['X', 'X', '1', '1', 'X', 'X', '1'],
+            ['X', 'X', '1', 'X', '1', '1', 'X'],
+            ['1', '1', 'X', '1', 'X', 'X', '1'],
+            ['1', '1', 'X', 'X', '1', '1', 'X'],
+            ['1', 'X', '1', '1', 'X', '1', 'X'],
+            ['1', 'X', '1', 'X', '1', 'X', '1'],
+            ['X', '1', '1', '1', '1', 'X', 'X'],
+            ['X', '1', '1', 'X', 'X', '1', '1'],
+            ['X', 'X', 'X', '1', '1', '1', '1'],
+            ['X', 'X', 'X', 'X', 'X', 'X', 'X']
+        ];
+
+        const r2Matrix = (window.ScoringSystem && window.ScoringSystem.reducciones && Array.isArray(window.ScoringSystem.reducciones.R2))
+            ? window.ScoringSystem.reducciones.R2
+            : R2_FALLBACK;
+
+        // 2. 7 Dobles Reducida al 13 (16 columnas selladas oficiales R2)
+        if (isReduced && multiIndices.length === 7 && parsed14.every(o => o.length <= 2)) {
+            return r2Matrix.map((betRow, rIdx) => {
+                const signs14 = parsed14.map((opts, mIdx) => {
+                    const posInDoubles = multiIndices.indexOf(mIdx);
+                    if (posInDoubles === -1) return opts[0];
+                    return (betRow[posInDoubles] === '1') ? opts[0] : (opts[1] || opts[0]);
+                });
+                return {
+                    colNumber: rIdx + 1,
+                    totalCols: r2Matrix.length,
+                    modeLabel: '7 Dobles Reducida (16 columnas)',
+                    signs14,
+                    key14: signs14.join('-')
+                };
+            });
+        }
+
+        // 3. Múltiple al directo (ej. 4 Dobles = 16 columnas directas)
+        const totalCombs = multiIndices.reduce((acc, idx) => acc * parsed14[idx].length, 1);
+        if (totalCombs > 2048) return [];
+
+        const cols = [];
+        for (let c = 0; c < totalCombs; c++) {
+            let temp = c;
+            const chosenByMultiPos = [];
+            for (let m = 0; m < multiIndices.length; m++) {
+                const opts = parsed14[multiIndices[m]];
+                chosenByMultiPos.push(opts[temp % opts.length]);
+                temp = Math.floor(temp / opts.length);
+            }
+            const signs14 = parsed14.map((opts, mIdx) => {
+                const posInMulti = multiIndices.indexOf(mIdx);
+                return posInMulti === -1 ? opts[0] : chosenByMultiPos[posInMulti];
+            });
+            cols.push({
+                colNumber: c + 1,
+                totalCols: totalCombs,
+                modeLabel: `${multiIndices.length} Dobles al Directo (${totalCombs} columnas)`,
+                signs14,
+                key14: signs14.join('-')
+            });
+        }
+        return cols;
+    }
+
+    /**
+     * Sincroniza en tiempo real desde Firestore los pronósticos base y de dobles de la jornada activa
+     * para evitar condiciones de carrera si otro socio acaba de guardar desde otro dispositivo.
+     */
+    async refreshJornadaForecastsFromCloud(jornadaId) {
+        if (!jornadaId || typeof window === 'undefined' || !window.db || typeof window.db.collection !== 'function') {
+            return;
+        }
+        const strId = String(jornadaId);
+        const numId = Number(jornadaId);
+        const variants = !Number.isNaN(numId) && String(numId) === strId ? [strId, numId] : [strId];
+
+        const queryWithTimeout = (promise, ms = 2500) => Promise.race([
+            promise,
+            new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))
+        ]);
+
+        try {
+            const [baseSnap, extraSnap] = await queryWithTimeout(Promise.all([
+                window.db.collection('pronosticos').where('jId', 'in', variants).get(),
+                window.db.collection('pronosticos_extra').where('jId', 'in', variants).get()
+            ]));
+
+            if (baseSnap && Array.isArray(this.pronosticos)) {
+                baseSnap.forEach(doc => {
+                    const d = { id: doc.id, ...doc.data() };
+                    const idx = this.pronosticos.findIndex(p => String(p.id) === String(d.id));
+                    if (idx >= 0) this.pronosticos[idx] = { ...this.pronosticos[idx], ...d };
+                    else this.pronosticos.push(d);
+                });
+            }
+            if (extraSnap && Array.isArray(this.pronosticosExtra)) {
+                extraSnap.forEach(doc => {
+                    const d = { id: doc.id, ...doc.data() };
+                    const idx = this.pronosticosExtra.findIndex(p => String(p.id) === String(d.id));
+                    if (idx >= 0) this.pronosticosExtra[idx] = { ...this.pronosticosExtra[idx], ...d };
+                    else this.pronosticosExtra.push(d);
+                });
+            }
+        } catch (e) {
+            console.warn('[Pronosticos] Consulta rápida de duplicados usando memoria local:', e.message);
+        }
+    }
+
+    getMemberDisplayName(memberId) {
+        const m = (this.members || []).find(x => String(x.id) === String(memberId));
+        return m ? m.name : `Socio #${memberId}`;
+    }
+
+    parseRecordTimestampMs(rec) {
+        if (!rec) return 0;
+        const raw = rec.columnTimestamp || rec.timestamp || rec.date || rec.createdAt || null;
+        if (!raw) return 0;
+        const t = new Date(raw).getTime();
+        return Number.isNaN(t) ? 0 : t;
+    }
+
+    /**
+     * Busca colisiones de 14 signos (P1..P14) respetando prioridad cronológica del primer pronóstico introducido.
+     */
+    async findDuplicateColumnConflicts(params) {
+        const {
+            mode,
+            jornadaId,
+            memberId,
+            recordId,
+            selection,
+            isReduced,
+            effectiveTimestamp,
+            prevExtraTimestamp = null,
+            prevColKeysSet = null
+        } = params;
+
+        await this.refreshJornadaForecastsFromCloud(jornadaId);
+
+        const myCols = this.expandSelectionTo14Columns(selection, isReduced);
+        if (myCols.length === 0) return [];
+
+        const jStr = String(jornadaId);
+        const mStr = String(memberId);
+        const effMs = effectiveTimestamp ? (new Date(effectiveTimestamp).getTime() || Date.now()) : Date.now();
+        const prevExtraMs = prevExtraTimestamp ? (new Date(prevExtraTimestamp).getTime() || 0) : 0;
+
+        const conflicts = [];
+        const seenConflictKeys = new Set();
+
+        // 1. Comparar contra los pronósticos individuales ya guardados en la jornada
+        const jornadaBaseList = (this.pronosticos || []).filter(p => {
+            if (!p) return false;
+            const pj = String(p.jId !== undefined && p.jId !== null ? p.jId : (p.jornadaId || ''));
+            if (pj !== jStr) return false;
+            // En modo 'base', excluir el propio pronóstico individual del socio; en modo 'dobles', incluir TODOS (incluso el individual propio)
+            if (mode === 'base') {
+                const pm = String(p.mId !== undefined && p.mId !== null ? p.mId : (p.memberId || ''));
+                if (pm === mStr) return false;
+            }
+            return Array.isArray(p.selection);
+        });
+
+        for (const other of jornadaBaseList) {
+            const otherMId = other.mId !== undefined && other.mId !== null ? other.mId : other.memberId;
+            const otherName = this.getMemberDisplayName(otherMId);
+            const otherMs = this.parseRecordTimestampMs(other);
+            const otherCols = this.expandSelectionTo14Columns(other.selection, Boolean(other.isReduced));
+
+            for (const myCol of myCols) {
+                const myColMs = (mode === 'dobles' && prevColKeysSet && prevColKeysSet.has(myCol.key14) && prevExtraMs > 0)
+                    ? prevExtraMs
+                    : effMs;
+
+                // Si nuestra columna ya existía antes que la del otro socio, nosotros fuimos primeros (tenemos prioridad)
+                if (otherMs > 0 && myColMs < otherMs) continue;
+
+                for (const oCol of otherCols) {
+                    if (myCol.key14 === oCol.key14) {
+                        const dedupId = `socio_${otherMId}_${myCol.colNumber}_${myCol.key14}`;
+                        if (!seenConflictKeys.has(dedupId)) {
+                            seenConflictKeys.add(dedupId);
+                            conflicts.push({
+                                targetType: 'socio',
+                                targetMemberId: otherMId,
+                                targetMemberName: otherName,
+                                isSelfBase: String(otherMId) === mStr,
+                                sourceColNumber: myCol.colNumber,
+                                sourceTotalCols: myCol.totalCols,
+                                targetColNumber: oCol.colNumber,
+                                targetTotalCols: oCol.totalCols,
+                                targetModeLabel: otherCols.length > 1 ? oCol.modeLabel : 'Pronóstico Individual',
+                                signs14: myCol.signs14,
+                                key14: myCol.key14
+                            });
+                        }
+                    }
+                }
+            }
+        }
+
+        // 2. Comparar contra las 16 columnas desarrolladas de la Quiniela de Dobles (pronosticos_extra)
+        const jornadaExtraList = (this.pronosticosExtra || []).filter(p => {
+            if (!p) return false;
+            const pj = String(p.jId !== undefined && p.jId !== null ? p.jId : (p.jornadaId || ''));
+            if (pj !== jStr) return false;
+            if (mode === 'dobles' && recordId && String(p.id) === String(recordId)) return false;
+            return Array.isArray(p.selection);
+        });
+
+        for (const extra of jornadaExtraList) {
+            const extraMId = extra.mId !== undefined && extra.mId !== null ? extra.mId : extra.memberId;
+            const extraAuthor = this.getMemberDisplayName(extraMId);
+            const extraMs = this.parseRecordTimestampMs(extra);
+            const extraIsReduced = extra.isReduced !== undefined
+                ? Boolean(extra.isReduced)
+                : (extra.selection.filter((s, idx) => idx < 14 && String(s || '').trim().length === 2).length === 7);
+            const extraCols = this.expandSelectionTo14Columns(extra.selection, extraIsReduced);
+
+            for (const myCol of myCols) {
+                const myColMs = (mode === 'dobles' && prevColKeysSet && prevColKeysSet.has(myCol.key14) && prevExtraMs > 0)
+                    ? prevExtraMs
+                    : effMs;
+
+                if (extraMs > 0 && myColMs < extraMs) continue;
+
+                for (const dCol of extraCols) {
+                    if (myCol.key14 === dCol.key14) {
+                        const dedupId = `dobles_${extra.id}_${myCol.colNumber}_${dCol.colNumber}`;
+                        if (!seenConflictKeys.has(dedupId)) {
+                            seenConflictKeys.add(dedupId);
+                            conflicts.push({
+                                targetType: 'dobles',
+                                targetMemberId: extraMId,
+                                targetMemberName: extraAuthor,
+                                sourceColNumber: myCol.colNumber,
+                                sourceTotalCols: myCol.totalCols,
+                                targetColNumber: dCol.colNumber,
+                                targetTotalCols: dCol.totalCols,
+                                targetModeLabel: dCol.modeLabel,
+                                signs14: myCol.signs14,
+                                key14: myCol.key14
+                            });
+                        }
+                    }
+                }
+            }
+        }
+
+        return conflicts;
+    }
+
+    /**
+     * Muestra un modal informativo de columna duplicada compatible con Modo Oscuro y Modo Claro.
+     * Devuelve Promise<boolean>: true = mantener duplicidad y guardar | false = volver y cambiar signos.
+     */
+    confirmDuplicateColumnModal(conflicts, mode = 'base', jornada = null) {
+        return new Promise((resolve) => {
+            const existingModal = document.getElementById('maulas-duplicate-warning-modal');
+            if (existingModal) existingModal.remove();
+
+            const jLabel = jornada && jornada.number ? `Jornada ${jornada.number}` : 'Jornada activa';
+            const escapeHtml = (str) => String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+
+            const renderSignsStrip = (signs14) => {
+                return `<div class="maulas-dup-signs-row" aria-label="14 signos coincidentes">` +
+                    signs14.map((s, idx) => {
+                        const cls = s === '1' ? 'sign-1' : (s === 'X' ? 'sign-x' : 'sign-2');
+                        return `<span class="maulas-dup-sign-chip ${cls}" title="Partido ${idx + 1}: ${s}"><small>${idx + 1}</small><b>${s}</b></span>`;
+                    }).join('') +
+                    `</div>`;
+            };
+
+            const introHtml = mode === 'dobles'
+                ? `Al desarrollar las <strong>16 columnas selladas</strong> de tu Quiniela de Dobles (comparando los <strong>14 partidos P1–P14</strong>, sin el Pleno al 15), se ha detectado que <strong>${conflicts.length} ${conflicts.length === 1 ? 'combinación coincide' : 'combinaciones coinciden'}</strong> con pronósticos ya introducidos previamente en esta jornada:`
+                : `Los <strong>14 signos principales (P1 al P14)</strong> de tu pronóstico (sin contar el Pleno al 15) coinciden exactamente con ${conflicts.length === 1 ? 'una columna que ya estaba registrada' : `${conflicts.length} columnas que ya estaban registradas`} en esta jornada:`;
+
+            const conflictCardsHtml = conflicts.map((c) => {
+                let headerLine = '';
+                if (mode === 'dobles') {
+                    const whoLabel = c.targetType === 'dobles'
+                        ? `Quiniela de Dobles de <strong>${escapeHtml(c.targetMemberName)}</strong> (Columna #${c.targetColNumber}/${c.targetTotalCols})`
+                        : `Pronóstico individual de <strong>${escapeHtml(c.targetMemberName)}</strong>${c.isSelfBase ? ' <em>(tu propio boleto base)</em>' : ''}`;
+                    headerLine = `
+                        <div class="maulas-dup-card-top">
+                            <span class="maulas-dup-badge badge-dobles">🎲 Combinación #${c.sourceColNumber} de ${c.sourceTotalCols}</span>
+                            <span class="maulas-dup-match-text">coincide con ${whoLabel}</span>
+                        </div>
+                    `;
+                } else if (c.targetType === 'dobles') {
+                    headerLine = `
+                        <div class="maulas-dup-card-top">
+                            <span class="maulas-dup-badge badge-dobles">🎲 Quiniela de Dobles</span>
+                            <span class="maulas-dup-match-text">Coincide con la <strong>Columna #${c.targetColNumber} de ${c.targetTotalCols}</strong> (${escapeHtml(c.targetModeLabel)} · rellenada por <strong>${escapeHtml(c.targetMemberName)}</strong>)</span>
+                        </div>
+                    `;
+                } else {
+                    headerLine = `
+                        <div class="maulas-dup-card-top">
+                            <span class="maulas-dup-badge badge-socio">👤 Pronóstico Individual</span>
+                            <span class="maulas-dup-match-text">Coincide con la columna introducida antes por <strong>${escapeHtml(c.targetMemberName)}</strong></span>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="maulas-dup-conflict-card">
+                        ${headerLine}
+                        ${renderSignsStrip(c.signs14)}
+                    </div>
+                `;
+            }).join('');
+
+            const overlay = document.createElement('div');
+            overlay.id = 'maulas-duplicate-warning-modal';
+            overlay.className = 'maulas-dup-overlay';
+            overlay.setAttribute('role', 'dialog');
+            overlay.setAttribute('aria-modal', 'true');
+
+            overlay.innerHTML = `
+                <div class="maulas-dup-modal">
+                    <div class="maulas-dup-header">
+                        <div class="maulas-dup-icon-wrap">⚠️</div>
+                        <div class="maulas-dup-title-wrap">
+                            <h3 class="maulas-dup-title">¡Columna Duplicada Detectada!</h3>
+                            <p class="maulas-dup-subtitle">${escapeHtml(jLabel)} · Optimización de jugadas de la Peña Maulas</p>
+                        </div>
+                    </div>
+
+                    <div class="maulas-dup-body">
+                        <p class="maulas-dup-intro">${introHtml}</p>
+
+                        <div class="maulas-dup-list">
+                            ${conflictCardsHtml}
+                        </div>
+
+                        <div class="maulas-dup-info-box">
+                            <div class="maulas-dup-info-title">💡 ¿Qué ocurre si se mantiene una columna duplicada?</div>
+                            <p class="maulas-dup-info-text">
+                                Si dos jugadas comparten los mismos 14 signos, la peña sella dos veces idéntica apuesta en Loterías: en caso de premio esa combinación cobraría por duplicado, pero <strong>se reduce el abanico total de resultados cubiertos</strong> por el grupo. El pronóstico registrado primero tiene prioridad, aunque <strong>tienes total libertad</strong> para cambiar algún signo o conservar tu jugada tal cual.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="maulas-dup-footer">
+                        <button type="button" class="maulas-dup-btn maulas-dup-btn-edit" id="btn-maulas-dup-edit">
+                            ✏️ Volver y cambiar signos
+                        </button>
+                        <button type="button" class="maulas-dup-btn maulas-dup-btn-keep" id="btn-maulas-dup-keep">
+                            ✅ Mantener columna y guardar
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            const prevOverflow = document.body.style.overflow;
+            document.body.style.overflow = 'hidden';
+            document.body.appendChild(overlay);
+
+            let settled = false;
+            const cleanup = (decision) => {
+                if (settled) return;
+                settled = true;
+                document.removeEventListener('keydown', onKeyDown);
+                document.body.style.overflow = prevOverflow;
+                overlay.remove();
+                resolve(decision);
+            };
+
+            const onKeyDown = (ev) => {
+                if (ev.key === 'Escape') {
+                    ev.preventDefault();
+                    cleanup(false);
+                }
+            };
+            document.addEventListener('keydown', onKeyDown);
+
+            overlay.addEventListener('click', (ev) => {
+                if (ev.target === overlay) cleanup(false);
+            });
+
+            const btnEdit = overlay.querySelector('#btn-maulas-dup-edit');
+            const btnKeep = overlay.querySelector('#btn-maulas-dup-keep');
+            if (btnEdit) {
+                btnEdit.addEventListener('click', () => cleanup(false));
+                setTimeout(() => btnEdit.focus(), 40);
+            }
+            if (btnKeep) {
+                btnKeep.addEventListener('click', () => cleanup(true));
+            }
+        });
     }
 }
 
