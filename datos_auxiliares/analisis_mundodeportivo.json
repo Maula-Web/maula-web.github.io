@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T08:02:42.569Z",
+  "updatedAt": "2026-12-01T10:23:17.484Z",
   "available": false,
   "matchCountWithTarget": 0,
   "isMidweek": true,
@@ -27,9 +27,9 @@
           "X": 18
         },
         "real": {
-          "1": 16,
+          "1": 17,
           "2": 65,
-          "X": 19
+          "X": 18
         }
       },
       "recommended": "2"
@@ -71,8 +71,8 @@
       "comment": "El conjunto de Íñigo Vélez recibe este martes al de Martín Anselmi en el Cartagonova. Los albinegros, quintos en su grupo de Primera Federación y en zona de playoff de ascenso, llegan tras superar en la prórroga a la Deportiva Minera (1-2) y sueñan con dar la sorpresa ante un rival de Primera División. Los franjiverdes, por su parte, luchan por evitar el descenso a Segunda y afrontan el duelo con la necesidad de conseguir la victoria. Será el primer cruce entre ambos en esta competición tras muchos años. El equipo ilicitano eliminó en primera ronda a la UD Pinatar (1-3) y parte con mayor favoritismo por su categoría, pero el Cartagonova puede ser un escenario incómodo.",
       "percentages": {
         "quinielista": {
-          "1": 20,
-          "2": 62,
+          "1": 21,
+          "2": 61,
           "X": 18
         },
         "lae": {
@@ -152,8 +152,8 @@
       "comment": "Anduva será el gran aliado del Mirandés en su empeño por superar esta ronda. El conjunto de Miranda de Ebro, décimo en la tercera categoría del fútbol español, ya sorteó el obstáculo anterior ante el Atlético Tordesillas, de Segunda Federación, con un 3-4 a su favor. Ahora el listón sube: el rival es un Leganés de la división de plata que no atraviesa un buen curso y ocupa el decimosexto lugar en LaLiga Hypermotion, aunque ha sacado siete de los últimos nueve puntos. Como precedente, el año pasado ambos se midieron en Segunda con un 0-0 en Anduva y un 1-0 en Butarque.",
       "percentages": {
         "quinielista": {
-          "1": 30,
-          "2": 46,
+          "1": 31,
+          "2": 45,
           "X": 24
         },
         "lae": {
@@ -180,8 +180,8 @@
       "percentages": {
         "quinielista": {
           "1": 52,
-          "2": 22,
-          "X": 26
+          "2": 23,
+          "X": 25
         },
         "lae": {
           "1": 54,
@@ -216,9 +216,9 @@
           "X": 15
         },
         "real": {
-          "1": 16,
-          "2": 63,
-          "X": 21
+          "1": 17,
+          "2": 60,
+          "X": 23
         }
       },
       "recommended": "2"
@@ -244,8 +244,8 @@
         },
         "real": {
           "1": 10,
-          "2": 76,
-          "X": 14
+          "2": 75,
+          "X": 15
         }
       },
       "recommended": "2"
@@ -288,8 +288,8 @@
       "percentages": {
         "quinielista": {
           "1": 8,
-          "2": 78,
-          "X": 14
+          "2": 79,
+          "X": 13
         },
         "lae": {
           "1": 17,
@@ -368,9 +368,9 @@
       "comment": "El Jaén volvió a ganar después de tres derrotas seguidas en liga que habían frenado su escalada. El triunfo le permite mantenerse muy cerca de las plazas de playoff de ascenso desde su grupo de primera federación. Una situación cómoda que le permite afrontar el reto de un primera división en duelo copero. En esta ocasión, un Valencia con problemas de consistencia y que, desde la destitución de Corberán, ha sumado en las cuatro salidas disputas. Con el veterano Aguirre en el banquillo ha reforzado el espíritu combativo, y aunque aún parece lejos de su mejor fútbol (este domingo volvió a empatar en Mestalla y sigue sin ganar de local), al menos compite con cierta fiabilidad.",
       "percentages": {
         "quinielista": {
-          "1": 9,
+          "1": 8,
           "2": 81,
-          "X": 10
+          "X": 11
         },
         "lae": {
           "1": 18,
@@ -378,9 +378,9 @@
           "X": 14
         },
         "real": {
-          "1": 16,
-          "2": 63,
-          "X": 21
+          "1": 19,
+          "2": 58,
+          "X": 23
         }
       },
       "recommended": "2"
@@ -396,7 +396,7 @@
       "percentages": {
         "quinielista": {
           "1": 2,
-          "2": 33,
+          "2": 32,
           "X": 12
         },
         "lae": {
