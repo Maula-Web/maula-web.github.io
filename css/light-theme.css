@@ -3524,3 +3524,10 @@ html.light-theme #md-analysis-sidebar .bg-slate-900 {
     color: #e11d48 !important;
     border: 1px solid #fda4af !important;
 }
+
+
+/* Contenedor de límite de cierre en Dashboard móvil y escritorio (Modo Claro) */
+.light-theme #cd-deadline-container,
+[data-theme="light"] #cd-deadline-container {
+    color: #334155 !important;
+}

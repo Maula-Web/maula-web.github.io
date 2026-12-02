@@ -1869,6 +1869,15 @@ Se eliminaron los umbrales variables y se homogeneizó en toda la plataforma la 
 
 ---
 
+## 74. AJUSTE RESPONSIVO DEL TEXTO DE HORA LÍMITE EN MÓVIL VERTICAL (DASHBOARD 2.0)
+- **Diagnóstico**:
+  - En pantallas móviles en orientación vertical (`< 640px`), el bloque `#live-banner-time-block` de `dashboard_2.html` forzaba en una única fila horizontal no plegable los tres elementos: el reloj digital de cuenta atrás (`01d 06h 59m 35s`), la píldora de estado (`Plazo Abierto`) y el indicador `Límite: Jue 03/12 · 17h`, provocando que el texto del límite se cortara por el margen derecho.
+- **Solución Implementada (`dashboard_2.html`, `js/dashboard_2.js`, `css/light-theme.css`)**:
+  - En móvil vertical (`< 640px`), `#live-banner-time-block` distribuye el reloj digital a la izquierda y la píldora `Plazo Abierto` a la derecha en la primera línea (`justify-between`), situando `Límite: Jue 03/12 · 17:00h` alineado a la derecha justo debajo con el 100% de ancho libre sin recortes ni desbordamientos (tanto en Modo Pro como en Modo Fácil, y en Modo Oscuro y Modo Claro).
+  - A partir de `sm:` (`>= 640px`, apaisado, tablet y PC), los tres elementos se mantienen alineados en una sola fila horizontal.
+
+---
+
 ## Recomendación de Flujo para la IA
 
 Cuando le pidas a una IA que retome el proyecto, la mejor instrucción es:

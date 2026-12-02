@@ -992,7 +992,7 @@ class Dashboard2AppController {
             const dShort = daysShort[deadline.getDay()] || 'Jue';
             const dLong = daysLong[deadline.getDay()] || 'Jueves';
             const dateFormatted = deadline.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' });
-            elDeadline.textContent = isMobile ? `${dShort} ${dateFormatted} · 17h` : `${dLong} ${dateFormatted} · 17:00h`;
+            elDeadline.textContent = isMobile ? `${dShort} ${dateFormatted} · 17:00h` : `${dLong} ${dateFormatted} · 17:00h`;
         }
 
         if (this.countdownInterval) clearInterval(this.countdownInterval);
@@ -1018,7 +1018,7 @@ class Dashboard2AppController {
                 if (elM) elM.textContent = '00';
                 if (elS) elS.textContent = '00';
                 if (elBadge) {
-                    elBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center gap-1';
+                    elBadge.className = 'px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center gap-1 whitespace-nowrap shrink-0';
                     elBadge.innerHTML = '<span>⚠️</span><span>Plazo Cerrado</span>';
                 }
                 clearInterval(this.countdownInterval);
@@ -1043,13 +1043,13 @@ class Dashboard2AppController {
 
             if (elBadge) {
                 if (diff < 1000 * 60 * 60 * 3) { // Menos de 3 horas
-                    elBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center gap-1 animate-pulse';
+                    elBadge.className = 'px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center gap-1 whitespace-nowrap shrink-0 animate-pulse';
                     elBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span><span>¡Cierre Inminente!</span>';
                 } else if (diff < 1000 * 60 * 60 * 24) { // Menos de 24 horas
-                    elBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1';
+                    elBadge.className = 'px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1 whitespace-nowrap shrink-0';
                     elBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Últimas 24 horas</span>';
                 } else {
-                    elBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1';
+                    elBadge.className = 'px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1 whitespace-nowrap shrink-0';
                     elBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Plazo Abierto</span>';
                 }
             }
