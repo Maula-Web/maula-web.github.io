@@ -1857,6 +1857,17 @@ Se eliminaron los umbrales variables y se homogeneizó en toda la plataforma la 
 
 ---
 
+## 73. CÁLCULO DEL SELLADOR EN EL PANEL GENERAL DE SELLADO CON JORNADAS NO CONSECUTIVAS
+- **Causa Raíz Diagnosticada**:
+  - En el Panel General de Sellado (`pronosticos_2.html` / `pronosticos.html`), el indicador `✍️ [Socio]` que informa de quién sella cada jornada delegaba en `BoteEngine.getSealerForJornada()` (`js/bote-engine.js`).
+  - Dicha función buscaba la jornada previa mediante `sortedJornadas.find(x => x.number === (jornada.number - 1))`.
+  - Como las cuatro primeras jornadas de la temporada 2026-2027 fueron consecutivas (`J.1`, `J.2`, `J.3`, `J.4`), el sellador aparecía hasta la Jornada 4; pero a partir de la `J.6` (al saltarse las jornadas intersemanales/selecciones `J.5`, `J.7`, `J.9`, `J.10`, `J.11`, `J.13`, `J.15`, `J.17`, `J.19`, `J.21`, `J.22`, `J.24`, `J.26`), `jornada.number - 1` nunca existía y devolvía `null`.
+- **Solución Implementada (`js/bote-engine.js`, `pronosticos_2.html`, `pronosticos.html`, `css/styles.css`, `css/light-theme.css`)**:
+  - Se alineó `BoteEngine.getSealerForJornada()` con la contabilidad oficial de `calculateJornadaCosts()`: ordena cronológicamente las jornadas disputadas/activas por la Peña y toma `sortedJornadas[currIdx - 1]` (la jornada real inmediatamente anterior del calendario de la Peña, p. ej. `J.4 -> J.6`, `J.6 -> J.8`, `J.8 -> J.12`, ..., `J.25 -> J.27`), respetando prioridades de `sustitutoSellado` y `sealerId` si existen.
+  - Se incorporó indexación perezosa `O(1)` (`_pMap` y `_loserCache`) dentro de `getSealerForJornada` y soporte dual Modo Oscuro / Modo Claro para `.summary-sealer-badge`.
+
+---
+
 ## Recomendación de Flujo para la IA
 
 Cuando le pidas a una IA que retome el proyecto, la mejor instrucción es:

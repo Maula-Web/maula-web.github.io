@@ -3515,3 +3515,12 @@ html.light-theme #md-analysis-sidebar .bg-slate-900 {
     border-color: #059669 !important;
     color: #065f46 !important;
 }
+
+
+/* Badge de sellador en Panel General de Sellado en Modo Claro */
+.light-theme .summary-sealer-badge,
+[data-theme="light"] .summary-sealer-badge {
+    background: #ffe4e6 !important;
+    color: #e11d48 !important;
+    border: 1px solid #fda4af !important;
+}

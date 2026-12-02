@@ -1179,17 +1179,58 @@ class BoteEngine {
             };
         }
 
-        // 3. Determinar por orden cronológico (el perdedor de la jornada anterior)
-        if (jornada.number === 1) {
+        const jNum = parseInt(jornada.number, 10) || 0;
+
+        // Inicializar cachés O(1) cuando getSealerForJornada se invoca directamente desde el Panel de Sellado
+        if (!this._loserCache) this._loserCache = new Map();
+        if (pronosticos && Array.isArray(pronosticos) && this._pMapSource !== pronosticos) {
+            this._pMapSource = pronosticos;
+            this._pMap = new Map();
+            this._loserCache.clear();
+            pronosticos.forEach(p => {
+                if (!p) return;
+                const jIds = [p.jId, p.jornadaId].filter(x => x !== undefined && x !== null).map(String);
+                const mIds = [p.mId, p.memberId].filter(x => x !== undefined && x !== null).map(String);
+                jIds.forEach(j => {
+                    mIds.forEach(m => {
+                        this._pMap.set(`${j}_${m}`, p);
+                    });
+                });
+            });
+        }
+
+        // 3. Determinar por orden cronológico real de las jornadas de la Peña (sin asumir numeración consecutiva n - 1)
+        if (jNum === 1) {
             const is2026 = (this.config && this.config.temporadaActual ? this.config.temporadaActual : '').includes('2026');
             const targetName = is2026 ? 'edu' : 'luismi';
             const mem = (members || []).find(m => m.name && m.name.toLowerCase().includes(targetName));
             if (mem) {
                 return { id: String(mem.id), name: mem.name || mem.phone, isSustituto: false };
             }
-        } else if (jornada.number > 1) {
-            const sortedJornadas = [...(jornadas || [])].sort((a, b) => a.number - b.number);
-            const prevJornada = sortedJornadas.find(x => x.number === (jornada.number - 1));
+        } else if (jNum > 1) {
+            const sortedJornadas = [...(jornadas || [])]
+                .filter(x => x && !isNaN(parseInt(x.number, 10)))
+                .sort((a, b) => {
+                    const numA = parseInt(a.number, 10) || 0;
+                    const numB = parseInt(b.number, 10) || 0;
+                    if (numA !== numB) return numA - numB;
+                    const parseD = (d) => (window.AppUtils && window.AppUtils.parseDate ? window.AppUtils.parseDate(d) : new Date(d)) || new Date(0);
+                    return parseD(a.date) - parseD(b.date);
+                });
+
+            const currIdx = sortedJornadas.findIndex(x =>
+                (jornada.id !== undefined && jornada.id !== null && String(x.id) === String(jornada.id)) ||
+                parseInt(x.number, 10) === jNum
+            );
+
+            let prevJornada = null;
+            if (currIdx > 0) {
+                prevJornada = sortedJornadas[currIdx - 1];
+            } else if (currIdx === -1) {
+                const earlier = sortedJornadas.filter(x => (parseInt(x.number, 10) || 0) < jNum);
+                if (earlier.length > 0) prevJornada = earlier[earlier.length - 1];
+            }
+
             if (prevJornada) {
                 const loserId = this.getLoserOfJornada(prevJornada, members, jornadas, pronosticos);
                 if (loserId) {

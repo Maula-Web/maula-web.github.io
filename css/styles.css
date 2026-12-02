@@ -5058,3 +5058,11 @@ tr:hover .marcelo-bote-neg {
         padding-right: 14px;
     }
 }
+
+
+/* Badge de sellador en Panel General de Sellado (V1 y V2) */
+.summary-sealer-badge {
+    background: rgba(244, 63, 94, 0.16);
+    color: #fb7185;
+    border: 1px solid rgba(244, 63, 94, 0.38);
+}
