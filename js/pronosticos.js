@@ -4018,7 +4018,11 @@ class PronosticoManager {
                 if (cached) {
                     try {
                         const parsed = JSON.parse(cached);
-                        if (parsed && parsed.available === true && parsed.isMidweek !== true) {
+                        const minJ = (window.AppUtils && typeof window.AppUtils.getMinTargetJornadaNum === 'function')
+                            ? window.AppUtils.getMinTargetJornadaNum(this.jornadas || [])
+                            : 0;
+                        const pJNum = parseInt(parsed && parsed.detectedJornadaNum, 10) || 0;
+                        if (parsed && parsed.available === true && parsed.isMidweek !== true && (minJ === 0 || pJNum >= minJ)) {
                             this.mdAnalysisData = parsed;
                             return;
                         }

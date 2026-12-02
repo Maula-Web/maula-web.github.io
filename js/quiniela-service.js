@@ -186,8 +186,13 @@ class QuinielaService {
             18: '01/11/2026',
             20: '08/11/2026',
             23: '22/11/2026',
-            25: '29/11/2026'
+            25: '29/11/2026',
+            27: '06/12/2026',
+            29: '13/12/2026'
         };
+
+        let lastAssignedSunday = new Date(2026, 11, 13); // 13/12/2026 (J.29)
+        let lastAssignedJNum = 29;
 
         const results = [];
 
@@ -270,13 +275,19 @@ class QuinielaService {
                         isSunday = true;
                     }
 
-                    // Calcular o asignar fecha oficial
+                    // Calcular o asignar fecha oficial dominical
                     let dateStr = KNOWN_DATES[jNum] || '';
-                    if (!dateStr) {
-                        const weeksDiff = jNum - 20;
-                        const d = new Date(2026, 10, 8); // 08/11/2026 (J.20)
-                        d.setDate(d.getDate() + (weeksDiff * 7));
+                    if (dateStr) {
+                        const kp = dateStr.split('/');
+                        lastAssignedSunday = new Date(parseInt(kp[2], 10), parseInt(kp[1], 10) - 1, parseInt(kp[0], 10));
+                        lastAssignedJNum = jNum;
+                    } else if (isSunday) {
+                        const d = new Date(lastAssignedSunday.getTime());
+                        const stepWeeks = jNum > lastAssignedJNum ? 1 : Math.max(1, Math.round((jNum - 25) / 2));
+                        d.setDate(d.getDate() + (stepWeeks * 7));
                         dateStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+                        lastAssignedSunday = d;
+                        lastAssignedJNum = jNum;
                     }
 
                     // Verificar que la fecha oficial corresponda estrictamente a un Domingo

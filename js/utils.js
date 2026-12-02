@@ -1050,14 +1050,36 @@ var AppUtils = (typeof window !== 'undefined' ? window.AppUtils : null) || {
         return null;
     },
 
+    getMinTargetJornadaNum(jornadas = []) {
+        if (!Array.isArray(jornadas) || jornadas.length === 0) return 0;
+        const sorted = jornadas
+            .filter(j => j && j.active !== false && !isNaN(parseInt(j.number, 10)))
+            .slice()
+            .sort((a, b) => parseInt(a.number, 10) - parseInt(b.number, 10));
+
+        const nowMs = Date.now();
+        for (const j of sorted) {
+            const matches = Array.isArray(j.matches) ? j.matches : [];
+            const filled = matches.filter(m => {
+                if (!m || m.result === undefined || m.result === null) return false;
+                const r = String(m.result).trim();
+                return r !== '' && r !== '-' && r.toLowerCase() !== 'por definir';
+            }).length;
+
+            if (filled < 15) {
+                const dObj = j.date ? this.parseDate(j.date) : null;
+                // Descartar jornadas antiguas sin rellenar cuya fecha de domingo pasó hace más de 36 horas
+                if (dObj && (nowMs - dObj.getTime()) > 36 * 3600 * 1000 && filled > 0) {
+                    continue;
+                }
+                return parseInt(j.number, 10) || 0;
+            }
+        }
+        return 0;
+    },
+
     async fetchMDAnalysis({ forceLive = false, jornadas = [] } = {}) {
-        const scoreData = (d) => {
-            if (!d || !Array.isArray(d.matches) || d.matches.length === 0) return -1;
-            const jNum = parseInt(d.detectedJornadaNum, 10) || 0;
-            const availBonus = (d.available === true && d.isMidweek !== true) ? 100000 : 0;
-            const ts = d.updatedAt ? (new Date(d.updatedAt).getTime() / 1e12) : 0;
-            return availBonus + (jNum * 100) + ts;
-        };
+        const minTargetJ = this.getMinTargetJornadaNum(jornadas);
 
         const fetchJsonWithTimeout = async (url, ms = 4000) => {
             const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
@@ -1093,21 +1115,50 @@ var AppUtils = (typeof window !== 'undefined' ? window.AppUtils : null) || {
             fetchJsonWithTimeout(localUrl, 3500)
         ]);
 
-        const candidates = [cloudData, rawRepoData, localData].filter(Boolean);
-        candidates.sort((a, b) => scoreData(b) - scoreData(a));
-        let best = candidates[0] || null;
+        const rawCandidates = [cloudData, rawRepoData, localData].filter(Boolean);
+        const maxSeenJ = rawCandidates.reduce((mx, c) => Math.max(mx, parseInt(c.detectedJornadaNum, 10) || 0), 0);
+        const minValidJornada = Math.max(minTargetJ, maxSeenJ);
+
+        const scoreData = (d) => {
+            if (!d || !Array.isArray(d.matches) || d.matches.length === 0) return -1e9;
+            const jNum = parseInt(d.detectedJornadaNum, 10) || 0;
+            const isStaleJornada = minValidJornada > 0 && jNum < minValidJornada;
+            // Nunca premiar con availBonus una jornada ya pasada/inferior a la próxima jornada objetivo
+            const availBonus = (!isStaleJornada && d.available === true && d.isMidweek !== true) ? 100000 : 0;
+            const stalePenalty = isStaleJornada ? -50000 : 0;
+            const ts = d.updatedAt ? (new Date(d.updatedAt).getTime() / 1e12) : 0;
+            return availBonus + stalePenalty + (jNum * 100) + ts;
+        };
+
+        rawCandidates.sort((a, b) => scoreData(b) - scoreData(a));
+        let best = rawCandidates[0] || null;
 
         const fallbackStandings = (best && best.standings && Array.isArray(best.standings.primera) && best.standings.primera.length > 0)
             ? best.standings
-            : (candidates.find(c => c.standings && Array.isArray(c.standings.primera) && c.standings.primera.length > 0)?.standings || { primera: [], segunda: [] });
+            : (rawCandidates.find(c => c.standings && Array.isArray(c.standings.primera) && c.standings.primera.length > 0)?.standings || { primera: [], segunda: [] });
 
-        // 2. Si el usuario pulsó explícitamente "Actualizar / Sincronizar Ahora" (forceLive === true),
-        //    o si ninguna fuente almacenada tiene aún la jornada de fin de semana disponible, raspar Mundo Deportivo en directo
+        // 2. Disparar raspado en vivo si se fuerza manualmente, si no hay análisis disponible,
+        //    o si la jornada almacenada es anterior a la próxima jornada abierta de la Peña (ej. J.25 < J.27)
+        const bestJNum = best ? (parseInt(best.detectedJornadaNum, 10) || 0) : 0;
+        const needsFreshJornada = !best || best.available !== true || best.isMidweek === true || (minValidJornada > 0 && bestJNum < minValidJornada);
+
         let shouldScrapeLive = forceLive;
-        if (!shouldScrapeLive && (!best || best.available !== true || best.isMidweek === true)) {
-            if (typeof sessionStorage === 'undefined' || !sessionStorage.getItem('maulas_md_live_attempted')) {
+        if (!shouldScrapeLive && needsFreshJornada) {
+            const attemptKey = `maulas_md_live_ts_${minValidJornada || 'latest'}`;
+            let recentlyAttempted = false;
+            if (typeof sessionStorage !== 'undefined') {
+                const lastTs = parseInt(sessionStorage.getItem(attemptKey) || '0', 10);
+                if (lastTs && (Date.now() - lastTs) < 10 * 60 * 1000) {
+                    recentlyAttempted = true;
+                }
+            }
+            if (!recentlyAttempted) {
                 shouldScrapeLive = true;
-                try { sessionStorage.setItem('maulas_md_live_attempted', '1'); } catch (e) {}
+                try {
+                    if (typeof sessionStorage !== 'undefined') {
+                        sessionStorage.setItem(attemptKey, String(Date.now()));
+                    }
+                } catch (e) {}
             }
         }
 
@@ -1115,11 +1166,13 @@ var AppUtils = (typeof window !== 'undefined' ? window.AppUtils : null) || {
             const liveData = await this.scrapeMDLiveFromBrowser(jornadas, fallbackStandings);
             if (liveData && (forceLive || scoreData(liveData) >= scoreData(best))) {
                 best = liveData;
-            } else if (best && typeof window !== 'undefined' && window.db && typeof window.db.collection === 'function') {
-                // Si el raspado en vivo no superó a rawRepoData pero Firestore estaba atrasado, actualizar Firestore
-                if (!cloudData || scoreData(best) > scoreData(cloudData)) {
-                    try { await window.db.collection('config').doc('md_analysis').set(best); } catch (e) {}
-                }
+            }
+        }
+
+        // Si tenemos un candidato mejor que lo guardado en Firestore (ej. vino de GitHub Raw), sincronizar Firestore
+        if (best && typeof window !== 'undefined' && window.db && typeof window.db.collection === 'function') {
+            if (!cloudData || scoreData(best) > scoreData(cloudData)) {
+                try { await window.db.collection('config').doc('md_analysis').set(best); } catch (e) {}
             }
         }
 

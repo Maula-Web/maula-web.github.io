@@ -53,7 +53,44 @@ const TEAM_ALIASES = [
     ['tenerife', 'cdtenerife']
 ];
 
-// Similitud de cadenas
+function toFirestoreValue(val) {
+    if (val === null || val === undefined) return { nullValue: null };
+    if (typeof val === 'boolean') return { booleanValue: val };
+    if (typeof val === 'number') {
+        return Number.isInteger(val) ? { integerValue: String(val) } : { doubleValue: val };
+    }
+    if (typeof val === 'string') return { stringValue: val };
+    if (Array.isArray(val)) {
+        return { arrayValue: { values: val.map(toFirestoreValue) } };
+    }
+    if (typeof val === 'object') {
+        const fields = {};
+        for (const [k, v] of Object.entries(val)) {
+            if (v !== undefined) fields[k] = toFirestoreValue(v);
+        }
+        return { mapValue: { fields } };
+    }
+    return { stringValue: String(val) };
+}
+
+async function syncMDAnalysisToFirestore(payload) {
+    try {
+        const docBody = toFirestoreValue(payload).mapValue;
+        const url = 'https://firestore.googleapis.com/v1/projects/maulasweb/databases/(default)/documents/config/md_analysis';
+        const res = await fetch(url, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(docBody)
+        });
+        if (res.ok) {
+            console.log(`☁️  [MD Bot] Firestore (config/md_analysis) sincronizado con Jornada ${payload.detectedJornadaNum || '--'}.`);
+        } else {
+            console.warn(`⚠️ [MD Bot] Aviso al sincronizar Firestore (HTTP ${res.status}).`);
+        }
+    } catch (e) {
+        console.warn('⚠️ [MD Bot] No se pudo sincronizar config/md_analysis en Firestore:', e.message);
+    }
+}
 function areTeamsSimilar(teamA, teamB) {
     if (!teamA || !teamB) return false;
     const a = cleanTeamStr(teamA);
@@ -423,6 +460,9 @@ async function main() {
 
     fs.writeFileSync(OUTPUT_FILE, JSON.stringify(output, null, 2), 'utf8');
     console.log(`\n💾 Archivo guardado con éxito en: ${OUTPUT_FILE}`);
+
+    // Sincronizar también en Firestore (config/md_analysis) para que la web reciba siempre el último estado al instante
+    await syncMDAnalysisToFirestore(output);
 }
 
 main().catch(err => {
