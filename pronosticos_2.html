@@ -2800,11 +2800,9 @@
                 const stickyTh = document.createElement('th');
                 stickyTh.className = 'summary-sticky-col summary-header-cell';
                 stickyTh.style.minWidth = '115px';
-                const jNumHdr = targetJornadaForHeader ? `J${targetJornadaForHeader.number}` : '';
                 stickyTh.innerHTML = `
-                    <div class="flex items-center justify-between px-1">
+                    <div class="flex items-center px-1">
                         <span class="font-black text-amber-500 text-xs">Jornada</span>
-                        <span class="text-[10px] font-mono text-amber-400 font-bold" title="Indicadores superiores: Jornada ${targetJornadaForHeader ? targetJornadaForHeader.number : ''} (Siguiente a jugar)">LEDs: ${jNumHdr}</span>
                     </div>
                 `;
                 headerRow.appendChild(stickyTh);

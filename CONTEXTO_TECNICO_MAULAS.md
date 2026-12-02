@@ -1865,6 +1865,7 @@ Se eliminaron los umbrales variables y se homogeneizó en toda la plataforma la 
 - **Solución Implementada (`js/bote-engine.js`, `pronosticos_2.html`, `pronosticos.html`, `css/styles.css`, `css/light-theme.css`)**:
   - Se alineó `BoteEngine.getSealerForJornada()` con la contabilidad oficial de `calculateJornadaCosts()`: ordena cronológicamente las jornadas disputadas/activas por la Peña y toma `sortedJornadas[currIdx - 1]` (la jornada real inmediatamente anterior del calendario de la Peña, p. ej. `J.4 -> J.6`, `J.6 -> J.8`, `J.8 -> J.12`, ..., `J.25 -> J.27`), respetando prioridades de `sustitutoSellado` y `sealerId` si existen.
   - Se incorporó indexación perezosa `O(1)` (`_pMap` y `_loserCache`) dentro de `getSealerForJornada` y soporte dual Modo Oscuro / Modo Claro para `.summary-sealer-badge`.
+  - En la cabecera de la primera columna fija del Panel General de Sellado (`pronosticos_2.html`), se eliminó el subtítulo redundante `LEDs: JXX`, dejando limpiamente el título `Jornada`.
 
 ---
 
