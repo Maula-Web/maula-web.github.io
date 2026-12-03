@@ -1,398 +1,52 @@
 {
-  "updatedAt": "2026-12-02T07:27:18.656Z",
-  "available": true,
-  "matchCountWithTarget": 15,
-  "isMidweek": false,
-  "detectedJornadaNum": "27",
-  "closingSchedule": "Sábado 05 (12:30)",
-  "reason": "Análisis disponible y verificado para la próxima jornada oficial.",
-  "matches": [
-    {
-      "num": 1,
-      "home": "RACING S.",
-      "away": "DEPORTIVO",
-      "homeRank": "7º",
-      "awayRank": "13º",
-      "schedule": "SÁBADO, 14:00",
-      "comment": "Solo el Real Madrid ha salido con los tres puntos de El Sardinero. En siete duelos ante su gente, el Racing ha ganado cuatro y empatado dos, un balance que pone cuesta arriba la visita del Deportivo. A los de José Alberto les sonríe la clasificación. Tres triunfos de un tirón les han permitido abrir una buena brecha con el descenso y asomarse a los puestos europeos. Los blanquiazules llegan a Santander con el 1-5 del Barça todavía fresco y el descenso bastante cerca. Son tres jornadas sin ganar, que tampoco celebran una victoria a domicilio en Liga desde el 5 de septiembre. Para romper esa sequía, los coruñeses tendrán que hacer lo que solo ha logrado el Real Madrid en el presente curso.",
-      "percentages": {
-        "quinielista": {
-          "1": 48,
-          "2": 19,
-          "X": 33
-        },
-        "lae": null,
-        "real": {
-          "1": 41,
-          "2": 33,
-          "X": 26
-        }
-      },
-      "recommended": "1X"
-    },
-    {
-      "num": 2,
-      "home": "RAYO",
-      "away": "LEVANTE",
-      "homeRank": "14º",
-      "awayRank": "18º",
-      "schedule": "SÁBADO, 16:15",
-      "comment": "Vallecas pone a prueba a un Levante que aún no ha ganado lejos del Ciutat de València. Los granotas acusan el 1-3 que les endosó el Racing y apenas han sumado dos puntos de los últimos quince. El equipo de Luís Castro necesita cortar esa racha de cinco partidos sin ganar ante un rival que acaba de recuperar el pulso. El Rayo tumbó al Betis en La Cartuja (0-1), contra pronóstico, y se rehízo tras perder dos partidos ligueros consecutivos. Ahora, los de Beñat San José quieren darle continuidad al golpe en Sevilla y resarcirse ante su gente, que les vio caer frente al Valencia en su última cita en casa. Hay tres puntos en juego para tomar aire y dejar a un rival directo más cerca de las últimas plazas.",
-      "percentages": {
-        "quinielista": {
-          "1": 77,
-          "2": 5,
-          "X": 18
-        },
-        "lae": null,
-        "real": {
-          "1": 53,
-          "2": 22,
-          "X": 25
-        }
-      },
-      "recommended": "1X"
-    },
-    {
-      "num": 3,
-      "home": "VILLARREAL",
-      "away": "R.SOCIEDAD",
-      "homeRank": "10º",
-      "awayRank": "6º",
-      "schedule": "SÁBADO, 18:30",
-      "comment": "La previa de este partido se publicará hoy miércoles, una vez finalice el Real Sociedad-Real Madrid.",
-      "percentages": {
-        "quinielista": {
-          "1": 65,
-          "2": 8,
-          "X": 27
-        },
-        "lae": null,
-        "real": {
-          "1": 55,
-          "2": 23,
-          "X": 22
-        }
-      },
-      "recommended": "1X"
-    },
-    {
-      "num": 4,
-      "home": "BARCELONA",
-      "away": "CELTA",
-      "homeRank": "1º",
-      "awayRank": "15º",
-      "schedule": "SÁBADO, 21:00",
-      "comment": "La previa de este partido se publicará hoy miércoles, una vez finalice el Barcelona-At. Madrid.",
-      "percentages": {
-        "quinielista": {
-          "1": 96,
-          "2": 0,
-          "X": 4
-        },
-        "lae": null,
-        "real": {
-          "1": 85,
-          "2": 5,
-          "X": 10
-        }
-      },
-      "recommended": "1"
-    },
-    {
-      "num": 5,
-      "home": "OSASUNA",
-      "away": "ELCHE",
-      "homeRank": "12º",
-      "awayRank": "19º",
-      "schedule": "DOMINGO, 14:00",
-      "comment": "Diez puntos de once. Ese es el botín que ha sacado de sus viajes el Elche, penúltimo por lo que ha dejado escapar en el Martínez Valero, donde solo ha podido rascar un empate. Con ese aval a domicilio se presenta en El Sadar, donde los navarros no pierden desde mediados de septiembre. Jagoba Arrasate ha dado más empaque a Osasuna, que defiende mejor y empieza a encadenar resultados. Los ´rojillos´ llevan tres choques sin perder, después de una victoria y dos empates y tienen ocasión de afianzar esa mejoría ante su gente. El reto pasa por sostener esa firmeza frente a un rival tan productivo lejos de su casa. Los ilicitanos no ganan en Pamplona desde 1959-60. Ha llovido muchísimo desde entonces.",
-      "percentages": {
-        "quinielista": {
-          "1": 64,
-          "2": 10,
-          "X": 26
-        },
-        "lae": null,
-        "real": {
-          "1": 46,
-          "2": 27,
-          "X": 27
-        }
-      },
-      "recommended": "1X2"
-    },
-    {
-      "num": 6,
-      "home": "ATH.CLUB",
-      "away": "R.MADRID",
-      "homeRank": "8º",
-      "awayRank": "3º",
-      "schedule": "DOMINGO, 16:15",
-      "comment": "El comentario de este partido resta pendiente del que el Madrid juega este miércoles en Anoeta contra la Real Sociedad",
-      "percentages": {
-        "quinielista": {
-          "1": 10,
-          "2": 84,
-          "X": 6
-        },
-        "lae": null,
-        "real": {
-          "1": 21,
-          "2": 57,
-          "X": 22
-        }
-      },
-      "recommended": "1X2"
-    },
-    {
-      "num": 7,
-      "home": "GETAFE",
-      "away": "VALENCIA",
-      "homeRank": "17º",
-      "awayRank": "16º",
-      "schedule": "DOMINGO, 18:30",
-      "comment": "Ni Getafe ni Valencia pueden permitirse un paso en falso: los dos llegan con 13 puntos, una sola unidad por encima de la primera plaza de descenso. Los azulones rascaron este lunes un 0-0 en el campo del Espanyol, un punto valioso que, con todo, no esconde su problema de fondo: apenas una victoria en las últimas siete jornadas. Su salida del bache tiene un punto de partida claro, el Coliseum. Enfrente llega un Valencia que, de la mano de Javier Aguirre, va recuperando el aliento poco a poco. Los che han sumado siete de los últimos doce puntos, su mejor tramo de resultados desde el arranque del campeonato. Fuera de Mestalla encadenan dos triunfos por 0-1, ante el Elche y el Rayo, y cuatro encuentros consecutivos sin perder.",
-      "percentages": {
-        "quinielista": {
-          "1": 38,
-          "2": 32,
-          "X": 30
-        },
-        "lae": null,
-        "real": {
-          "1": 39,
-          "2": 29,
-          "X": 32
-        }
-      },
-      "recommended": "1X"
-    },
-    {
-      "num": 8,
-      "home": "AT.MADRID",
-      "away": "BETIS",
-      "homeRank": "2º",
-      "awayRank": "4º",
-      "schedule": "DOMINGO, 21:00",
-      "comment": "El comentario de este partido resta pendiente del que el Atlético juega este miércoles en el Spotify Camp Nou contra el Barça.",
-      "percentages": {
-        "quinielista": {
-          "1": 79,
-          "2": 3,
-          "X": 18
-        },
-        "lae": null,
-        "real": {
-          "1": 58,
-          "2": 20,
-          "X": 22
-        }
-      },
-      "recommended": "1X2"
-    },
-    {
-      "num": 9,
-      "home": "BURGOS",
-      "away": "CÁDIZ",
-      "homeRank": "6º",
-      "awayRank": "19º",
-      "schedule": "LUNES, 16:15",
-      "comment": "Aferrarse a la zona de play-off es la meta del Burgos, sexto y último inquilino de las plazas con premio. El equipo burgalés pretende ligar su tercera victoria seguida en El Plantío, tras superar al Albacete (1-0) y al Celta B (2-1). Quien se presenta en Burgos es un Cádiz que continúa luchando por salir del vagón de cola: los amarillos ocupan la cuarta plaza por abajo, en descenso. Su último desplazamiento terminó con triunfo, un 0-3 sobre la Real Sociedad B. Como precedente, el curso pasado ambos se repartieron los puntos en Burgos (1-1).",
-      "percentages": {
-        "quinielista": {
-          "1": 92,
-          "2": 2,
-          "X": 6
-        },
-        "lae": null,
-        "real": {
-          "1": 52,
-          "2": 21,
-          "X": 27
-        }
-      },
-      "recommended": "1X"
-    },
-    {
-      "num": 10,
-      "home": "CASTELLÓN",
-      "away": "ALMERÍA",
-      "homeRank": "2º",
-      "awayRank": "1º",
-      "schedule": "DOMINGO, 16:15",
-      "comment": "El Skyfi Castalia acoge un cara a cara de altura: el segundo clasificado frente al líder. El Castellón no sabe lo que es perder en las seis últimas jornadas, con cuatro triunfos y dos igualadas, la última un 0-0 en Son Moix ante el Mallorca. Y en su feudo, su hoja de servicios es impecable: cuatro victorias y dos empates. Quien aterriza en Castellón es un Almería que manda en la tabla con cuatro puntos de ventaja, si bien tiene un encuentro más disputado. Los de García Pimienta enlazan cuatro victorias consecutivas y llevan trece jornadas invictos, con once triunfos y dos empates. En el historial reciente, la pasada campaña se vieron las caras en cuatro ocasiones, con dos victorias del Almería, una del Castellón y un empate.",
-      "percentages": {
-        "quinielista": {
-          "1": 48,
-          "2": 24,
-          "X": 28
-        },
-        "lae": null,
-        "real": {
-          "1": 54,
-          "2": 21,
-          "X": 25
-        }
-      },
-      "recommended": "1X"
-    },
-    {
-      "num": 11,
-      "home": "CEUTA",
-      "away": "ALBACETE",
-      "homeRank": "22º",
-      "awayRank": "17º",
-      "schedule": "DOMINGO, 18:30",
-      "comment": "El Ceuta es colista destacado después de ocho derrotas seguidas en una mala racha que el cambio de entrenador no ha sabido revertir. Eso sí, al menos la sensación es que compite más y mejor, aunque no le da para ganar. Aun así, la situación desesperada en la tabla (a nueve puntos de salir del descenso), puede tornarse en menos presión y volver a sumar. En casa, de hecho, últimamente ha perdido por la mínima ante Almería y Oviedo, dos aspirantes a subir. El Albacete, además, es el ejemplo que se puede salir del pozo con una buena dinámica. La llegada de Etxeberria al banquillo se ha traducido en cinco victorias en las últimas seis fechas. Y lo más importante, ya ha salido de la zona roja.",
-      "percentages": {
-        "quinielista": {
-          "1": 6,
-          "2": 74,
-          "X": 20
-        },
-        "lae": null,
-        "real": {
-          "1": 38,
-          "2": 35,
-          "X": 27
-        }
-      },
-      "recommended": "1X2"
-    },
-    {
-      "num": 12,
-      "home": "CÓRDOBA",
-      "away": "LAS PALMAS",
-      "homeRank": "7º",
-      "awayRank": "8º",
-      "schedule": "LUNES, 18:30",
-      "comment": "Duelo entre equipos que acechan la zona de playoff. A un punto del sexto, tanto Córdoba como Las Palmas comparten buena racha, mejores sensaciones y la ilusión de no marcarse límites. Los andaluces llegan con siete jornadas sin perder y en este escenario, cuatro victorias seguidas. Los canarios, mientras, han visto como el nuevo entrenador se adapta perfectamente a la filosofía del club y el juego de toque que quiere Albert Sánchez, de la escuela de la Masía azulgrana, ha influido decisivamente para ganar cinco encuentros de los seis últimos. Y en global, a domicilio, cuatro victorias y cuatro derrotas en ocho salidas. El conjunto de Ania, también sin empates de local.",
-      "percentages": {
-        "quinielista": {
-          "1": 49,
-          "2": 21,
-          "X": 30
-        },
-        "lae": null,
-        "real": {
-          "1": 53,
-          "2": 23,
-          "X": 24
-        }
-      },
-      "recommended": "12"
-    },
-    {
-      "num": 13,
-      "home": "SABADELL",
-      "away": "EIBAR",
-      "homeRank": "13º",
-      "awayRank": "5º",
-      "schedule": "SÁBADO, 16:15",
-      "comment": "Dos equipos que arrancaron bien la temporada, pero se han estancado. Especialmente el Sabadell, que tras el ascenso pareció encajar en la nueva categoría de forma sorprendente, pero el paso de las semanas lo ha confrontado con las exigencias de la nueva categoría (siete jornadas sin ganar). Aun así, se mantiene imbatido en casa, donde firma cuatro empates seguidos. El Eibar, por su parte, empezó muy bien y se sitúo en ascenso directo, pero a mediados de octubre empezó su mala racha: seis partidos sin conocer el triunfo. El pasado sábado, no obstante, volvió a ganar. Lo hizo en Ipurua, pues a domicilio lleva tres derrotas después de vencer sus cuatro primeras salidas.",
-      "percentages": {
-        "quinielista": {
-          "1": 23,
-          "2": 43,
-          "X": 34
-        },
-        "lae": null,
-        "real": {
-          "1": 40,
-          "2": 31,
-          "X": 29
-        }
-      },
-      "recommended": "X"
-    },
-    {
-      "num": 14,
-      "home": "SPORTING",
-      "away": "GRANADA",
-      "homeRank": "10º",
-      "awayRank": "3º",
-      "schedule": "DOMINGO, 18:30",
-      "comment": "El Sporting ha entrado otra vez en barrena. Un punto de los últimos doce, con dos derrotas en casa (ante Valladolid y Las Palmas), han supuesto un frenazo en la escalada de un equipo que compite, pero que la falta de efectividad arriba le condena ante teóricos rivales directos por la parte media-alta de la tabla. Uno de ellos podría ser perfectamente el Granada, que arrancó dubitativo la temporada (sumó 8 de los primeros 21 puntos), pero que anda en su mejor momento. Pacheta y los suyos encadenan ocho jornadas sin perder, con siete victorias incluidas. Y fuera ha sumado diez de los últimos doce puntos, siendo el tercer mejor visitante del campeonato, solamente superado por Castellón y Almería, los únicos equipos que andan por delante suyo en la tabla.",
-      "percentages": {
-        "quinielista": {
-          "1": 30,
-          "2": 37,
-          "X": 33
-        },
-        "lae": null,
-        "real": {
-          "1": 41,
-          "2": 30,
-          "X": 29
-        }
-      },
-      "recommended": "1X2"
-    },
-    {
-      "num": 15,
-      "home": "SEVILLA",
-      "away": "MÁLAGA",
-      "homeRank": "5º",
-      "awayRank": "20º",
-      "schedule": "LUNES, 21:00",
-      "comment": "Derbi andaluz de contrastes. Mientras el Sevilla se está destapando como un bloque que compite ante cualquiera, el Málaga sigue sin ganar (tras catorce jornadas). Los locales han dejado la portería a cero en tres de sus siete compromisos en el Pizjuán, mientras los visitantes, a pesar de la mala racha, han competido en casi todas sus salidas. Sólo en el Metropolitano (2-0) y el Bernabéu (4-0) han perdido por más de un gol, recibiendo dos o menos en seis de siete desplazamientos. Lógicamente, no le basta para ganar, pero ha mejorado prestaciones ofensivas: ha anotado en seis de las últimas siete fechas.",
-      "percentages": {
-        "quinielista": {
-          "1": 0,
-          "2": 40,
-          "X": 4
-        },
-        "lae": null,
-        "real": {
-          "1": 12,
-          "2": 27,
-          "X": 25
-        }
-      },
-      "recommended": "2-1"
-    }
-  ],
+  "updatedAt": "2026-12-03T10:22:20.300Z",
+  "available": false,
+  "matchCountWithTarget": 0,
+  "isMidweek": null,
+  "detectedJornadaNum": null,
+  "closingSchedule": null,
+  "reason": "Los análisis de la próxima jornada aún no han sido publicados por Mundo Deportivo.",
+  "matches": [],
   "standings": {
     "primera": [
       {
         "pos": 1,
         "team": "Barcelona",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/3.png?width=44&amp;height=44",
-        "pts": 39,
-        "pj": 14,
-        "pg": 13,
+        "pts": 42,
+        "pj": 15,
+        "pg": 14,
         "pe": 0,
         "pp": 1,
-        "gf": 56,
-        "gc": 16,
-        "dif": 40
+        "gf": 58,
+        "gc": 17,
+        "dif": 41
       },
       {
         "pos": 2,
-        "team": "Atlético",
-        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/42.png?width=44&amp;height=44",
-        "pts": 34,
-        "pj": 14,
-        "pg": 11,
-        "pe": 1,
-        "pp": 2,
-        "gf": 29,
-        "gc": 12,
-        "dif": 17
+        "team": "Real Madrid",
+        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/1.png?width=44&amp;height=44",
+        "pts": 36,
+        "pj": 15,
+        "pg": 12,
+        "pe": 0,
+        "pp": 3,
+        "gf": 38,
+        "gc": 13,
+        "dif": 25
       },
       {
         "pos": 3,
-        "team": "Real Madrid",
-        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/1.png?width=44&amp;height=44",
-        "pts": 33,
-        "pj": 14,
+        "team": "Atlético",
+        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/42.png?width=44&amp;height=44",
+        "pts": 34,
+        "pj": 15,
         "pg": 11,
-        "pe": 0,
+        "pe": 1,
         "pp": 3,
-        "gf": 34,
-        "gc": 13,
-        "dif": 21
+        "gf": 30,
+        "gc": 14,
+        "dif": 16
       },
       {
         "pos": 4,
@@ -425,13 +79,13 @@
         "team": "R. Sociedad",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/16.png?width=44&amp;height=44",
         "pts": 22,
-        "pj": 14,
+        "pj": 15,
         "pg": 7,
         "pe": 1,
-        "pp": 6,
+        "pp": 7,
         "gf": 25,
-        "gc": 27,
-        "dif": -2
+        "gc": 31,
+        "dif": -6
       },
       {
         "pos": 7,
