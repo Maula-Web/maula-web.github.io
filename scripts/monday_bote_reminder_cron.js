@@ -58,11 +58,6 @@ function formatCurrency(val) {
     }) + ' €';
 }
 
-async function main() {
-    console.log('\n=============================================================');
-    console.log('  🪙 PEÑA MAULAS - RECORDATORIO AUTOMÁTICO DE SALDO DEL BOTE ');
-    console.log('=============================================================\n');
-
 function getMadridTimeInfo(now = new Date()) {
     const parts = new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Europe/Madrid',
