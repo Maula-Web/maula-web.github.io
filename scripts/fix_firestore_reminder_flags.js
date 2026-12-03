@@ -19,11 +19,11 @@ const app = initializeApp({ credential: cert(serviceAccount) });
 const db = getFirestore(app);
 
 async function run() {
-    console.log('🔄 Actualizando marcas de recordatorio en Firestore...');
-    const madridDate = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
-    const todayMadridStr = madridDate.toLocaleDateString('es-ES');
+    console.log('🔄 Actualizando marcas de recordatorio en Firestore (ejecución manual de emergencia)...');
+    const todayMadridStr = new Intl.DateTimeFormat('es-ES', {
+        timeZone: 'Europe/Madrid'
+    }).format(new Date());
 
-    // 1. Marcar todas las jornadas activas con thursdayReminderSent: true y thursdayReminderDate
     const snap = await db.collection('jornadas').where('active', '==', true).get();
     console.log(`Encontradas ${snap.size} jornadas activas.`);
     for (const doc of snap.docs) {
@@ -35,26 +35,7 @@ async function run() {
         console.log(`✅ Jornada ${j.number || doc.id} actualizada: thursdayReminderSent=true, thursdayReminderDate=${todayMadridStr}`);
     }
 
-    // 2. Registrar en push_log para garantizar bloqueo de duplicados
-    await db.collection('push_log').add({
-        type: 'telegram_thursday_reminder',
-        jornada: 20,
-        dateStr: todayMadridStr,
-        sentAt: new Date().toISOString(),
-        source: 'hotfix-flag-cleanup',
-        notes: 'Marcado preventivo global para bloquear reenvios desde navegadores'
-    });
-
-    await db.collection('push_log').add({
-        type: 'telegram_thursday_reminder',
-        jornada: 21,
-        dateStr: todayMadridStr,
-        sentAt: new Date().toISOString(),
-        source: 'hotfix-flag-cleanup',
-        notes: 'Marcado preventivo global para bloquear reenvios desde navegadores'
-    });
-
-    console.log('🏁 Limpieza completada con éxito.');
+    console.log('🏁 Limpieza manual completada con éxito.');
 }
 
 run().then(() => process.exit(0)).catch(err => {

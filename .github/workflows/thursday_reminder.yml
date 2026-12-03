@@ -1,40 +1,100 @@
 name: Recordatorio Quiniela Jueves
-run-name: ⏰ Recordatorio Quiniela Jueves 16:30
+run-name: ⏰ Recordatorio Quiniela Jueves (${{ github.event_name }})
 
 on:
   schedule:
-    # Programado en minutos no congestionados (:15 y :35) con ventana de reintento.
-    # Madrid Verano (CEST, UTC+2):
-    # - 14:15 UTC = 16:15 Madrid
-    # - 14:35 UTC = 16:35 Madrid (reintento automático si hay cola de espera en runners)
+    # Cobertura escalonada con entradas cron independientes desde el miércoles 12:17 UTC
+    # hasta el jueves 15:35 UTC en minutos no congestionados (:17, :47, :15, :35).
+    # En GitHub Actions cada línea `- cron:` mantiene su propio turno en cola sin fusionarse,
+    # lo que garantiza que —tanto si no hay retraso (0h) como si GitHub acumula colas de
+    # entre 2h y 18h— siempre entren ejecuciones en horario de Madrid:
+    #   1) Desde primera hora del jueves -> envía el aviso semanal de Telegram ("¡¡Por fin es jueves!! 🐸")
+    #   2) En la franja previa al cierre (14:45 - 16:58 Madrid) -> envía el Push móvil a pendientes
+    - cron: '17 12 * * 3'
+    - cron: '17 15 * * 3'
+    - cron: '17 17 * * 3'
+    - cron: '17 19 * * 3'
+    - cron: '17 21 * * 3'
+    - cron: '17 23 * * 3'
+    - cron: '17 1 * * 4'
+    - cron: '17 3 * * 4'
+    - cron: '17 5 * * 4'
+    - cron: '17 6 * * 4'
+    - cron: '17 7 * * 4'
+    - cron: '47 7 * * 4'
+    - cron: '17 8 * * 4'
+    - cron: '47 8 * * 4'
+    - cron: '17 9 * * 4'
+    - cron: '17 11 * * 4'
+    - cron: '17 13 * * 4'
     - cron: '15 14 * * 4'
     - cron: '35 14 * * 4'
-    # Madrid Invierno (CET, UTC+1):
-    # - 15:15 UTC = 16:15 Madrid
-    # - 15:35 UTC = 16:35 Madrid (reintento automático si hay cola de espera en runners)
     - cron: '15 15 * * 4'
     - cron: '35 15 * * 4'
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/thursday_reminder.yml'
+      - 'scripts/thursday_reminder_cron.js'
   workflow_dispatch:
-    # Permite ejecutarlo manualmente en cualquier momento desde la pestaña "Actions" de GitHub
+    inputs:
+      mode:
+        description: 'Modo de ejecución del recordatorio'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - send_telegram
+          - send_push
+          - force_telegram
+          - force_push
 
 jobs:
   send-reminder:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Comprobar ventana horaria en Madrid
+        id: window
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "Ejecución manual solicitada (modo: ${{ inputs.mode || 'auto' }}). Continuando..."
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          DOW=$(TZ=Europe/Madrid date +%u)
+          HM_RAW=$(TZ=Europe/Madrid date +%H%M)
+          HM_DEC=$((10#$HM_RAW))
+          echo "Hora actual en Madrid: día=$DOW (4=Jueves), HHMM=$HM_RAW"
+          if [ "$DOW" = "4" ] && [ "$HM_DEC" -lt 1700 ]; then
+            echo "✅ Jueves antes del cierre de las 17:00h en Madrid. Ejecutando comprobación..."
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ℹ️ Fuera de ventana operativa de jueves (< 17:00h Madrid). Salida rápida sin consumir Firestore."
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Descargar repositorio
+        if: steps.window.outputs.should_run == 'true'
         uses: actions/checkout@v4
 
       - name: Configurar Node.js
+        if: steps.window.outputs.should_run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
 
       - name: Instalar dependencias
-        run: npm install
+        if: steps.window.outputs.should_run == 'true'
+        run: npm ci || npm install
 
-      - name: Ejecutar Recordatorio Push de Quiniela
+      - name: Ejecutar Recordatorio de Quiniela (Telegram + Push)
+        if: steps.window.outputs.should_run == 'true'
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
+          REMINDER_MODE: ${{ inputs.mode || 'auto' }}
         run: node scripts/thursday_reminder_cron.js

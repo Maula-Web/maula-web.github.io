@@ -1,11 +1,10 @@
 name: Fix Reminder Flags Firestore
-run-name: 🛠️ Fix Reminder Flags Firestore
+run-name: 🛠️ Fix Reminder Flags Firestore (Solo Manual)
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
+    # Desactivado en push para no sobreescribir thursdayReminderDate cada vez que se despliega código.
+    # Solo disponible manualmente en caso de emergencia.
 
 jobs:
   fix-flags:
@@ -18,9 +17,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci || npm install
 
       - name: Run Fix Firestore Flags
         env:

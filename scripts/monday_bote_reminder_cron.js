@@ -63,26 +63,87 @@ async function main() {
     console.log('  🪙 PEÑA MAULAS - RECORDATORIO AUTOMÁTICO DE SALDO DEL BOTE ');
     console.log('=============================================================\n');
 
+function getMadridTimeInfo(now = new Date()) {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Madrid',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+    }).formatToParts(now);
+
+    const map = {};
+    for (const p of parts) {
+        if (p.type !== 'literal') map[p.type] = p.value;
+    }
+
+    const weekdayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    const year = Number(map.year);
+    const month = Number(map.month);
+    const dayOfMonth = Number(map.day);
+    let hour = Number(map.hour);
+    if (hour === 24) hour = 0;
+    const minute = Number(map.minute);
+
+    return {
+        dayOfWeek: weekdayMap[map.weekday] ?? 0,
+        hour,
+        minute,
+        hm: hour * 100 + minute,
+        hhmmStr: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`,
+        dateStr: `${dayOfMonth}/${month}/${year}`,
+        isoDate: `${year}-${String(month).padStart(2, '0')}-${String(dayOfMonth).padStart(2, '0')}`
+    };
+}
+
+async function main() {
+    console.log('\n=============================================================');
+    console.log('  🪙 PEÑA MAULAS - RECORDATORIO AUTOMÁTICO DE SALDO DEL BOTE ');
+    console.log('=============================================================\n');
+
     // Comprobación de hora local en Madrid si se ejecuta de forma programada por cron
     const isManualRun = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' || process.argv.includes('--force');
-    const madridDate = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
-    const madridDay = madridDate.getDay(); // 1 = Lunes
-    const madridHour = madridDate.getHours();
-    const todayMadridStr = madridDate.toLocaleDateString('es-ES');
+    const madridInfo = getMadridTimeInfo();
+    const todayMadridStr = madridInfo.dateStr;
 
     if (!isManualRun) {
-        if (madridDay !== 1) {
-            console.log(`ℹ️ Hoy no es lunes en Madrid (día ${madridDay}). Omitiendo.`);
+        if (madridInfo.dayOfWeek !== 1) {
+            console.log(`ℹ️ Hoy no es lunes en Madrid (día ${madridInfo.dayOfWeek}). Omitiendo.`);
             return;
         }
-        // Ventana flexible matinal entre 09:00 y 11:30 para compensar colas de GitHub Actions
-        if (madridHour < 9 || (madridHour === 11 && madridDate.getMinutes() > 30) || madridHour > 11) {
-            console.log(`ℹ️ Hora actual en Madrid: ${madridHour}:xx. Fuera de la ventana matinal (09:00 - 11:30). Omitiendo.`);
+        // Ventana flexible entre 08:30 y 16:00 para compensar colas de GitHub Actions
+        if (madridInfo.hm < 830 || madridInfo.hm > 1600) {
+            console.log(`ℹ️ Hora actual en Madrid: ${madridInfo.hhmmStr}. Fuera de la ventana de lunes (08:30 - 16:00). Omitiendo.`);
             return;
         }
     }
 
     const { db, messaging } = initFirebase();
+
+    // Deduplicación diaria estricta en push_log para no enviar más de una vez por lunes
+    if (!process.argv.includes('--force')) {
+        const prevSnap = await db.collection('push_log')
+            .where('type', '==', 'monday_bote_reminder_cron')
+            .get();
+
+        const alreadySentToday = !prevSnap.empty && prevSnap.docs.some(d => {
+            const data = d.data();
+            if (data.dateStr === todayMadridStr || data.isoDate === madridInfo.isoDate) return true;
+            if (data.sentAt) {
+                const sentInfo = getMadridTimeInfo(new Date(data.sentAt));
+                return sentInfo.dateStr === todayMadridStr;
+            }
+            return false;
+        });
+
+        if (alreadySentToday) {
+            console.log(`ℹ️ El recordatorio de saldo bajo en bote ya se procesó hoy lunes (${todayMadridStr}). Omitiendo para evitar duplicados.`);
+            return;
+        }
+    }
 
     // 2. Cargar configuración de Bote
     let config = {
@@ -335,13 +396,15 @@ async function main() {
     // 8. Registro de auditoría en push_log
     await db.collection('push_log').add({
         type: 'monday_bote_reminder_cron',
+        dateStr: todayMadridStr,
+        isoDate: madridInfo.isoDate,
         threshold: UMBRAL_ALERTA,
         affectedMembersCount: targetMembers.length,
         devicesTargeted: notificationsToSend.length,
         sent: response.successCount,
         failed: response.failureCount,
         sentAt: new Date().toISOString(),
-        source: 'github-actions'
+        source: isManualRun ? 'manual-dispatch' : 'github-actions'
     });
 
     console.log('\n📝 Registro guardado en push_log de Firestore.');

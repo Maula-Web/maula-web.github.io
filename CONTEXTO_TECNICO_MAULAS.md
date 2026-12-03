@@ -1878,6 +1878,21 @@ Se eliminaron los umbrales variables y se homogeneizó en toda la plataforma la 
 
 ---
 
+## 75. DESACOPLAMIENTO Y BLINDAJE FRENTE A COLAS EN RECORDATORIOS DE JUEVES (TELEGRAM Y PUSH) Y LUNES (BOTE)
+- **Diagnóstico**:
+  1. **Pérdida del aviso matinal de Telegram (`config/reminder`)**: El aviso semanal (`"¡¡Por fin es jueves!! 🐸..."`) estaba configurado en Firestore con `day: 4` y `hour: 0` (`00:00h`), pero al desactivar el disparo desde navegador (`c8ee190`) quedó acoplado únicamente al cron vespertino (`16:15–16:35`), ignorando `rem.day`, `rem.hour`, `rem.startDate` y `rem.endDate`.
+  2. **Retrasos de 7 a 13 horas en `schedule` de GitHub Actions**: Los runners gratuitos de GitHub Actions acumulaban entre 7 y 9 horas de demora los jueves (ejecutándose entre las `22:12` y las `00:57` hora Madrid) y hasta 13 horas los lunes (`20:10–21:40` UTC). Al entrar fuera de las ventanas cerradas (`16:00–17:15` jueves y `09:00–11:30` lunes), los scripts abortaban sin enviar nada desde mediados de octubre. Además, GitHub fusiona ejecuciones pendientes de una misma expresión `*/N`, mientras que conserva turnos independientes para cada entrada `- cron:` distinta.
+  3. **Sobreescritura accidental en cada despliegue (`fix_reminder_flags.yml`)**: El workflow temporal de emergencia seguía activo en `on: push: branches: [main]`, marcando `thursdayReminderSent: true` y `thursdayReminderDate: <hoy>` en todas las jornadas activas tras cada commit, bloqueando los envíos si se hacía un `push` en jueves.
+- **Solución Implementada (`.github/workflows/thursday_reminder.yml`, `scripts/thursday_reminder_cron.js`, `.github/workflows/monday_bote_reminder.yml`, `scripts/monday_bote_reminder_cron.js`, `.github/workflows/fix_reminder_flags.yml`, `scripts/fix_firestore_reminder_flags.js`)**:
+  - **Retirada del trigger `push` en `fix_reminder_flags.yml`**: Queda restringido exclusivamente a `workflow_dispatch` manual y sin inserciones ficticias en `push_log`.
+  - **Separación de canales del jueves en `scripts/thursday_reminder_cron.js`**:
+    * **Canal 1 (Telegram grupal)**: Se evalúa de forma independiente respetando `day`, `hour`, `startDate` y `endDate` de `config/reminder` (desde primera hora del jueves hasta las `16:59h`), con fallback automático a texto plano si algún carácter rompe el parseador Markdown de Telegram y deduplicación diaria estricta en `jornadas/{id}.thursdayReminderDate` y `push_log` (`telegram_thursday_reminder`).
+    * **Canal 2 (Push móvil FCM/APNs a pendientes)**: Se evalúa de forma independiente en la franja previa al cierre (`14:45 – 16:58` hora Madrid, estrictamente antes de las `17:00h`), con acotación por temporada activa (`temporadaActual`) y deduplicación diaria en `push_log` (`thursday_reminder_cron`).
+    * Soporta modos explícitos por `workflow_dispatch` (`auto`, `send_telegram`, `send_push`, `force_telegram`, `force_push`).
+  - **Cobertura escalonada anti-retrasos y filtro ligero de 1 segundo**: Múltiples entradas `- cron:` independientes desde el día previo (`miércoles 12:17 UTC` a `jueves 15:35 UTC` para jueves; `domingo 17:27 UTC` a `lunes 12:27 UTC` para lunes) combinadas con un paso inicial ligero en Bash (`TZ=Europe/Madrid`) que descarta en 1 segundo las ejecuciones fuera de día/ventana sin clonar el repositorio ni consumir lecturas de Firestore, y deduplicación diaria también añadida a `monday_bote_reminder_cron.js`.
+
+---
+
 ## Recomendación de Flujo para la IA
 
 Cuando le pidas a una IA que retome el proyecto, la mejor instrucción es:

@@ -1,15 +1,24 @@
 name: Recordatorio Saldo Bote Lunes
-run-name: 🪙 Recordatorio Saldo Bote Lunes 09:00
+run-name: 🪙 Recordatorio Saldo Bote Lunes (${{ github.event_name }})
 
 on:
   schedule:
-    # Programado en minutos no congestionados (:15 y :45) con reintento automático
-    # Madrid Verano (CEST, UTC+2): 07:15 UTC (09:15 Madrid) y 07:45 UTC (09:45 Madrid)
+    # Cobertura escalonada con entradas cron independientes desde el domingo 17:27 UTC
+    # hasta el lunes 11:27 UTC para absorber retrasos de cola en GitHub Actions (de 0h a 18h).
+    # Garantiza la entrega puntual los lunes por la mañana en Madrid con deduplicación diaria estricta.
+    - cron: '27 17 * * 0'
+    - cron: '27 19 * * 0'
+    - cron: '27 21 * * 0'
+    - cron: '27 23 * * 0'
+    - cron: '27 1 * * 1'
+    - cron: '27 3 * * 1'
+    - cron: '27 5 * * 1'
     - cron: '15 7 * * 1'
     - cron: '45 7 * * 1'
-    # Madrid Invierno (CET, UTC+1): 08:15 UTC (09:15 Madrid) y 08:45 UTC (09:45 Madrid)
     - cron: '15 8 * * 1'
     - cron: '45 8 * * 1'
+    - cron: '27 10 * * 1'
+    - cron: '27 12 * * 1'
   workflow_dispatch:
     # Permite dispararlo manualmente en cualquier momento desde la pestaña "Actions" de GitHub
 
@@ -18,18 +27,42 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Comprobar ventana horaria de lunes en Madrid
+        id: window
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          DOW=$(TZ=Europe/Madrid date +%u)
+          HM_RAW=$(TZ=Europe/Madrid date +%H%M)
+          HM_DEC=$((10#$HM_RAW))
+          echo "Hora actual en Madrid: día=$DOW (1=Lunes), HHMM=$HM_RAW"
+          if [ "$DOW" = "1" ] && [ "$HM_DEC" -ge 830 ] && [ "$HM_DEC" -le 1600 ]; then
+            echo "✅ Lunes dentro de ventana operativa (08:30 - 16:00 Madrid). Continuando..."
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ℹ️ Fuera de ventana de lunes (08:30 - 16:00 Madrid). Salida rápida."
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Descargar repositorio
+        if: steps.window.outputs.should_run == 'true'
         uses: actions/checkout@v4
 
       - name: Configurar Node.js
+        if: steps.window.outputs.should_run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
 
       - name: Instalar dependencias
-        run: npm install
+        if: steps.window.outputs.should_run == 'true'
+        run: npm ci || npm install
 
       - name: Ejecutar Recordatorio Push de Saldo de Bote
+        if: steps.window.outputs.should_run == 'true'
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
