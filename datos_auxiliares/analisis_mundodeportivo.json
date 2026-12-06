@@ -1,416 +1,356 @@
 {
-  "updatedAt": "2026-12-04T17:07:21.022Z",
-  "available": true,
-  "matchCountWithTarget": 15,
-  "isMidweek": false,
-  "detectedJornadaNum": "27",
-  "closingSchedule": "Sábado 05 (12:30)",
-  "reason": "Análisis disponible y verificado para la próxima jornada oficial.",
+  "updatedAt": "2026-12-06T02:58:06.511Z",
+  "available": false,
+  "matchCountWithTarget": 0,
+  "isMidweek": true,
+  "detectedJornadaNum": "28",
+  "closingSchedule": "Martes 08 (17:00)",
+  "reason": "Los análisis publicados en Mundo Deportivo corresponden a una jornada entre semana (Champions/Copa) y no a la jornada oficial de la Peña Maulas.",
   "matches": [
     {
       "num": 1,
-      "home": "RACING S.",
-      "away": "DEPORTIVO",
-      "homeRank": "7º",
-      "awayRank": "13º",
-      "schedule": "SÁBADO, 14:00",
-      "comment": "Solo el Real Madrid ha salido con los tres puntos de El Sardinero. En siete duelos ante su gente, el Racing ha ganado cuatro y empatado dos, un balance que pone cuesta arriba la visita del Deportivo. A los de José Alberto les sonríe la clasificación. Tres triunfos de un tirón les han permitido abrir una buena brecha con el descenso y asomarse a los puestos europeos. Los blanquiazules llegan a Santander con el 1-5 del Barça todavía fresco y el descenso bastante cerca. Son tres jornadas sin ganar, que tampoco celebran una victoria a domicilio en Liga desde el 5 de septiembre. Para romper esa sequía, los coruñeses tendrán que hacer lo que solo ha logrado el Real Madrid en el presente curso.",
+      "home": "VILLARREAL",
+      "away": "SABAH",
+      "homeRank": "24º",
+      "awayRank": "33º",
+      "schedule": "MARTES, 18:45",
+      "comment": "La Cerámica recoge el testigo de Praga. El Villarreal, que salió de la capital checa con un triunfo ante el Slavia, necesita tumbar al Sabah para seguir en la pelea por la eliminatoria de acceso a octavos. Al ´submarino´ le quedan tres jornadas y tiene seis puntos, así que un tropiezo en casa complicaría mucho sus cuentas. El cuadro azerí solo ha ganado un encuentro en toda la fase de Liga y ha caído en cada una de sus salidas. Ese balance refuerza el favoritismo local y el equipo amarillo tiene la ocasión de hacerlo valer ante su propia grada antes de las dos últimas citas de enero. Una victoria dejaría el billete todavía por resolver, pero le permitiría encarar el cierre de la fase de Liga con más opciones.",
       "percentages": {
         "quinielista": {
-          "1": 46,
-          "2": 25,
-          "X": 29
+          "1": 99,
+          "2": 1,
+          "X": 0
         },
-        "lae": {
-          "1": 53,
-          "2": 20,
-          "X": 27
-        },
+        "lae": null,
         "real": {
-          "1": 40,
-          "2": 34,
-          "X": 26
+          "1": 76,
+          "2": 8,
+          "X": 16
         }
       },
-      "recommended": "1X"
+      "recommended": "1"
     },
     {
       "num": 2,
-      "home": "RAYO",
-      "away": "LEVANTE",
-      "homeRank": "14º",
-      "awayRank": "18º",
-      "schedule": "SÁBADO, 16:15",
-      "comment": "Vallecas pone a prueba a un Levante que aún no ha ganado lejos del Ciutat de València. Los granotas acusan el 1-3 que les endosó el Racing y apenas han sumado dos puntos de los últimos quince. El equipo de Luís Castro necesita cortar esa racha de cinco partidos sin ganar ante un rival que acaba de recuperar el pulso. El Rayo tumbó al Betis en La Cartuja (0-1), contra pronóstico, y se rehízo tras perder dos partidos ligueros consecutivos. Ahora, los de Beñat San José quieren darle continuidad al golpe en Sevilla y resarcirse ante su gente, que les vio caer frente al Valencia en su última cita en casa. Hay tres puntos en juego para tomar aire y dejar a un rival directo más cerca de las últimas plazas.",
+      "home": "MAN.UNITED",
+      "away": "RB LEIPZIG",
+      "homeRank": "19º",
+      "awayRank": "23º",
+      "schedule": "MARTES, 21:00",
+      "comment": "Old Trafford mide este martes la urgencia de dos equipos que hacen cuentas en la Champions. Al Manchester United, agobiado en la Premier, el 2-2 de Oporto le dejó con siete puntos en Europa. El balance de los de Pochettino, con dos victorias, dos derrotas y un empate, les da hoy para meterse en la repesca, aunque todavía necesitan sumar cinco más para pasar de ronda. Con el ambiente cargado en las gradas, el Leipzig se presenta con sus propios apuros. Anda algo más abajo en la clasificación y otra derrota le complicaría seriamente la vida. Su expediente como visitante explica parte del atasco alemán: en las dos salidas que ha tenido hasta ahora, ha encajado cuatro goles y solo ha marcado un gol en cada partido.",
       "percentages": {
         "quinielista": {
-          "1": 59,
-          "2": 14,
-          "X": 27
+          "1": 58,
+          "2": 18,
+          "X": 24
         },
-        "lae": {
-          "1": 66,
-          "2": 12,
-          "X": 22
-        },
+        "lae": null,
         "real": {
-          "1": 53,
-          "2": 22,
-          "X": 25
+          "1": 47,
+          "2": 30,
+          "X": 23
         }
       },
-      "recommended": "1X"
+      "recommended": "1X2"
     },
     {
       "num": 3,
-      "home": "VILLARREAL",
-      "away": "R.SOCIEDAD",
-      "homeRank": "10º",
-      "awayRank": "6º",
-      "schedule": "SÁBADO, 18:30",
-      "comment": "Tres derrotas seguidas, las dos últimas de las que hacen daño ante su afición, han cortado la escalada de la Real Sociedad. Los donostiarras ocupan el puesto que da acceso a la Conference League, pero llevan un partido más y el colchón se estrecha. En La Cerámica les espera un Villarreal que también apunta a Europa. Los ´groguets´ han ganado dos de sus tres últimos partidos y solo cedieron en el Camp Nou, donde llegaron a mandar por 0-2. Su asignatura sigue siendo los partidos que disputa ante su público. Como local ha sacado adelante dos de sus seis citas. Un balance que le obliga a apretar si quiere instalarse en la zona noble. Ante lel equipo de Matarazzo tiene la ocasión de mejorar sus números frente a un rival directo.",
+      "home": "ROMA",
+      "away": "SPORTING PORT.",
+      "homeRank": "25º",
+      "awayRank": "9º",
+      "schedule": "MARTES, 21:00",
+      "comment": "Un punto en el Olímpico dejaría al Sporting de Portugal con pie y medio en la siguiente ronda de la Champions. Los lisboetas solo han perdido una vez y siguen invictos a domicilio. A la Roma, en cambio, este martes le toca ganar. Ni el empate en el Parque de los Príncipes ha bastado para meterla entre los 24 primeros. Tiene cinco puntos y afronta la cita tras su frenazo en la Serie A. El Bolonia le ganó 1-0 el pasado viernes y puso fin a trece jornadas sin perder, las cinco últimas saldadas con triunfo. Gasperini tiene que devolverle el pulso a una Roma que venía lanzada en Italia. En casa le toca llevar la iniciativa ante un Sporting al que las cuentas le permiten esperar su ocasión.",
       "percentages": {
         "quinielista": {
-          "1": 56,
-          "2": 20,
-          "X": 24
+          "1": 88,
+          "2": 8,
+          "X": 4
         },
-        "lae": {
-          "1": 61,
-          "2": 16,
-          "X": 23
-        },
+        "lae": null,
         "real": {
-          "1": 52,
-          "2": 25,
-          "X": 23
+          "1": 56,
+          "2": 19,
+          "X": 25
         }
       },
       "recommended": "1X"
     },
     {
       "num": 4,
-      "home": "BARCELONA",
-      "away": "CELTA",
-      "homeRank": "1º",
-      "awayRank": "15º",
-      "schedule": "SÁBADO, 21:00",
-      "comment": "A un punto del descenso y con solo dos empates en cinco jornadas seguidas sin ganar, el Celta busca en el Camp Nou una victoria que se le resiste. El peor destino para romper la racha del equipo de Giráldez. El Barça viene de batir al Atlético por segunda vez en menos de un mes y el golpe se nota en la tabla. Los azulgranas conservan seis puntos de ventaja sobre el Real Madrid y ya le sacan ocho al conjunto rojiblanco. La factura del esfuerzo se vio en el tramo final, cuando al equipo de Flick le pesaron las piernas. Con Lamine Yamal entre los tocados, el técnico azulgrana moverá el once este sábado. A los vigueses les toca medir el fondo de armario del líder con la urgencia de sumar para alejarse de la quema.",
-      "percentages": {
-        "quinielista": {
-          "1": 96,
-          "2": 1,
-          "X": 3
-        },
-        "lae": {
-          "1": 88,
-          "2": 5,
-          "X": 7
-        },
-        "real": {
-          "1": 82,
-          "2": 7,
-          "X": 11
-        }
-      },
-      "recommended": "1"
-    },
-    {
-      "num": 5,
-      "home": "OSASUNA",
-      "away": "ELCHE",
-      "homeRank": "12º",
-      "awayRank": "19º",
-      "schedule": "DOMINGO, 14:00",
-      "comment": "Diez puntos de once. Ese es el botín que ha sacado de sus viajes el Elche, penúltimo por lo que ha dejado escapar en el Martínez Valero, donde solo ha podido rascar un empate. Con ese aval a domicilio se presenta en El Sadar, donde los navarros no pierden desde mediados de septiembre. Jagoba Arrasate ha dado más empaque a Osasuna, que defiende mejor y empieza a encadenar resultados. Los ´rojillos´ llevan tres choques sin perder, después de una victoria y dos empates y tienen ocasión de afianzar esa mejoría ante su gente. El reto pasa por sostener esa firmeza frente a un rival tan productivo lejos de su casa. Los ilicitanos no ganan en Pamplona desde 1959-60. Ha llovido muchísimo desde entonces.",
-      "percentages": {
-        "quinielista": {
-          "1": 59,
-          "2": 10,
-          "X": 31
-        },
-        "lae": {
-          "1": 64,
-          "2": 12,
-          "X": 24
-        },
-        "real": {
-          "1": 47,
-          "2": 26,
-          "X": 27
-        }
-      },
-      "recommended": "1X2"
-    },
-    {
-      "num": 6,
-      "home": "ATH.CLUB",
-      "away": "R.MADRID",
-      "homeRank": "8º",
+      "home": "ASTON VILLA",
+      "away": "PSG",
+      "homeRank": "11º",
       "awayRank": "2º",
-      "schedule": "DOMINGO, 16:15",
-      "comment": "Acercarse a los puestos europeos es el objetivo del Athletic Club, octavo y a tres puntos de la zona con premio. Los leones llegan con la moral alta tras imponerse al Málaga en La Rosaleda por 3-4, y ahora quieren pulir su rendimiento en San Mamés, donde acumulan tres triunfos, dos empates y dos reveses. Su último partido ante su afición se saldó con una derrota frente al Espanyol (0-1). Delante estará el Real Madrid, que este miércoles se llevó con autoridad el duelo adelantado por la Supercopa ante la Real Sociedad (0-4). Los blancos vuelven a salir de casa, donde han cosechado 18 puntos de 24 posibles.",
+      "schedule": "MARTES, 21:00",
+      "comment": "Birmingham recibe al campeón de Europa con el Aston Villa fuera de los ocho primeros de la Champions. Los de Unai Emery firmaron un pleno en las tres primeras jornadas, con doce goles a favor y solo tres en contra, pero el Camp Nou cortó su vuelo y el Galatasaray ahondó la herida en Estambul. Pese a esos dos tropiezos, los ingleses aún dependen de sí mismos para alcanzar los dieciseisavos. El PSG llega tras dejarse los dos primeros puntos en la última jornada europea y con Luis Enrique obligado a retocar un ataque que sigue en obras. Las bajas de Doué y Kvaratskhelia le quitan desequilibrio al conjunto parisino, que conserva pegada suficiente para castigar cualquier despiste de los locales.",
       "percentages": {
         "quinielista": {
-          "1": 6,
-          "2": 72,
-          "X": 22
-        },
-        "lae": {
-          "1": 12,
-          "2": 74,
-          "X": 14
-        },
-        "real": {
           "1": 18,
           "2": 61,
           "X": 21
+        },
+        "lae": null,
+        "real": {
+          "1": 26,
+          "2": 51,
+          "X": 23
         }
       },
       "recommended": "X2"
     },
     {
-      "num": 7,
-      "home": "GETAFE",
-      "away": "VALENCIA",
-      "homeRank": "17º",
-      "awayRank": "16º",
-      "schedule": "DOMINGO, 18:30",
-      "comment": "Ni Getafe ni Valencia pueden permitirse un paso en falso: los dos llegan con 13 puntos, una sola unidad por encima de la primera plaza de descenso. Los azulones rascaron este lunes un 0-0 en el campo del Espanyol, un punto valioso que, con todo, no esconde su problema de fondo: apenas una victoria en las últimas siete jornadas. Su salida del bache tiene un punto de partida claro, el Coliseum. Enfrente llega un Valencia que, de la mano de Javier Aguirre, va recuperando el aliento poco a poco. Los che han sumado siete de los últimos doce puntos, su mejor tramo de resultados desde el arranque del campeonato. Fuera de Mestalla encadenan dos triunfos por 0-1, ante el Elche y el Rayo, y cuatro encuentros consecutivos sin perder.",
+      "num": 5,
+      "home": "NAPOLI",
+      "away": "BRUJAS",
+      "homeRank": "28º",
+      "awayRank": "13º",
+      "schedule": "MARTES, 21:00",
+      "comment": "El Brujas puede marcharse de Nápoles con el billete para la siguiente ronda casi en el bolsillo. Si vence, tendrá el pase encarrilado y dejará al equipo de Massimiliano Allegri contra las cuerdas. Los italianos apenas han sumado cuatro puntos y solo han celebrado un triunfo, el 4-3 ante el Bodo/Glimt. A falta de dos jornadas, cualquier cosa que no sea ganar ante su gente les dejaría al borde de la eliminación. En su último compromiso europeo, al menos, dieron señales de vida. El empate en el Etihad ante el Manchester City devolvió a los italianos el pulso competitivo que les había faltado. Ahora les toca demostrar que aquella reacción puede tener continuidad. No parece que vaya a ser fácil.",
       "percentages": {
         "quinielista": {
-          "1": 37,
+          "1": 88,
+          "2": 4,
+          "X": 8
+        },
+        "lae": null,
+        "real": {
+          "1": 53,
           "2": 24,
-          "X": 39
-        },
-        "lae": {
-          "1": 33,
-          "2": 29,
-          "X": 38
-        },
-        "real": {
-          "1": 39,
-          "2": 29,
-          "X": 32
-        }
-      },
-      "recommended": "1X"
-    },
-    {
-      "num": 8,
-      "home": "AT.MADRID",
-      "away": "BETIS",
-      "homeRank": "3º",
-      "awayRank": "4º",
-      "schedule": "DOMINGO, 21:00",
-      "comment": "Plantó cara hasta el final en el Spotify Camp Nou, pero el Atlético acabó cediendo este miércoles por 2-1 ante el Barcelona, un tropiezo que lo deja tercero y a ocho puntos de los azulgranas. Es la segunda vez en el último mes que los colchoneros se llevan un revés ante el Barça. En el Metropolitano, el equipo de Simeone ha firmado cuatro victorias, un empate y una derrota. Quien le aguarda es un Betis cuarto en la clasificación que ha bajado el pistón en sus dos últimas citas, con un solo punto de los seis disputados. Los verdiblancos cayeron por 0-1 ante el Rayo después de igualar a uno el derbi frente al Sevilla en el Sánchez Pizjuán.",
-      "percentages": {
-        "quinielista": {
-          "1": 79,
-          "2": 8,
-          "X": 13
-        },
-        "lae": {
-          "1": 69,
-          "2": 12,
-          "X": 19
-        },
-        "real": {
-          "1": 59,
-          "2": 19,
-          "X": 22
-        }
-      },
-      "recommended": "1X2"
-    },
-    {
-      "num": 9,
-      "home": "BURGOS",
-      "away": "CÁDIZ",
-      "homeRank": "6º",
-      "awayRank": "19º",
-      "schedule": "LUNES, 16:15",
-      "comment": "Aferrarse a la zona de play-off es la meta del Burgos, sexto y último inquilino de las plazas con premio. El equipo burgalés pretende ligar su tercera victoria seguida en El Plantío, tras superar al Albacete (1-0) y al Celta B (2-1). Quien se presenta en Burgos es un Cádiz que continúa luchando por salir del vagón de cola: los amarillos ocupan la cuarta plaza por abajo, en descenso. Su último desplazamiento terminó con triunfo, un 0-3 sobre la Real Sociedad B. Como precedente, el curso pasado ambos se repartieron los puntos en Burgos (1-1).",
-      "percentages": {
-        "quinielista": {
-          "1": 67,
-          "2": 8,
-          "X": 25
-        },
-        "lae": {
-          "1": 70,
-          "2": 11,
-          "X": 19
-        },
-        "real": {
-          "1": 52,
-          "2": 21,
-          "X": 27
-        }
-      },
-      "recommended": "1X"
-    },
-    {
-      "num": 10,
-      "home": "CASTELLÓN",
-      "away": "ALMERÍA",
-      "homeRank": "2º",
-      "awayRank": "1º",
-      "schedule": "DOMINGO, 16:15",
-      "comment": "El Skyfi Castalia acoge un cara a cara de altura: el segundo clasificado frente al líder. El Castellón no sabe lo que es perder en las seis últimas jornadas, con cuatro triunfos y dos igualadas, la última un 0-0 en Son Moix ante el Mallorca. Y en su feudo, su hoja de servicios es impecable: cuatro victorias y dos empates. Quien aterriza en Castellón es un Almería que manda en la tabla con cuatro puntos de ventaja, si bien tiene un encuentro más disputado. Los de García Pimienta enlazan cuatro victorias consecutivas y llevan trece jornadas invictos, con once triunfos y dos empates. En el historial reciente, la pasada campaña se vieron las caras en cuatro ocasiones, con dos victorias del Almería, una del Castellón y un empate.",
-      "percentages": {
-        "quinielista": {
-          "1": 58,
-          "2": 15,
-          "X": 27
-        },
-        "lae": {
-          "1": 43,
-          "2": 26,
-          "X": 31
-        },
-        "real": {
-          "1": 54,
-          "2": 21,
-          "X": 25
-        }
-      },
-      "recommended": "1X"
-    },
-    {
-      "num": 11,
-      "home": "CEUTA",
-      "away": "ALBACETE",
-      "homeRank": "22º",
-      "awayRank": "17º",
-      "schedule": "DOMINGO, 18:30",
-      "comment": "El Ceuta es colista destacado después de ocho derrotas seguidas en una mala racha que el cambio de entrenador no ha sabido revertir. Eso sí, al menos la sensación es que compite más y mejor, aunque no le da para ganar. Aun así, la situación desesperada en la tabla (a nueve puntos de salir del descenso), puede tornarse en menos presión y volver a sumar. En casa, de hecho, últimamente ha perdido por la mínima ante Almería y Oviedo, dos aspirantes a subir. El Albacete, además, es el ejemplo que se puede salir del pozo con una buena dinámica. La llegada de Etxeberria al banquillo se ha traducido en cinco victorias en las últimas seis fechas. Y lo más importante, ya ha salido de la zona roja.",
-      "percentages": {
-        "quinielista": {
-          "1": 26,
-          "2": 48,
-          "X": 26
-        },
-        "lae": {
-          "1": 21,
-          "2": 54,
-          "X": 25
-        },
-        "real": {
-          "1": 33,
-          "2": 40,
-          "X": 27
-        }
-      },
-      "recommended": "1X2"
-    },
-    {
-      "num": 12,
-      "home": "CÓRDOBA",
-      "away": "LAS PALMAS",
-      "homeRank": "7º",
-      "awayRank": "8º",
-      "schedule": "LUNES, 18:30",
-      "comment": "Duelo entre equipos que acechan la zona de playoff. A un punto del sexto, tanto Córdoba como Las Palmas comparten buena racha, mejores sensaciones y la ilusión de no marcarse límites. Los andaluces llegan con siete jornadas sin perder y en este escenario, cuatro victorias seguidas. Los canarios, mientras, han visto como el nuevo entrenador se adapta perfectamente a la filosofía del club y el juego de toque que quiere Albert Sánchez, de la escuela de la Masía azulgrana, ha influido decisivamente para ganar cinco encuentros de los seis últimos. Y en global, a domicilio, cuatro victorias y cuatro derrotas en ocho salidas. El conjunto de Ania, también sin empates de local.",
-      "percentages": {
-        "quinielista": {
-          "1": 60,
-          "2": 14,
-          "X": 26
-        },
-        "lae": {
-          "1": 46,
-          "2": 24,
-          "X": 30
-        },
-        "real": {
-          "1": 54,
-          "2": 23,
           "X": 23
         }
       },
-      "recommended": "12"
+      "recommended": "1"
     },
     {
-      "num": 13,
-      "home": "SABADELL",
-      "away": "EIBAR",
-      "homeRank": "13º",
-      "awayRank": "5º",
-      "schedule": "SÁBADO, 16:15",
-      "comment": "Dos equipos que arrancaron bien la temporada, pero se han estancado. Especialmente el Sabadell, que tras el ascenso pareció encajar en la nueva categoría de forma sorprendente, pero el paso de las semanas lo ha confrontado con las exigencias de la nueva categoría (siete jornadas sin ganar). Aun así, se mantiene imbatido en casa, donde firma cuatro empates seguidos. El Eibar, por su parte, empezó muy bien y se sitúo en ascenso directo, pero a mediados de octubre empezó su mala racha: seis partidos sin conocer el triunfo. El pasado sábado, no obstante, volvió a ganar. Lo hizo en Ipurua, pues a domicilio lleva tres derrotas después de vencer sus cuatro primeras salidas.",
-      "percentages": {
-        "quinielista": {
-          "1": 36,
-          "2": 34,
-          "X": 30
-        },
-        "lae": {
-          "1": 24,
-          "2": 45,
-          "X": 31
-        },
-        "real": {
-          "1": 36,
-          "2": 35,
-          "X": 29
-        }
-      },
-      "recommended": "X"
-    },
-    {
-      "num": 14,
-      "home": "SPORTING",
-      "away": "GRANADA",
-      "homeRank": "10º",
+      "num": 6,
+      "home": "BETIS",
+      "away": "COMO 1907",
+      "homeRank": "6º",
       "awayRank": "3º",
-      "schedule": "DOMINGO, 18:30",
-      "comment": "El Sporting ha entrado otra vez en barrena. Un punto de los últimos doce, con dos derrotas en casa (ante Valladolid y Las Palmas), han supuesto un frenazo en la escalada de un equipo que compite, pero que la falta de efectividad arriba le condena ante teóricos rivales directos por la parte media-alta de la tabla. Uno de ellos podría ser perfectamente el Granada, que arrancó dubitativo la temporada (sumó 8 de los primeros 21 puntos), pero que anda en su mejor momento. Pacheta y los suyos encadenan ocho jornadas sin perder, con siete victorias incluidas. Y fuera ha sumado diez de los últimos doce puntos, siendo el tercer mejor visitante del campeonato, solamente superado por Castellón y Almería, los únicos equipos que andan por delante suyo en la tabla.",
+      "schedule": "MIÉRCOLES, 18:45",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 35,
-          "2": 34,
-          "X": 31
-        },
-        "lae": {
-          "1": 35,
+          "1": 42,
           "2": 37,
-          "X": 28
+          "X": 21
         },
+        "lae": null,
         "real": {
-          "1": 41,
-          "2": 30,
-          "X": 29
-        }
-      },
-      "recommended": "1X2"
-    },
-    {
-      "num": 15,
-      "home": "SEVILLA",
-      "away": "MÁLAGA",
-      "homeRank": "5º",
-      "awayRank": "20º",
-      "schedule": "LUNES, 21:00",
-      "comment": "Derbi andaluz de contrastes. Mientras el Sevilla se está destapando como un bloque que compite ante cualquiera, el Málaga sigue sin ganar (tras catorce jornadas). Los locales han dejado la portería a cero en tres de sus siete compromisos en el Pizjuán, mientras los visitantes, a pesar de la mala racha, han competido en casi todas sus salidas. Sólo en el Metropolitano (2-0) y el Bernabéu (4-0) han perdido por más de un gol, recibiendo dos o menos en seis de siete desplazamientos. Lógicamente, no le basta para ganar, pero ha mejorado prestaciones ofensivas: ha anotado en seis de las últimas siete fechas.",
-      "percentages": {
-        "quinielista": {
-          "1": 2,
-          "2": 43,
-          "X": 22
-        },
-        "lae": {
-          "1": 3,
-          "2": 50,
-          "X": 16
-        },
-        "real": {
-          "1": 12,
-          "2": 27,
+          "1": 36,
+          "2": 39,
           "X": 25
         }
       },
-      "recommended": "2-1"
+      "recommended": "2"
+    },
+    {
+      "num": 7,
+      "home": "B.DORTMUND",
+      "away": "INTER",
+      "homeRank": "10º",
+      "awayRank": "12º",
+      "schedule": "MIÉRCOLES, 21:00",
+      "comment": "",
+      "percentages": {
+        "quinielista": {
+          "1": 38,
+          "2": 21,
+          "X": 41
+        },
+        "lae": null,
+        "real": {
+          "1": 38,
+          "2": 37,
+          "X": 25
+        }
+      },
+      "recommended": "1"
+    },
+    {
+      "num": 8,
+      "home": "PSV",
+      "away": "AT.MADRID",
+      "homeRank": "29º",
+      "awayRank": "17º",
+      "schedule": "MIÉRCOLES, 21:00",
+      "comment": "",
+      "percentages": {
+        "quinielista": {
+          "1": 13,
+          "2": 81,
+          "X": 6
+        },
+        "lae": null,
+        "real": {
+          "1": 28,
+          "2": 49,
+          "X": 23
+        }
+      },
+      "recommended": "2"
+    },
+    {
+      "num": 9,
+      "home": "LIVERPOOL",
+      "away": "OPORTO",
+      "homeRank": "5º",
+      "awayRank": "22º",
+      "schedule": "MIÉRCOLES, 21:00",
+      "comment": "",
+      "percentages": {
+        "quinielista": {
+          "1": 98,
+          "2": 0,
+          "X": 2
+        },
+        "lae": null,
+        "real": {
+          "1": 64,
+          "2": 16,
+          "X": 20
+        }
+      },
+      "recommended": "1"
+    },
+    {
+      "num": 10,
+      "home": "LENS",
+      "away": "BODO GLIMT",
+      "homeRank": "34º",
+      "awayRank": "20º",
+      "schedule": "MIÉRCOLES, 21:00",
+      "comment": "",
+      "percentages": {
+        "quinielista": {
+          "1": 48,
+          "2": 22,
+          "X": 30
+        },
+        "lae": null,
+        "real": {
+          "1": 42,
+          "2": 33,
+          "X": 25
+        }
+      },
+      "recommended": "1"
+    },
+    {
+      "num": 11,
+      "home": "ARSENAL",
+      "away": "R.MADRID",
+      "homeRank": "7º",
+      "awayRank": "1º",
+      "schedule": "MIÉRCOLES, 21:00",
+      "comment": "",
+      "percentages": {
+        "quinielista": {
+          "1": 48,
+          "2": 38,
+          "X": 14
+        },
+        "lae": null,
+        "real": {
+          "1": 43,
+          "2": 33,
+          "X": 24
+        }
+      },
+      "recommended": "1"
+    },
+    {
+      "num": 12,
+      "home": "OL. MARSELLA",
+      "away": "CELTA",
+      "homeRank": "23º",
+      "awayRank": "32º",
+      "schedule": "JUEVES, 18:45",
+      "comment": "",
+      "percentages": {
+        "quinielista": {
+          "1": 70,
+          "2": 7,
+          "X": 23
+        },
+        "lae": null,
+        "real": {
+          "1": 40,
+          "2": 32,
+          "X": 28
+        }
+      },
+      "recommended": "1"
+    },
+    {
+      "num": 13,
+      "home": "R.SOCIEDAD",
+      "away": "SC.U.TORREENSE",
+      "homeRank": "27º",
+      "awayRank": "24º",
+      "schedule": "JUEVES, 21:00",
+      "comment": "",
+      "percentages": {
+        "quinielista": {
+          "1": 98,
+          "2": 1,
+          "X": 1
+        },
+        "lae": null,
+        "real": {
+          "1": 77,
+          "2": 8,
+          "X": 15
+        }
+      },
+      "recommended": "1"
+    },
+    {
+      "num": 14,
+      "home": "GETAFE",
+      "away": "INTER ESCALDES",
+      "homeRank": "",
+      "awayRank": "",
+      "schedule": "JUEVES, 18:45",
+      "comment": "",
+      "percentages": {
+        "quinielista": {
+          "1": 90,
+          "2": 4,
+          "X": 6
+        },
+        "lae": null,
+        "real": {
+          "1": 79,
+          "2": 7,
+          "X": 14
+        }
+      },
+      "recommended": "1"
+    },
+    {
+      "num": 15,
+      "home": "BARCELONA",
+      "away": "MAN.CITY",
+      "homeRank": "4º",
+      "awayRank": "8º",
+      "schedule": "MARTES, 21:00",
+      "comment": "",
+      "percentages": {
+        "quinielista": {
+          "1": 0,
+          "2": 59,
+          "X": 3
+        },
+        "lae": null,
+        "real": {
+          "1": 21,
+          "2": 26,
+          "X": 32
+        }
+      },
+      "recommended": null
     }
   ],
   "standings": {
@@ -419,14 +359,14 @@
         "pos": 1,
         "team": "Barcelona",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/3.png?width=44&amp;height=44",
-        "pts": 42,
-        "pj": 15,
-        "pg": 14,
+        "pts": 45,
+        "pj": 16,
+        "pg": 15,
         "pe": 0,
         "pp": 1,
-        "gf": 58,
-        "gc": 17,
-        "dif": 41
+        "gf": 62,
+        "gc": 18,
+        "dif": 44
       },
       {
         "pos": 2,
@@ -485,29 +425,55 @@
         "team": "R. Sociedad",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/16.png?width=44&amp;height=44",
         "pts": 22,
-        "pj": 15,
+        "pj": 16,
         "pg": 7,
         "pe": 1,
-        "pp": 7,
-        "gf": 25,
-        "gc": 31,
-        "dif": -6
+        "pp": 8,
+        "gf": 26,
+        "gc": 34,
+        "dif": -8
       },
       {
         "pos": 7,
-        "team": "Racing",
-        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/15.png?width=44&amp;height=44",
-        "pts": 20,
-        "pj": 14,
+        "team": "Villarreal",
+        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/19.png?width=44&amp;height=44",
+        "pts": 21,
+        "pj": 15,
         "pg": 6,
-        "pe": 2,
+        "pe": 3,
         "pp": 6,
-        "gf": 23,
-        "gc": 33,
-        "dif": -10
+        "gf": 24,
+        "gc": 20,
+        "dif": 4
       },
       {
         "pos": 8,
+        "team": "Alavés",
+        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/4.png?width=44&amp;height=44",
+        "pts": 20,
+        "pj": 15,
+        "pg": 5,
+        "pe": 5,
+        "pp": 5,
+        "gf": 22,
+        "gc": 21,
+        "dif": 1
+      },
+      {
+        "pos": 9,
+        "team": "Racing",
+        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/15.png?width=44&amp;height=44",
+        "pts": 20,
+        "pj": 15,
+        "pg": 6,
+        "pe": 2,
+        "pp": 7,
+        "gf": 24,
+        "gc": 35,
+        "dif": -11
+      },
+      {
+        "pos": 10,
         "team": "Athletic",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/5.png?width=44&amp;height=44",
         "pts": 19,
@@ -520,46 +486,46 @@
         "dif": 4
       },
       {
-        "pos": 9,
-        "team": "Alavés",
-        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/4.png?width=44&amp;height=44",
-        "pts": 19,
-        "pj": 14,
-        "pg": 5,
-        "pe": 4,
+        "pos": 11,
+        "team": "Deportivo",
+        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/7.png?width=44&amp;height=44",
+        "pts": 18,
+        "pj": 15,
+        "pg": 4,
+        "pe": 6,
         "pp": 5,
-        "gf": 20,
-        "gc": 19,
-        "dif": 1
+        "gf": 19,
+        "gc": 23,
+        "dif": -4
       },
       {
-        "pos": 10,
-        "team": "Villarreal",
-        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/19.png?width=44&amp;height=44",
+        "pos": 12,
+        "team": "Rayo",
+        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/2.png?width=44&amp;height=44",
         "pts": 18,
         "pj": 14,
         "pg": 5,
         "pe": 3,
         "pp": 6,
-        "gf": 21,
-        "gc": 19,
-        "dif": 2
+        "gf": 18,
+        "gc": 23,
+        "dif": -5
       },
       {
-        "pos": 11,
+        "pos": 13,
         "team": "Espanyol",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/8.png?width=44&amp;height=44",
-        "pts": 16,
-        "pj": 14,
+        "pts": 17,
+        "pj": 15,
         "pg": 4,
-        "pe": 4,
+        "pe": 5,
         "pp": 6,
-        "gf": 14,
-        "gc": 14,
+        "gf": 16,
+        "gc": 16,
         "dif": 0
       },
       {
-        "pos": 12,
+        "pos": 14,
         "team": "Osasuna",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/13.png?width=44&amp;height=44",
         "pts": 16,
@@ -572,43 +538,17 @@
         "dif": -10
       },
       {
-        "pos": 13,
-        "team": "Deportivo",
-        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/7.png?width=44&amp;height=44",
-        "pts": 15,
-        "pj": 14,
-        "pg": 3,
-        "pe": 6,
-        "pp": 5,
-        "gf": 17,
-        "gc": 22,
-        "dif": -5
-      },
-      {
-        "pos": 14,
-        "team": "Rayo",
-        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/2.png?width=44&amp;height=44",
-        "pts": 15,
-        "pj": 13,
-        "pg": 4,
-        "pe": 3,
-        "pp": 6,
-        "gf": 16,
-        "gc": 22,
-        "dif": -6
-      },
-      {
         "pos": 15,
         "team": "Celta",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/6.png?width=44&amp;height=44",
         "pts": 13,
-        "pj": 14,
+        "pj": 15,
         "pg": 2,
         "pe": 7,
-        "pp": 5,
-        "gf": 12,
-        "gc": 14,
-        "dif": -2
+        "pp": 6,
+        "gf": 13,
+        "gc": 18,
+        "dif": -5
       },
       {
         "pos": 16,
@@ -641,13 +581,13 @@
         "team": "Levante",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/136.png?width=44&amp;height=44",
         "pts": 12,
-        "pj": 14,
+        "pj": 15,
         "pg": 2,
         "pe": 6,
-        "pp": 6,
-        "gf": 18,
-        "gc": 25,
-        "dif": -7
+        "pp": 7,
+        "gf": 19,
+        "gc": 27,
+        "dif": -8
       },
       {
         "pos": 19,
@@ -718,6 +658,19 @@
       },
       {
         "pos": 4,
+        "team": "Eibar",
+        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/108.png?width=44&amp;height=44",
+        "pts": 28,
+        "pj": 16,
+        "pg": 8,
+        "pe": 4,
+        "pp": 4,
+        "gf": 26,
+        "gc": 17,
+        "dif": 9
+      },
+      {
+        "pos": 5,
         "team": "Girona",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/648.png?width=44&amp;height=44",
         "pts": 27,
@@ -728,19 +681,6 @@
         "gf": 28,
         "gc": 17,
         "dif": 11
-      },
-      {
-        "pos": 5,
-        "team": "Eibar",
-        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/108.png?width=44&amp;height=44",
-        "pts": 27,
-        "pj": 15,
-        "pg": 8,
-        "pe": 3,
-        "pp": 4,
-        "gf": 26,
-        "gc": 17,
-        "dif": 9
       },
       {
         "pos": 6,
@@ -825,22 +765,22 @@
         "team": "Oviedo",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/14.png?width=44&amp;height=44",
         "pts": 22,
-        "pj": 16,
+        "pj": 17,
         "pg": 6,
         "pe": 4,
-        "pp": 6,
+        "pp": 7,
         "gf": 22,
-        "gc": 23,
-        "dif": -1
+        "gc": 24,
+        "dif": -2
       },
       {
         "pos": 13,
         "team": "Sabadell",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/163.png?width=44&amp;height=44",
-        "pts": 20,
-        "pj": 16,
+        "pts": 21,
+        "pj": 17,
         "pg": 4,
-        "pe": 8,
+        "pe": 9,
         "pp": 4,
         "gf": 13,
         "gc": 14,
@@ -850,26 +790,26 @@
         "pos": 14,
         "team": "Eldense",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/672.png?width=44&amp;height=44",
-        "pts": 20,
-        "pj": 16,
+        "pts": 21,
+        "pj": 17,
         "pg": 6,
-        "pe": 2,
+        "pe": 3,
         "pp": 8,
-        "gf": 18,
-        "gc": 23,
+        "gf": 19,
+        "gc": 24,
         "dif": -5
       },
       {
         "pos": 15,
         "team": "Tenerife",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/162.png?width=44&amp;height=44",
-        "pts": 19,
-        "pj": 15,
+        "pts": 20,
+        "pj": 16,
         "pg": 4,
-        "pe": 7,
+        "pe": 8,
         "pp": 4,
-        "gf": 17,
-        "gc": 21,
+        "gf": 18,
+        "gc": 22,
         "dif": -4
       },
       {
@@ -877,13 +817,13 @@
         "team": "Leganés",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/132.png?width=44&amp;height=44",
         "pts": 19,
-        "pj": 16,
+        "pj": 17,
         "pg": 5,
         "pe": 4,
-        "pp": 7,
+        "pp": 8,
         "gf": 17,
-        "gc": 25,
-        "dif": -8
+        "gc": 27,
+        "dif": -10
       },
       {
         "pos": 17,
@@ -900,6 +840,19 @@
       },
       {
         "pos": 18,
+        "team": "R. Sociedad B",
+        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/318.png?width=44&amp;height=44",
+        "pts": 16,
+        "pj": 17,
+        "pg": 4,
+        "pe": 4,
+        "pp": 9,
+        "gf": 20,
+        "gc": 30,
+        "dif": -10
+      },
+      {
+        "pos": 19,
         "team": "Celta Fortuna",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/688323abe51b982.png?width=44&amp;height=44",
         "pts": 15,
@@ -912,7 +865,7 @@
         "dif": -7
       },
       {
-        "pos": 19,
+        "pos": 20,
         "team": "Cádiz",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/91.png?width=44&amp;height=44",
         "pts": 14,
@@ -925,30 +878,17 @@
         "dif": -1
       },
       {
-        "pos": 20,
-        "team": "R. Sociedad B",
-        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/318.png?width=44&amp;height=44",
-        "pts": 13,
-        "pj": 16,
-        "pg": 3,
-        "pe": 4,
-        "pp": 9,
-        "gf": 18,
-        "gc": 30,
-        "dif": -12
-      },
-      {
         "pos": 21,
         "team": "Andorra",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/5026.png?width=44&amp;height=44",
-        "pts": 11,
-        "pj": 15,
-        "pg": 3,
+        "pts": 14,
+        "pj": 16,
+        "pg": 4,
         "pe": 2,
         "pp": 10,
-        "gf": 20,
+        "gf": 21,
         "gc": 31,
-        "dif": -11
+        "dif": -10
       },
       {
         "pos": 22,
