@@ -25,31 +25,31 @@
       "num": 4,
       "home": "Barcelona (m)",
       "away": "Celta (m)",
-      "result": ""
+      "result": "1"
     },
     {
       "num": 5,
       "home": "Osasuna (m)",
       "away": "Elche (m)",
-      "result": ""
+      "result": "1"
     },
     {
       "num": 6,
       "home": "Athletic Club (m)",
       "away": "Real Madrid (m)",
-      "result": ""
+      "result": "X"
     },
     {
       "num": 7,
       "home": "Getafe (m)",
       "away": "Valencia (m)",
-      "result": ""
+      "result": "2"
     },
     {
       "num": 8,
       "home": "At. Madrid (m)",
       "away": "Betis (m)",
-      "result": ""
+      "result": "2"
     },
     {
       "num": 9,
@@ -61,13 +61,13 @@
       "num": 10,
       "home": "Castellón (m)",
       "away": "Almería (m)",
-      "result": ""
+      "result": "1"
     },
     {
       "num": 11,
       "home": "Ceuta (m)",
       "away": "Albacete (m)",
-      "result": ""
+      "result": "X"
     },
     {
       "num": 12,
@@ -85,7 +85,7 @@
       "num": 14,
       "home": "Sporting (m)",
       "away": "Granada (m)",
-      "result": ""
+      "result": "X"
     },
     {
       "num": 15,
