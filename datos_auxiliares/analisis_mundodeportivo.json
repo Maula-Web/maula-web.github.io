@@ -1,12 +1,418 @@
 {
-  "updatedAt": "2026-12-07T08:33:25.987Z",
+  "updatedAt": "2026-12-07T23:52:57.152Z",
   "available": false,
   "matchCountWithTarget": 0,
-  "isMidweek": null,
-  "detectedJornadaNum": null,
-  "closingSchedule": null,
-  "reason": "Los análisis de la próxima jornada aún no han sido publicados por Mundo Deportivo.",
-  "matches": [],
+  "isMidweek": true,
+  "detectedJornadaNum": "28",
+  "closingSchedule": "Martes 08 (17:00)",
+  "reason": "Los análisis publicados en Mundo Deportivo corresponden a una jornada entre semana (Champions/Copa) y no a la jornada oficial de la Peña Maulas.",
+  "matches": [
+    {
+      "num": 1,
+      "home": "VILLARREAL",
+      "away": "SABAH",
+      "homeRank": "24º",
+      "awayRank": "33º",
+      "schedule": "MARTES, 18:45",
+      "comment": "La Cerámica recoge el testigo de Praga. El Villarreal, que salió de la capital checa con un triunfo ante el Slavia, necesita tumbar al Sabah para seguir en la pelea por la eliminatoria de acceso a octavos. Al ´submarino´ le quedan tres jornadas y tiene seis puntos, así que un tropiezo en casa complicaría mucho sus cuentas. El cuadro azerí solo ha ganado un encuentro en toda la fase de Liga y ha caído en cada una de sus salidas. Ese balance refuerza el favoritismo local y el equipo amarillo tiene la ocasión de hacerlo valer ante su propia grada antes de las dos últimas citas de enero. Una victoria dejaría el billete todavía por resolver, pero le permitiría encarar el cierre de la fase de Liga con más opciones.",
+      "percentages": {
+        "quinielista": {
+          "1": 96,
+          "2": 2,
+          "X": 2
+        },
+        "lae": {
+          "1": 78,
+          "2": 10,
+          "X": 12
+        },
+        "real": {
+          "1": 76,
+          "2": 8,
+          "X": 16
+        }
+      },
+      "recommended": "1"
+    },
+    {
+      "num": 2,
+      "home": "MAN.UNITED",
+      "away": "RB LEIPZIG",
+      "homeRank": "19º",
+      "awayRank": "23º",
+      "schedule": "MARTES, 21:00",
+      "comment": "Old Trafford mide este martes la urgencia de dos equipos que hacen cuentas en la Champions. Al Manchester United, agobiado en la Premier, el 2-2 de Oporto le dejó con siete puntos en Europa. El balance de los de Pochettino, con dos victorias, dos derrotas y un empate, les da hoy para meterse en la repesca, aunque todavía necesitan sumar cinco más para pasar de ronda. Con el ambiente cargado en las gradas, el Leipzig se presenta con sus propios apuros. Anda algo más abajo en la clasificación y otra derrota le complicaría seriamente la vida. Su expediente como visitante explica parte del atasco alemán: en las dos salidas que ha tenido hasta ahora, ha encajado cuatro goles y solo ha marcado un gol en cada partido.",
+      "percentages": {
+        "quinielista": {
+          "1": 61,
+          "2": 18,
+          "X": 21
+        },
+        "lae": {
+          "1": 57,
+          "2": 20,
+          "X": 23
+        },
+        "real": {
+          "1": 49,
+          "2": 29,
+          "X": 22
+        }
+      },
+      "recommended": "1X2"
+    },
+    {
+      "num": 3,
+      "home": "ROMA",
+      "away": "SPORTING PORT.",
+      "homeRank": "25º",
+      "awayRank": "9º",
+      "schedule": "MARTES, 21:00",
+      "comment": "Un punto en el Olímpico dejaría al Sporting de Portugal con pie y medio en la siguiente ronda de la Champions. Los lisboetas solo han perdido una vez y siguen invictos a domicilio. A la Roma, en cambio, este martes le toca ganar. Ni el empate en el Parque de los Príncipes ha bastado para meterla entre los 24 primeros. Tiene cinco puntos y afronta la cita tras su frenazo en la Serie A. El Bolonia le ganó 1-0 el pasado viernes y puso fin a trece jornadas sin perder, las cinco últimas saldadas con triunfo. Gasperini tiene que devolverle el pulso a una Roma que venía lanzada en Italia. En casa le toca llevar la iniciativa ante un Sporting al que las cuentas le permiten esperar su ocasión.",
+      "percentages": {
+        "quinielista": {
+          "1": 67,
+          "2": 13,
+          "X": 20
+        },
+        "lae": {
+          "1": 55,
+          "2": 22,
+          "X": 23
+        },
+        "real": {
+          "1": 56,
+          "2": 19,
+          "X": 25
+        }
+      },
+      "recommended": "1X"
+    },
+    {
+      "num": 4,
+      "home": "ASTON VILLA",
+      "away": "PSG",
+      "homeRank": "11º",
+      "awayRank": "2º",
+      "schedule": "MARTES, 21:00",
+      "comment": "Birmingham recibe al campeón de Europa con el Aston Villa fuera de los ocho primeros de la Champions. Los de Unai Emery firmaron un pleno en las tres primeras jornadas, con doce goles a favor y solo tres en contra, pero el Camp Nou cortó su vuelo y el Galatasaray ahondó la herida en Estambul. Pese a esos dos tropiezos, los ingleses aún dependen de sí mismos para alcanzar los dieciseisavos. El PSG llega tras dejarse los dos primeros puntos en la última jornada europea y con Luis Enrique obligado a retocar un ataque que sigue en obras. Las bajas de Doué y Kvaratskhelia le quitan desequilibrio al conjunto parisino, que conserva pegada suficiente para castigar cualquier despiste de los locales.",
+      "percentages": {
+        "quinielista": {
+          "1": 12,
+          "2": 73,
+          "X": 15
+        },
+        "lae": {
+          "1": 21,
+          "2": 61,
+          "X": 18
+        },
+        "real": {
+          "1": 27,
+          "2": 50,
+          "X": 23
+        }
+      },
+      "recommended": "X2"
+    },
+    {
+      "num": 5,
+      "home": "NAPOLI",
+      "away": "BRUJAS",
+      "homeRank": "28º",
+      "awayRank": "13º",
+      "schedule": "MARTES, 21:00",
+      "comment": "El Brujas puede marcharse de Nápoles con el billete para la siguiente ronda casi en el bolsillo. Si vence, tendrá el pase encarrilado y dejará al equipo de Massimiliano Allegri contra las cuerdas. Los italianos apenas han sumado cuatro puntos y solo han celebrado un triunfo, el 4-3 ante el Bodo/Glimt. A falta de dos jornadas, cualquier cosa que no sea ganar ante su gente les dejaría al borde de la eliminación. En su último compromiso europeo, al menos, dieron señales de vida. El empate en el Etihad ante el Manchester City devolvió a los italianos el pulso competitivo que les había faltado. Ahora les toca demostrar que aquella reacción puede tener continuidad. No parece que vaya a ser fácil.",
+      "percentages": {
+        "quinielista": {
+          "1": 58,
+          "2": 23,
+          "X": 19
+        },
+        "lae": {
+          "1": 55,
+          "2": 22,
+          "X": 23
+        },
+        "real": {
+          "1": 53,
+          "2": 24,
+          "X": 23
+        }
+      },
+      "recommended": "1"
+    },
+    {
+      "num": 6,
+      "home": "BETIS",
+      "away": "COMO 1907",
+      "homeRank": "6º",
+      "awayRank": "3º",
+      "schedule": "MIÉRCOLES, 18:45",
+      "comment": "El Betis, a continuar con su excelente Champions, de la cual es una de les sensaciones. Van sextos los verdiblancos con cuatro triunfos y una derrota. Este domingo, en LaLiga, firmaron una espectacular victoria por 5-6 en el Metropolitano contra el Atlético en un partido muy loco. El Como, quinto en la Serie A, cayó este sábado en el campo del Monza (2-0) y ahora se centra en la Champions, donde, como el Betis, es una de les revelaciones. Los de Cesc van terceros también con cuatro partidos ganados y uno perdido después de tres victorias seguidas: 4-1 al Manchester United, 1-9 al Lens i 1-0 al AEK de Atenas.",
+      "percentages": {
+        "quinielista": {
+          "1": 46,
+          "2": 30,
+          "X": 24
+        },
+        "lae": {
+          "1": 44,
+          "2": 30,
+          "X": 26
+        },
+        "real": {
+          "1": 36,
+          "2": 39,
+          "X": 25
+        }
+      },
+      "recommended": "1X2"
+    },
+    {
+      "num": 7,
+      "home": "B.DORTMUND",
+      "away": "INTER",
+      "homeRank": "10º",
+      "awayRank": "12º",
+      "schedule": "MIÉRCOLES, 21:00",
+      "comment": "El Signal Iduna Park presenta un pulso con billete en juego: ambos contendientes quieren colarse entre los ocho primeros. El Dortmund, décimo con diez puntos, comparte esa cifra con el City y el Sporting, que le superan por la diferencia de goles. El conjunto teutón aspira a enlazar su tercer triunfo seguido como local, después de superar al Villarreal (3-2) y al Betis (2-1), y llega con el recuerdo reciente de un 1-1 rescatado en el campo del Arsenal. Enfrente se sitúa un Inter duodécimo, con nueve puntos, que los reunió de golpe en sus tres últimos partidos: 1-0 al Shakhtar, 0-2 al Feyenoord y 2-0 al Stuttgart. Como antecedente, el curso pasado ambos se vieron las caras también en Dortmund, y se llevaron el gato al agua los italianos (0-2)",
+      "percentages": {
+        "quinielista": {
+          "1": 46,
+          "2": 27,
+          "X": 27
+        },
+        "lae": {
+          "1": 44,
+          "2": 28,
+          "X": 28
+        },
+        "real": {
+          "1": 38,
+          "2": 37,
+          "X": 25
+        }
+      },
+      "recommended": "1X2"
+    },
+    {
+      "num": 8,
+      "home": "PSV",
+      "away": "AT.MADRID",
+      "homeRank": "29º",
+      "awayRank": "17º",
+      "schedule": "MIÉRCOLES, 21:00",
+      "comment": "Meterse al menos en los dieciseisavos de final exige una reacción inmediata al PSV, que ocupa el puesto 30 de la tabla y solo ha sacado tres puntos de los últimos 12 en juego en Europa. Los neerlandeses llegan tras dos tropiezos consecutivos, 1-2 ante el Brujas y 5-1 frente al Real Madrid. El equipo de Peter Bosz necesita llevar a la Champions la solidez que le mantiene líder en la Eredivisie. Enfrente se presenta un Atlético que debe sacudirse el golpe del domingo en LaLiga, donde cedió por 5-6 ante el Betis en un choque de auténtica locura. En el torneo continental, el conjunto de Simeone es decimoctavo, a tres puntos del top-8, aunque con numerosos rivales por delante en la clasificación. Lejos de casa todavía no ha conocido la victoria en Europa: perdió en Anfield (2-1) y empató en Stuttgart (1-1).",
+      "percentages": {
+        "quinielista": {
+          "1": 13,
+          "2": 70,
+          "X": 17
+        },
+        "lae": {
+          "1": 22,
+          "2": 58,
+          "X": 20
+        },
+        "real": {
+          "1": 28,
+          "2": 48,
+          "X": 24
+        }
+      },
+      "recommended": "X2"
+    },
+    {
+      "num": 9,
+      "home": "LIVERPOOL",
+      "away": "OPORTO",
+      "homeRank": "5º",
+      "awayRank": "22º",
+      "schedule": "MIÉRCOLES, 21:00",
+      "comment": "Consolidarse entre los ocho primeros de la fase liga de la Champions es la aspiración del Liverpool, quinto con 12 puntos. Anfield acogerá su tercera cita europea de la temporada ante su gente, después de las victorias sobre el Atlético de Madrid (2-1) y el Villarreal (4-3). Los de Iraola necesitan sacudirse el 3-0 que encajaron el sábado en Stamford Bridge frente al Chelsea, en una Premier donde ocupan la tercera plaza. Visita el feudo red un Oporto vigésimo segundo que arrancó con tres reveses consecutivos, pero que ahora lucha por no salirse de los veinticuatro primeros. Los dragones, líderes en Portugal, han levantado cabeza en Europa y buscan su tercer triunfo seguido tras imponerse al Nápoles (4-1) y al Feyenoord.",
+      "percentages": {
+        "quinielista": {
+          "1": 85,
+          "2": 4,
+          "X": 11
+        },
+        "lae": {
+          "1": 74,
+          "2": 12,
+          "X": 14
+        },
+        "real": {
+          "1": 64,
+          "2": 16,
+          "X": 20
+        }
+      },
+      "recommended": "1"
+    },
+    {
+      "num": 10,
+      "home": "LENS",
+      "away": "BODO GLIMT",
+      "homeRank": "34º",
+      "awayRank": "20º",
+      "schedule": "MIÉRCOLES, 21:00",
+      "comment": "El Lens debe mejorar sus prestaciones para no verse apeado de la Champions. Por ahora es el antepenúltimo con solo tres puntos y viene de cuatro derrotas seguidas: 0-2 contra el Sporting. 3-0 ante el Brujas, 1-9 frente al Como y 3-1 contra el RB Leipzig. Los resultados dejan claro que los franceses necesitan hacer fuertes en defensa. El Bodo Glimt ocupa el vigésimo primer puesto y aspira a consolidarse entre los 24 primeros. Lejos de su feudo pierde fuelle, pues no ha puntuado aún como visitante en Europa: cayó contra el Bayern (5-0) y contra el Nápoles (4-3).",
+      "percentages": {
+        "quinielista": {
+          "1": 33,
+          "2": 44,
+          "X": 23
+        },
+        "lae": {
+          "1": 35,
+          "2": 37,
+          "X": 28
+        },
+        "real": {
+          "1": 42,
+          "2": 34,
+          "X": 24
+        }
+      },
+      "recommended": "1X2"
+    },
+    {
+      "num": 11,
+      "home": "ARSENAL",
+      "away": "R.MADRID",
+      "homeRank": "7º",
+      "awayRank": "1º",
+      "schedule": "MIÉRCOLES, 21:00",
+      "comment": "Dos aspirantes se ven las caras con el objetivo de obtener plaza de top-8. El Madrid puede certificarla en caso de triunfo. De hecho, no conoce otra cosa en Champions. Líder invicto con dos victorias a domicilio con sendas remontadas en el tramo final en Roma (3-4) y Atenas (2-3). Ahora visita a un Arsenal que firma cinco empates seguidos, cuatro en Premier (no evitan que siga líder) y uno en Europa, precisamente aquí en la última fecha ante el Dortmund. Los blancos, mientras, han tropezado dos veces en las últimas tres jornadas ligueras, la última este mismo domingo en San Mamés, donde jugaron con diez durante una hora. Y, aun así, pudieron ganar en una actuación convincente y consistente que decanta de su lado el encuentro.",
+      "percentages": {
+        "quinielista": {
+          "1": 37,
+          "2": 40,
+          "X": 23
+        },
+        "lae": {
+          "1": 36,
+          "2": 39,
+          "X": 25
+        },
+        "real": {
+          "1": 44,
+          "2": 32,
+          "X": 24
+        }
+      },
+      "recommended": "X2"
+    },
+    {
+      "num": 12,
+      "home": "OL. MARSELLA",
+      "away": "CELTA",
+      "homeRank": "23º",
+      "awayRank": "32º",
+      "schedule": "JUEVES, 18:45",
+      "comment": "El Marsella es otro histórico que mide las esperanzas de un Celta que no consigue arrancar desde que empezó la temporada. La falta de acierto y efectividad minimiza su clara vocación atacante que lo ha llevado a competir bien ante grandes rivales, pero a sumar poco. En liga, cerca del descenso, va por seis jornadas sin ganar, y a domicilio, tras puntuar en sus cuatro primeras salidas, ha perdido las tres últimas. Eso sí, ha visitado el Bernabéu y el Camp Nou, donde cayó este pasado sábado (4-1). En Europa, su único triunfo fue la visita al Celtic, feudo caliente como el del cuadro francés, en lucha en la parte alta de su liga (este domingo ganó al Niza para ser segundo) y en cita continental, con dos triunfos seguidos ha reactivado sus aspiraciones. Las del once gallego pasan por puntuar.",
+      "percentages": {
+        "quinielista": {
+          "1": 70,
+          "2": 12,
+          "X": 18
+        },
+        "lae": {
+          "1": 66,
+          "2": 16,
+          "X": 18
+        },
+        "real": {
+          "1": 40,
+          "2": 32,
+          "X": 28
+        }
+      },
+      "recommended": "1X2"
+    },
+    {
+      "num": 13,
+      "home": "R.SOCIEDAD",
+      "away": "SC.U.TORREENSE",
+      "homeRank": "27º",
+      "awayRank": "24º",
+      "schedule": "JUEVES, 21:00",
+      "comment": "La Real Sociedad sumó otra derrota este sábado (en feudo del Villarreal) y encadena cinco derrotas consecutivas, con una sola victoria en los últimos ocho duelos oficiales. Entre ellos, la derrota en su visita al Palace inglés y el empate ante el Lyon en este mismo escenario. La crisis de juego es una realidad, pero la visita del Torreense es una buena oportunidad para pasar página. El cuadro portugués, en la segunda división en su país, llega con muy poco que perder. Con un punto más en la tabla, ganó en Lillestrom y cayó goleado en su visita al Ferencvaros en sus dos primeras salidas europeas. En liga andan en la zona baja, así que la Europa League es una ilusión, pero una distracción. La mayor calidad vasca decanta el duelo de su lado.",
+      "percentages": {
+        "quinielista": {
+          "1": 92,
+          "2": 4,
+          "X": 4
+        },
+        "lae": {
+          "1": 74,
+          "2": 11,
+          "X": 15
+        },
+        "real": {
+          "1": 79,
+          "2": 7,
+          "X": 14
+        }
+      },
+      "recommended": "1"
+    },
+    {
+      "num": 14,
+      "home": "GETAFE",
+      "away": "INTER ESCALDES",
+      "homeRank": "",
+      "awayRank": "",
+      "schedule": "JUEVES, 18:45",
+      "comment": "El Getafe no consigue cerrar la mala racha y este mismo domingo, a pesar de no hacer un mal partido, ha perdido en casa ante el Valencia, rival directo por alejarse del descenso. Los madrileños siguen fuera de la zona roja, pero solamente un punto por encima tras sumar 5 de los últimos 24 posibles. En Europa, sin embargo, es donde más se ha notado la falta de profundidad de plantilla, sin calidad para hacer rotaciones. De eso se quejó el propio Bordalás, con un equipo que ha sumado un punto de doce y afronta la última ocasión para alimentar las opciones de clasificación en la Conference. El rival, un modesto Inter Escaldes andorrano que viene de derrotar al Copenhague. A domicilio, dos derrotas, pero en ambas compitió muy bien.",
+      "percentages": {
+        "quinielista": {
+          "1": 85,
+          "2": 6,
+          "X": 9
+        },
+        "lae": {
+          "1": 64,
+          "2": 17,
+          "X": 19
+        },
+        "real": {
+          "1": 80,
+          "2": 6,
+          "X": 14
+        }
+      },
+      "recommended": "1"
+    },
+    {
+      "num": 15,
+      "home": "BARCELONA",
+      "away": "MAN.CITY",
+      "homeRank": "4º",
+      "awayRank": "8º",
+      "schedule": "MARTES, 21:00",
+      "comment": "Duelo entre dos clubes grandes que tienen el objetivo del top-8. De momento ocupan plazas entre los ocho primeros, pero deben asegurarlo. El Barça lo hace tras superar una prueba sin Lamine y con rotaciones. Así goleó al Celta el pasada sábado en el Camp Nou, donde recibe a un City que no pasó del empate en su visita al Brentford. El cuarto empate en los últimos cinco duelos oficiales para un once que le falta efectividad en ataque y, de vez en cuando, se sigue mostrando vulnerable atrás. Eso le da para sumar muchos puntos, pero ceder ante los grandes. En Champions, cayó con el PSG y selló una equis ante el Nápoles. El cuadro azulgrana también perdió con el cuadro parisino, pero aquí, Feyenoord y Aston Villa perdieron con claridad.",
+      "percentages": {
+        "quinielista": {
+          "1": 2,
+          "2": 35,
+          "X": 11
+        },
+        "lae": {
+          "1": 5,
+          "2": 39,
+          "X": 19
+        },
+        "real": {
+          "1": 22,
+          "2": 25,
+          "X": 33
+        }
+      },
+      "recommended": "M-2"
+    }
+  ],
   "standings": {
     "primera": [
       {
@@ -65,14 +471,14 @@
         "pos": 5,
         "team": "Sevilla",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/53.png?width=44&amp;height=44",
-        "pts": 22,
-        "pj": 14,
-        "pg": 6,
+        "pts": 25,
+        "pj": 15,
+        "pg": 7,
         "pe": 4,
         "pp": 4,
-        "gf": 22,
-        "gc": 22,
-        "dif": 0
+        "gf": 28,
+        "gc": 23,
+        "dif": 5
       },
       {
         "pos": 6,
@@ -261,13 +667,13 @@
         "team": "Málaga",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/10.png?width=44&amp;height=44",
         "pts": 5,
-        "pj": 14,
+        "pj": 15,
         "pg": 0,
         "pe": 5,
-        "pp": 9,
-        "gf": 12,
-        "gc": 28,
-        "dif": -16
+        "pp": 10,
+        "gf": 13,
+        "gc": 34,
+        "dif": -21
       }
     ],
     "segunda": [
@@ -325,6 +731,32 @@
       },
       {
         "pos": 5,
+        "team": "Burgos CF",
+        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/261.png?width=44&amp;height=44",
+        "pts": 30,
+        "pj": 17,
+        "pg": 9,
+        "pe": 3,
+        "pp": 5,
+        "gf": 25,
+        "gc": 23,
+        "dif": 2
+      },
+      {
+        "pos": 6,
+        "team": "Córdoba",
+        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/342.png?width=44&amp;height=44",
+        "pts": 29,
+        "pj": 17,
+        "pg": 9,
+        "pe": 2,
+        "pp": 6,
+        "gf": 35,
+        "gc": 27,
+        "dif": 8
+      },
+      {
+        "pos": 7,
         "team": "Eibar",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/108.png?width=44&amp;height=44",
         "pts": 28,
@@ -337,7 +769,7 @@
         "dif": 9
       },
       {
-        "pos": 6,
+        "pos": 8,
         "team": "Mallorca",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/11.png?width=44&amp;height=44",
         "pts": 28,
@@ -350,43 +782,17 @@
         "dif": 9
       },
       {
-        "pos": 7,
-        "team": "Burgos CF",
-        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/261.png?width=44&amp;height=44",
-        "pts": 27,
-        "pj": 16,
-        "pg": 8,
-        "pe": 3,
-        "pp": 5,
-        "gf": 21,
-        "gc": 20,
-        "dif": 1
-      },
-      {
-        "pos": 8,
-        "team": "Córdoba",
-        "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/342.png?width=44&amp;height=44",
-        "pts": 26,
-        "pj": 16,
-        "pg": 8,
-        "pe": 2,
-        "pp": 6,
-        "gf": 31,
-        "gc": 26,
-        "dif": 5
-      },
-      {
         "pos": 9,
         "team": "Las Palmas",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/9.png?width=44&amp;height=44",
         "pts": 26,
-        "pj": 16,
+        "pj": 17,
         "pg": 8,
         "pe": 2,
-        "pp": 6,
-        "gf": 25,
-        "gc": 23,
-        "dif": 2
+        "pp": 7,
+        "gf": 26,
+        "gc": 27,
+        "dif": -1
       },
       {
         "pos": 10,
@@ -523,13 +929,13 @@
         "team": "Cádiz",
         "logo": "https://static.prisa.com/aside/resizer/resize/img/sports/football/teams/91.png?width=44&amp;height=44",
         "pts": 14,
-        "pj": 16,
+        "pj": 17,
         "pg": 3,
         "pe": 5,
-        "pp": 8,
-        "gf": 21,
-        "gc": 22,
-        "dif": -1
+        "pp": 9,
+        "gf": 24,
+        "gc": 26,
+        "dif": -2
       },
       {
         "pos": 21,
