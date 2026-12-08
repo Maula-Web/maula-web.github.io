@@ -55,7 +55,7 @@
       "num": 9,
       "home": "Burgos (m)",
       "away": "Cádiz (m)",
-      "result": ""
+      "result": "1"
     },
     {
       "num": 10,
@@ -73,7 +73,7 @@
       "num": 12,
       "home": "Córdoba (m)",
       "away": "Las Palmas (m)",
-      "result": ""
+      "result": "1"
     },
     {
       "num": 13,
@@ -91,16 +91,53 @@
       "num": 15,
       "home": "Sevilla (m)",
       "away": "Málaga (m)",
-      "result": ""
+      "result": "M-1"
     }
   ],
   "prizes": {
-    "10": 0,
-    "11": 0,
-    "12": 0,
-    "13": 0,
+    "10": 4.41,
+    "11": 20.38,
+    "12": 185.31,
+    "13": 3080.41,
     "14": 0,
     "15": 0
   },
-  "prizesDetails": []
+  "prizesDetails": [
+    {
+      "category": "15",
+      "label": "Pleno al 15",
+      "winners": 0,
+      "amount": 0
+    },
+    {
+      "category": "14",
+      "label": "1� (14 Aciertos)",
+      "winners": 0,
+      "amount": 0
+    },
+    {
+      "category": "13",
+      "label": "2� (13 Aciertos)",
+      "winners": 77,
+      "amount": 3080.41
+    },
+    {
+      "category": "12",
+      "label": "3� (12 Aciertos)",
+      "winners": 1280,
+      "amount": 185.31
+    },
+    {
+      "category": "11",
+      "label": "4� (11 Aciertos)",
+      "winners": 11639,
+      "amount": 20.38
+    },
+    {
+      "category": "10",
+      "label": "5� (10 Aciertos)",
+      "winners": 64580,
+      "amount": 4.41
+    }
+  ]
 }
