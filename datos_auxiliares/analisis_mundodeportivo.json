@@ -1,237 +1,213 @@
 {
-  "updatedAt": "2026-12-08T11:01:00.115Z",
+  "updatedAt": "2026-12-08T23:38:12.879Z",
   "available": false,
   "matchCountWithTarget": 0,
-  "isMidweek": true,
-  "detectedJornadaNum": "28",
-  "closingSchedule": "Martes 08 (17:00)",
-  "reason": "Los análisis publicados en Mundo Deportivo corresponden a una jornada entre semana (Champions/Copa) y no a la jornada oficial de la Peña Maulas.",
+  "isMidweek": false,
+  "detectedJornadaNum": "29",
+  "closingSchedule": "Sábado 12 (12:30)",
+  "reason": "Los análisis de la próxima jornada aún no han sido publicados por Mundo Deportivo.",
   "matches": [
     {
       "num": 1,
-      "home": "VILLARREAL",
-      "away": "SABAH",
-      "homeRank": "24º",
-      "awayRank": "33º",
-      "schedule": "MARTES, 18:45",
-      "comment": "La Cerámica recoge el testigo de Praga. El Villarreal, que salió de la capital checa con un triunfo ante el Slavia, necesita tumbar al Sabah para seguir en la pelea por la eliminatoria de acceso a octavos. Al ´submarino´ le quedan tres jornadas y tiene seis puntos, así que un tropiezo en casa complicaría mucho sus cuentas. El cuadro azerí solo ha ganado un encuentro en toda la fase de Liga y ha caído en cada una de sus salidas. Ese balance refuerza el favoritismo local y el equipo amarillo tiene la ocasión de hacerlo valer ante su propia grada antes de las dos últimas citas de enero. Una victoria dejaría el billete todavía por resolver, pero le permitiría encarar el cierre de la fase de Liga con más opciones.",
+      "home": "LEVANTE",
+      "away": "ALAVÉS",
+      "homeRank": "18º",
+      "awayRank": "9º",
+      "schedule": "SÁBADO, 14:00",
+      "comment": "Ocho de los doce puntos del Levante llevan el sello del Ciutat de València. A ese dato se agarra un equipo en descenso que solo ha ganado uno de sus once últimos partidos de Liga. La semana dejó dos golpes duros a los ´granotas´. Primero cayeron en la Copa en Antequera y, pocos días más tarde, encajaron en Vallecas su séptima derrota liguera. Les visita un Alavés que empieza a mirar hacia Europa. Los de Quique Sánchez Flores enlazan cuatro partidos sin perder y demostraron en el Bernabéu, donde ganaron en su último desplazamiento, lo que son capaces de hacer lejos de Mendizorroza. En Primera División no ganan en este estadio desde enero de 2020.",
       "percentages": {
-        "quinielista": {
-          "1": 94,
-          "2": 5,
-          "X": 1
-        },
+        "quinielista": null,
         "lae": null,
         "real": {
-          "1": 76,
-          "2": 8,
-          "X": 16
-        }
-      },
-      "recommended": "1"
-    },
-    {
-      "num": 2,
-      "home": "MAN.UNITED",
-      "away": "RB LEIPZIG",
-      "homeRank": "19º",
-      "awayRank": "23º",
-      "schedule": "MARTES, 21:00",
-      "comment": "Old Trafford mide este martes la urgencia de dos equipos que hacen cuentas en la Champions. Al Manchester United, agobiado en la Premier, el 2-2 de Oporto le dejó con siete puntos en Europa. El balance de los de Pochettino, con dos victorias, dos derrotas y un empate, les da hoy para meterse en la repesca, aunque todavía necesitan sumar cinco más para pasar de ronda. Con el ambiente cargado en las gradas, el Leipzig se presenta con sus propios apuros. Anda algo más abajo en la clasificación y otra derrota le complicaría seriamente la vida. Su expediente como visitante explica parte del atasco alemán: en las dos salidas que ha tenido hasta ahora, ha encajado cuatro goles y solo ha marcado un gol en cada partido.",
-      "percentages": {
-        "quinielista": {
-          "1": 64,
-          "2": 18,
-          "X": 18
-        },
-        "lae": null,
-        "real": {
-          "1": 47,
-          "2": 30,
-          "X": 23
+          "1": 36,
+          "2": 36,
+          "X": 28
         }
       },
       "recommended": "1X2"
     },
     {
-      "num": 3,
-      "home": "ROMA",
-      "away": "SPORTING PORT.",
-      "homeRank": "25º",
-      "awayRank": "9º",
-      "schedule": "MARTES, 21:00",
-      "comment": "Un punto en el Olímpico dejaría al Sporting de Portugal con pie y medio en la siguiente ronda de la Champions. Los lisboetas solo han perdido una vez y siguen invictos a domicilio. A la Roma, en cambio, este martes le toca ganar. Ni el empate en el Parque de los Príncipes ha bastado para meterla entre los 24 primeros. Tiene cinco puntos y afronta la cita tras su frenazo en la Serie A. El Bolonia le ganó 1-0 el pasado viernes y puso fin a trece jornadas sin perder, las cinco últimas saldadas con triunfo. Gasperini tiene que devolverle el pulso a una Roma que venía lanzada en Italia. En casa le toca llevar la iniciativa ante un Sporting al que las cuentas le permiten esperar su ocasión.",
+      "num": 2,
+      "home": "VILLARREAL",
+      "away": "RAYO",
+      "homeRank": "7º",
+      "awayRank": "13º",
+      "schedule": "SÁBADO, 16:15",
+      "comment": "Ganar al Betis en La Cartuja le ha devuelto el pulso al Rayo. Los vallecanos, que hace nada coqueteaban con el descenso, han encadenado dos triunfos y disponen de seis puntos de colchón. Un respiro para un club que ha tenido que lidiar con problemas en los despachos y en el césped. También suma dos victorias consecutivas el Villarreal, que empieza a recoger los frutos de su apuesta por Iñigo Pérez. La directiva mantuvo la confianza en el técnico, al frente del equipo desde el arranque del curso, cuando los resultados no acompañaban. Todavía queda faena, pero el Submarino tiene ahora más cerca la opción de repetir presencia en Europa.",
       "percentages": {
-        "quinielista": {
-          "1": 69,
-          "2": 19,
-          "X": 12
-        },
+        "quinielista": null,
         "lae": null,
         "real": {
-          "1": 56,
-          "2": 19,
-          "X": 25
+          "1": 57,
+          "2": 20,
+          "X": 23
         }
       },
       "recommended": "1X"
     },
     {
+      "num": 3,
+      "home": "MÁLAGA",
+      "away": "BARCELONA",
+      "homeRank": "20º",
+      "awayRank": "1º",
+      "schedule": "SÁBADO, 18:30",
+      "comment": "Ocho años después, el Barça regresa a La Rosaleda con 40 puntos de ventaja sobre el equipo que le espera al otro lado del túnel. Los de Flick mandan con 45 puntos y 62 goles, y solo han perdido una vez en 16 jornadas. En el último puesto está el Málaga, que solo suma 5 puntos, ha marcado 13 tantos y sigue sin estrenar su casillero de victorias. A los boquerones les escuece el 6-1 del pasado lunes en el Sánchez Pizjuán, una goleada que ha dejado a Juanfran Funes con el puesto en el aire. La visita del líder llega en un mal momento para el técnico malaguista. El Barça tiene todas las papeletas para llevarse el partido, pero a los andaluces nadie le quita la ilusión de hacer saltar la banca ante su gente.",
+      "percentages": {
+        "quinielista": null,
+        "lae": null,
+        "real": {
+          "1": 7,
+          "2": 83,
+          "X": 10
+        }
+      },
+      "recommended": "2"
+    },
+    {
       "num": 4,
-      "home": "ASTON VILLA",
-      "away": "PSG",
-      "homeRank": "11º",
-      "awayRank": "2º",
-      "schedule": "MARTES, 21:00",
-      "comment": "Birmingham recibe al campeón de Europa con el Aston Villa fuera de los ocho primeros de la Champions. Los de Unai Emery firmaron un pleno en las tres primeras jornadas, con doce goles a favor y solo tres en contra, pero el Camp Nou cortó su vuelo y el Galatasaray ahondó la herida en Estambul. Pese a esos dos tropiezos, los ingleses aún dependen de sí mismos para alcanzar los dieciseisavos. El PSG llega tras dejarse los dos primeros puntos en la última jornada europea y con Luis Enrique obligado a retocar un ataque que sigue en obras. Las bajas de Doué y Kvaratskhelia le quitan desequilibrio al conjunto parisino, que conserva pegada suficiente para castigar cualquier despiste de los locales.",
+      "home": "BETIS",
+      "away": "RACING S.",
+      "homeRank": "4º",
+      "awayRank": "10º",
+      "schedule": "SÁBADO, 21:00",
+      "comment": "La Cartuja vuelve a escena para un Betis que saborea el 5-6 del Metropolitano, un marcador para la historia de la Liga. El triunfo afianzó a los de Pellegrini en el cuarto puesto. Tienen al Atlético a cuatro puntos y al Real Madrid a siete, con un encuentro menos que los dos. Los verdiblancos tienen el cartel de favoritos ante el Racing, aunque el último partido en casa acabó con un aviso del Rayo, que se llevó los tres puntos (0-1). Los cántabros respiran tranquilos en la tabla pese al 1-2 que les infligió el Deportivo en Santander y que cortó una serie de tres victorias. Lejos de casa, en cambio, han sacado adelante sus dos últimos encuentros y quieren alargar la racha ante un rival de la zona alta.",
       "percentages": {
         "quinielista": {
-          "1": 9,
-          "2": 73,
-          "X": 18
+          "1": 100,
+          "2": 0,
+          "X": 0
         },
         "lae": null,
         "real": {
-          "1": 26,
-          "2": 51,
-          "X": 23
+          "1": 68,
+          "2": 14,
+          "X": 18
         }
       },
-      "recommended": "X2"
+      "recommended": "1"
     },
     {
       "num": 5,
-      "home": "NAPOLI",
-      "away": "BRUJAS",
-      "homeRank": "28º",
-      "awayRank": "13º",
-      "schedule": "MARTES, 21:00",
-      "comment": "El Brujas puede marcharse de Nápoles con el billete para la siguiente ronda casi en el bolsillo. Si vence, tendrá el pase encarrilado y dejará al equipo de Massimiliano Allegri contra las cuerdas. Los italianos apenas han sumado cuatro puntos y solo han celebrado un triunfo, el 4-3 ante el Bodo/Glimt. A falta de dos jornadas, cualquier cosa que no sea ganar ante su gente les dejaría al borde de la eliminación. En su último compromiso europeo, al menos, dieron señales de vida. El empate en el Etihad ante el Manchester City devolvió a los italianos el pulso competitivo que les había faltado. Ahora les toca demostrar que aquella reacción puede tener continuidad. No parece que vaya a ser fácil.",
+      "home": "AT.MADRID",
+      "away": "VALENCIA",
+      "homeRank": "3º",
+      "awayRank": "15º",
+      "schedule": "DOMINGO, 14:00",
+      "comment": "Viajar le sienta bien al Valencia de Javier Aguirre. Desde la llegada del técnico mexicano, los ´ché´ han empatado en Santander y han ganado a Elche, Rayo y Getafe en sus tres salidas siguientes. Con siete puntos en las tres últimas jornadas y cuatro de ventaja sobre el descenso, el equipo del mexicano se planta este domingo en el Metropolitano. Al At. Madrido, en cambio, le urge reaccionar. La derrota del Camp Nou y el 5-6 del pasado domingo ante el Betis han dejado muy tocadas sus opciones de pelear por el título de la Liga. A Simeone le toca levantar el ánimo de su vestuario y recomponer una defensa que ha perdido su habitual firmeza justo cuando menos margen tiene para fallar.",
       "percentages": {
-        "quinielista": {
-          "1": 54,
-          "2": 23,
-          "X": 23
-        },
+        "quinielista": null,
         "lae": null,
         "real": {
-          "1": 54,
-          "2": 23,
-          "X": 23
+          "1": 72,
+          "2": 10,
+          "X": 18
         }
       },
       "recommended": "1"
     },
     {
       "num": 6,
-      "home": "BETIS",
-      "away": "COMO 1907",
-      "homeRank": "6º",
-      "awayRank": "3º",
-      "schedule": "MIÉRCOLES, 18:45",
-      "comment": "",
+      "home": "DEPORTIVO",
+      "away": "ATH.CLUB",
+      "homeRank": "12º",
+      "awayRank": "8º",
+      "schedule": "DOMINGO, 16:15",
+      "comment": "El comentario de este partido resta pendiente del que el Athletic juega este miércoles en Vallecas.",
       "percentages": {
-        "quinielista": {
-          "1": 39,
-          "2": 36,
-          "X": 25
-        },
+        "quinielista": null,
         "lae": null,
         "real": {
-          "1": 36,
-          "2": 39,
-          "X": 25
+          "1": 30,
+          "2": 42,
+          "X": 28
         }
       },
-      "recommended": "2"
+      "recommended": "1X2"
     },
     {
       "num": 7,
-      "home": "B.DORTMUND",
-      "away": "INTER",
-      "homeRank": "10º",
-      "awayRank": "12º",
-      "schedule": "MIÉRCOLES, 21:00",
-      "comment": "",
+      "home": "R.SOCIEDAD",
+      "away": "GETAFE",
+      "homeRank": "6º",
+      "awayRank": "17º",
+      "schedule": "DOMINGO, 18:30",
+      "comment": "Cara a cara, dos equipos metidos en un serio bache y que vendrán de jugar en Europa. La Real Sociedad es sexta, cerrando las plazas europeas, pero, ojo, lleva cuatro derrotas seguidas en Liga: Racing (3-2), Sevilla (2-4), Real Madrid (0-4) y Villarreal (3-1). Los de Matarazzo están obligados a reaccionar. También necesita levantar el vuelo el Getafe, que abre la zona de permanencia (con un solo punto de margen sobre el descenso) y únicamente ha sumado un punto de los últimos 12. Bordalás sigue, por ahora, al frente del cuadro azulón, que es el peor visitante del campeonato habiendo sumado un único punto de 21 posibles a domicilio.",
       "percentages": {
         "quinielista": {
-          "1": 37,
-          "2": 32,
-          "X": 31
+          "1": 0,
+          "2": 0,
+          "X": 100
         },
         "lae": null,
         "real": {
-          "1": 38,
-          "2": 37,
-          "X": 25
+          "1": 60,
+          "2": 17,
+          "X": 23
         }
       },
       "recommended": "1"
     },
     {
       "num": 8,
-      "home": "PSV",
-      "away": "AT.MADRID",
-      "homeRank": "29º",
-      "awayRank": "17º",
-      "schedule": "MIÉRCOLES, 21:00",
-      "comment": "",
+      "home": "GRANADA",
+      "away": "GIRONA",
+      "homeRank": "3º",
+      "awayRank": "4º",
+      "schedule": "DOMINGO, 16:15",
+      "comment": "El comentario de este partido resta pendiente del que el Granada juega este miércoles en casa contra el Tenerife.",
       "percentages": {
         "quinielista": {
-          "1": 9,
-          "2": 78,
-          "X": 13
+          "1": 0,
+          "2": 0,
+          "X": 100
         },
         "lae": null,
         "real": {
-          "1": 28,
-          "2": 48,
-          "X": 24
+          "1": 33,
+          "2": 39,
+          "X": 28
         }
       },
-      "recommended": "2"
+      "recommended": "1X2"
     },
     {
       "num": 9,
-      "home": "LIVERPOOL",
-      "away": "OPORTO",
-      "homeRank": "5º",
-      "awayRank": "22º",
-      "schedule": "MIÉRCOLES, 21:00",
-      "comment": "",
+      "home": "CÓRDOBA",
+      "away": "CASTELLÓN",
+      "homeRank": "6º",
+      "awayRank": "2º",
+      "schedule": "DOMINGO, 18:30",
+      "comment": "El comentario de este partido resta pedniente del que el Castellón juega este miércoles en casa contra el Eibar.",
       "percentages": {
-        "quinielista": {
-          "1": 87,
-          "2": 4,
-          "X": 9
-        },
+        "quinielista": null,
         "lae": null,
         "real": {
-          "1": 64,
-          "2": 16,
-          "X": 20
+          "1": 33,
+          "2": 42,
+          "X": 25
         }
       },
-      "recommended": "1"
+      "recommended": "1X2"
     },
     {
       "num": 10,
-      "home": "LENS",
-      "away": "BODO GLIMT",
-      "homeRank": "34º",
-      "awayRank": "20º",
-      "schedule": "MIÉRCOLES, 21:00",
-      "comment": "",
+      "home": "MALLORCA",
+      "away": "BURGOS",
+      "homeRank": "8º",
+      "awayRank": "5º",
+      "schedule": "DOMINGO, 18:30",
+      "comment": "El comentario de este partido resta pendiente del que el Mallorca juega este miércoles en el campo del Andorra.",
       "percentages": {
         "quinielista": {
-          "1": 25,
-          "2": 52,
-          "X": 23
+          "1": 100,
+          "2": 0,
+          "X": 0
         },
         "lae": null,
         "real": {
-          "1": 41,
-          "2": 34,
+          "1": 58,
+          "2": 17,
           "X": 25
         }
       },
@@ -239,118 +215,106 @@
     },
     {
       "num": 11,
-      "home": "ARSENAL",
-      "away": "R.MADRID",
-      "homeRank": "7º",
-      "awayRank": "1º",
-      "schedule": "MIÉRCOLES, 21:00",
-      "comment": "",
+      "home": "VALENCIA",
+      "away": "BARCELONA",
+      "homeRank": "",
+      "awayRank": "",
+      "schedule": "SÁBADO, 16:30",
+      "comment": "El segundo peor local de la liga F y colista se las ve con uno de los dos mejores visitantes. Y es que el Barça, a diferencia de otros cursos, ha cedido puntos en dos de sus últimas tres salidas (visitas al Deportivo y la Real Sociedad) y se ha mostrado algo más vulnerable. Aun así, se mantiene líder, con cuatro puntos de margen y tras golear en la jornada intersemanal al Espanyol en un derbi decidido definitivamente en el tramo final. El Valencia, por su parte, consumó la segunda derrota seguida. Fue en feudo del Badalona, donde tuvo ventaja por dos veces para acabar perdiendo y seguir colista, a dos triunfos de salir del descenso.",
       "percentages": {
-        "quinielista": {
-          "1": 42,
-          "2": 37,
-          "X": 21
-        },
+        "quinielista": null,
         "lae": null,
         "real": {
-          "1": 43,
-          "2": 33,
-          "X": 24
+          "1": 2,
+          "2": 82,
+          "X": 16
         }
       },
-      "recommended": "1"
+      "recommended": "2"
     },
     {
       "num": 12,
-      "home": "OL. MARSELLA",
-      "away": "CELTA",
-      "homeRank": "23º",
-      "awayRank": "32º",
-      "schedule": "JUEVES, 18:45",
-      "comment": "",
+      "home": "ALAVÉS",
+      "away": "R.MADRID",
+      "homeRank": "",
+      "awayRank": "",
+      "schedule": "SÁBADO, 20:30",
+      "comment": "El Alavés firmó este martes un buen empate en feudo del Athletic Club, que sólo pudo igualar en el descuento ante un recién ascendido que, aunque lucha por la permanencia, se está adaptando bien a la categoría. Y en casa, sin ir más lejos, ha sumado en cinco de seis apariciones. La única derrota, contra el Barça, líder con cuatro puntos más que el Madrid, que llegará de golear ampliamente en la jornada intersemanal al Madrid CFF, una de las revelaciones del curso. Un claro 8-0 que certifica los recursos ofensivos de un equipo que acumula diez duelos oficiales sin perder, incluyendo siete fechas ligueras. El choque, al menos, demanda cubrir las variantes.",
       "percentages": {
         "quinielista": {
-          "1": 65,
-          "2": 18,
-          "X": 17
+          "1": 100,
+          "2": 0,
+          "X": 0
         },
         "lae": null,
         "real": {
-          "1": 40,
-          "2": 32,
-          "X": 28
+          "1": 10,
+          "2": 73,
+          "X": 17
         }
       },
-      "recommended": "1"
+      "recommended": "X2"
     },
     {
       "num": 13,
       "home": "R.SOCIEDAD",
-      "away": "SC.U.TORREENSE",
-      "homeRank": "27º",
-      "awayRank": "24º",
-      "schedule": "JUEVES, 21:00",
-      "comment": "La Real Sociedad sumó otra derrota este sábado (en feudo del Villarreal) y encadena cinco derrotas consecutivas, con una sola victoria en los últimos ocho duelos oficiales. Entre ellos, la derrota en su visita al Palace inglés y el empate ante el Lyon en este mismo escenario. La crisis de juego es una realidad, pero la visita del Torreense es una buena oportunidad para pasar página. El cuadro portugués, en la segunda división en su país, llega con muy poco que perder. Con un punto más en la tabla, ganó en Lillestrom y cayó goleado en su visita al Ferencvaros en sus dos primeras salidas europeas. En liga andan en la zona baja, así que la Europa League es una ilusión, pero una distracción. La mayor calidad vasca decanta el duelo de su lado.",
+      "away": "AT.MADRID",
+      "homeRank": "",
+      "awayRank": "",
+      "schedule": "DOMINGO, 12:00",
+      "comment": "La Real Sociedad juega su duelo de la jornada intersemanal este miércoles. El comentario, por tanto, no se publicará hasta entonces.",
       "percentages": {
-        "quinielista": {
-          "1": 87,
-          "2": 9,
-          "X": 4
-        },
+        "quinielista": null,
         "lae": null,
         "real": {
-          "1": 77,
-          "2": 8,
-          "X": 15
+          "1": 34,
+          "2": 40,
+          "X": 26
         }
       },
-      "recommended": "1"
+      "recommended": "X2"
     },
     {
       "num": 14,
-      "home": "GETAFE",
-      "away": "INTER ESCALDES",
+      "home": "ESPANYOL",
+      "away": "SEVILLA",
       "homeRank": "",
       "awayRank": "",
-      "schedule": "JUEVES, 18:45",
-      "comment": "",
+      "schedule": "DOMINGO, 16:00",
+      "comment": "El Sevilla cerrará la jornada recibiendo al Granada. Por tanto, el comentario no se publicará hasta la disputa del duelo andaluz.",
       "percentages": {
         "quinielista": {
-          "1": 89,
-          "2": 8,
-          "X": 3
+          "1": 100,
+          "2": 0,
+          "X": 0
         },
         "lae": null,
         "real": {
-          "1": 79,
-          "2": 7,
-          "X": 14
+          "1": 35,
+          "2": 35,
+          "X": 30
         }
       },
-      "recommended": "1"
+      "recommended": "12"
     },
     {
       "num": 15,
-      "home": "BARCELONA",
-      "away": "MAN.CITY",
-      "homeRank": "4º",
-      "awayRank": "8º",
-      "schedule": "MARTES, 21:00",
-      "comment": "Duelo entre dos clubes grandes que tienen el objetivo del top-8. De momento ocupan plazas entre los ocho primeros, pero deben asegurarlo. El Barça lo hace tras superar una prueba sin Lamine y con rotaciones. Así goleó al Celta el pasada sábado en el Camp Nou, donde recibe a un City que no pasó del empate en su visita al Brentford. El cuarto empate en los últimos cinco duelos oficiales para un once que le falta efectividad en ataque y, de vez en cuando, se sigue mostrando vulnerable atrás. Eso le da para sumar muchos puntos, pero ceder ante los grandes. En Champions, cayó con el PSG y selló una equis ante el Nápoles. El cuadro azulgrana también perdió con el cuadro parisino, pero aquí, Feyenoord y Aston Villa perdieron con claridad.",
+      "home": "R.MADRID",
+      "away": "OSASUNA",
+      "homeRank": "2º",
+      "awayRank": "11º",
+      "schedule": "DOMINGO, 21:00",
+      "comment": "Dos tropiezos en las últimas tres jornadas ligueras del Madrid han frenado su presión sobre el liderato. Uno de esas sorpresas fue la del Alavés aquí, con un triunfo que dejó dudas en la defensa de un cuadro blanco que suele conceder espacios y oportunidades al rival. Sin embargo, en el Bernabéu contaba sus apariciones por victorias, con una media de casi tres goles a favor y menos de uno en contra. Osasuna, por su parte, ha mejorado consistencia con la llegada de Arrasate al banquillo, especialmente en casa. A domicilio puntuó en su última salida (1-1 en Mestalla) y, con poco que perder, puede explotar la transición y el balón aéreo.",
       "percentages": {
-        "quinielista": {
-          "1": 0,
-          "2": 31,
-          "X": 7
-        },
+        "quinielista": null,
         "lae": null,
         "real": {
-          "1": 20,
-          "2": 26,
-          "X": 33
+          "1": 4,
+          "2": 20,
+          "X": 12
         }
       },
-      "recommended": "M-2"
+      "recommended": "M-1"
     }
   ],
   "standings": {
