@@ -734,41 +734,26 @@ class Dashboard2AppController {
      * Regla de Oro: Siempre manda el Bote. El Dashboard nunca mostrará una cantidad diferente a la del Bote.
      */
     async syncOfficialBoteSummary() {
+        this.hasVerifiedMemberBalances = false;
+
         // 1. Prioridad Máxima: Si BoteApp está instanciado en vivo en la ventana
         if (window.BoteApp && typeof window.BoteApp.getSeasonData === 'function') {
             const sd = window.BoteApp.getSeasonData();
             if (sd && sd.summary && typeof sd.summary.cajaReal === 'number' && sd.summary.cajaReal > 0) {
-                this.boteOfficialSummary = sd.summary;
+                this.boteOfficialSummary = {
+                    ...sd.summary,
+                    memberSummaries: Array.isArray(sd.memberSummaries) ? sd.memberSummaries : []
+                };
+                if (Array.isArray(sd.memberSummaries) && sd.memberSummaries.length > 0) {
+                    this.hasVerifiedMemberBalances = true;
+                }
                 return;
             }
         }
 
-        // 2. Prioridad 2: Resumen oficial publicado por Bote en localStorage
-        try {
-            const local = localStorage.getItem('maulas_bote2_summary');
-            if (local) {
-                const parsed = JSON.parse(local);
-                if (parsed && typeof parsed.cajaReal === 'number' && parsed.cajaReal > 0) {
-                    this.boteOfficialSummary = parsed;
-                }
-            }
-        } catch (e) { }
-
-        // 3. Prioridad 3: Resumen oficial persistido por Bote en Firestore (config/bote_official_summary)
-        if (window.DataService) {
-            try {
-                const remote = await window.DataService.getDoc('config', 'bote_official_summary');
-                if (remote && typeof remote.cajaReal === 'number' && remote.cajaReal > 0) {
-                    this.boteOfficialSummary = remote;
-                    try {
-                        localStorage.setItem('maulas_bote2_summary', JSON.stringify(remote));
-                    } catch (e) { }
-                    return;
-                }
-            } catch (e) { }
-        }
-
-        // 4. Prioridad 4: Si tenemos DataService y BoteEngine, calcular en directo con las jornadas reales
+        // 2. Prioridad 2: Calcular en directo con BoteEngine y colecciones reales de Firestore
+        // Garantiza al 100% que los saldos individuales ("Mi Bote" y alertas de deuda In-App) estén
+        // siempre actualizados al céntimo aunque nadie haya abierto bote_2.html recientemente.
         if (window.BoteEngine && window.DataService && Array.isArray(this.members) && this.members.length > 0) {
             try {
                 let boteConfig = null;
@@ -802,9 +787,12 @@ class Dashboard2AppController {
                     );
                     if (calculated && typeof calculated.cajaReal === 'number' && calculated.cajaReal > 0) {
                         this.boteOfficialSummary = calculated;
+                        if (Array.isArray(calculated.memberSummaries) && calculated.memberSummaries.length > 0) {
+                            this.hasVerifiedMemberBalances = true;
+                        }
                         try {
                             localStorage.setItem('maulas_bote2_summary', JSON.stringify(calculated));
-                            if (calculated.memberSummaries) {
+                            if (Array.isArray(calculated.memberSummaries) && calculated.memberSummaries.length > 0) {
                                 localStorage.setItem('maulas_bote2_members', JSON.stringify(calculated.memberSummaries));
                             }
                         } catch (e) { }
@@ -812,9 +800,43 @@ class Dashboard2AppController {
                     }
                 }
             } catch (errCalc) {
-                console.warn('[Dashboard 2.0] Error calculando Bote con BoteEngine:', errCalc);
+                console.warn('[Dashboard 2.0] Error calculando Bote en vivo con BoteEngine:', errCalc);
             }
         }
+
+        // 3. Prioridad 3: Resumen oficial persistido por Bote en Firestore (config/bote_official_summary)
+        if (window.DataService) {
+            try {
+                const remote = await window.DataService.getDoc('config', 'bote_official_summary');
+                if (remote && typeof remote.cajaReal === 'number' && remote.cajaReal > 0) {
+                    this.boteOfficialSummary = remote;
+                    if (Array.isArray(remote.memberSummaries) && remote.memberSummaries.length > 0) {
+                        this.hasVerifiedMemberBalances = true;
+                    }
+                    try {
+                        localStorage.setItem('maulas_bote2_summary', JSON.stringify(remote));
+                        if (Array.isArray(remote.memberSummaries) && remote.memberSummaries.length > 0) {
+                            localStorage.setItem('maulas_bote2_members', JSON.stringify(remote.memberSummaries));
+                        }
+                    } catch (e) { }
+                    return;
+                }
+            } catch (e) { }
+        }
+
+        // 4. Prioridad 4: Caché offline en localStorage publicada previamente
+        try {
+            const local = localStorage.getItem('maulas_bote2_summary');
+            if (local) {
+                const parsed = JSON.parse(local);
+                if (parsed && typeof parsed.cajaReal === 'number' && parsed.cajaReal > 0) {
+                    this.boteOfficialSummary = parsed;
+                    if (Array.isArray(parsed.memberSummaries) && parsed.memberSummaries.length > 0) {
+                        this.hasVerifiedMemberBalances = true;
+                    }
+                }
+            }
+        } catch (e) { }
     }
 
     /**
@@ -1464,21 +1486,33 @@ class Dashboard2AppController {
 
         let userSaldo = 0;
         let summaries = [];
+        let isBalanceVerified = false;
         if (window.BoteApp && typeof window.BoteApp.getSeasonData === 'function') {
             const sd = window.BoteApp.getSeasonData();
-            if (sd && Array.isArray(sd.memberSummaries)) summaries = sd.memberSummaries;
+            if (sd && Array.isArray(sd.memberSummaries) && sd.memberSummaries.length > 0) {
+                summaries = sd.memberSummaries;
+                isBalanceVerified = true;
+            }
         }
-        if (summaries.length === 0 && this.boteOfficialSummary && Array.isArray(this.boteOfficialSummary.memberSummaries)) {
+        if (summaries.length === 0 && this.boteOfficialSummary && Array.isArray(this.boteOfficialSummary.memberSummaries) && this.boteOfficialSummary.memberSummaries.length > 0) {
             summaries = this.boteOfficialSummary.memberSummaries;
+            isBalanceVerified = true;
         }
         if (summaries.length === 0) {
             const cached = localStorage.getItem('maulas_bote2_members');
             if (cached) {
-                try { summaries = JSON.parse(cached) || []; } catch(e){}
+                try {
+                    const parsed = JSON.parse(cached) || [];
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        summaries = parsed;
+                        isBalanceVerified = true;
+                    }
+                } catch(e){}
             }
         }
         if (summaries.length === 0 && window.BOTE_FALLBACK_DATA && window.BOTE_FALLBACK_DATA['2026-2027'] && window.BOTE_FALLBACK_DATA['2026-2027'].memberSummaries) {
             summaries = window.BOTE_FALLBACK_DATA['2026-2027'].memberSummaries;
+            isBalanceVerified = false;
         }
 
         if (userMember && summaries.length > 0) {
@@ -1525,6 +1559,7 @@ class Dashboard2AppController {
             window.InAppAlerts.evaluateAndShow({
                 userMember: userMember,
                 userSaldo: userSaldo,
+                isBalanceVerified: isBalanceVerified,
                 nextJornada: this.nextJornada,
                 hasSubmittedPrediction: hasSubmitted,
                 isSealer: !!isSealer,

@@ -70,7 +70,7 @@
         constructor() {
             this.config = this.loadCachedConfig();
             this.activeModal = null;
-            this.initRemoteConfig();
+            this._remoteConfigPromise = this.initRemoteConfig();
         }
 
         loadCachedConfig() {
@@ -329,13 +329,17 @@
         /**
          * Evaluación y activación de alertas para el socio conectado
          */
-        evaluateAndShow(context = {}) {
+        async evaluateAndShow(context = {}) {
+            if (this._remoteConfigPromise) {
+                try { await this._remoteConfigPromise; } catch (e) { }
+            }
             const userMember = context.userMember;
             if (!userMember || !userMember.id) return;
 
             const uid = String(userMember.id);
             const name = userMember.name || 'Socio';
             const userSaldo = typeof context.userSaldo === 'number' ? context.userSaldo : 0;
+            const isBalanceVerified = context.isBalanceVerified !== false;
             const nextJ = context.nextJornada;
             const jNum = nextJ && nextJ.number ? String(nextJ.number) : 'en juego';
             const hasSubmitted = !!context.hasSubmittedPrediction;
@@ -350,9 +354,9 @@
             // Detectar si el socio es el Tesorero (Marcelo regulariza en repartos, no le salta alerta de deuda)
             const isTesorero = uid === '14' || (name.toLowerCase().includes('marcelo') && !name.toLowerCase().includes('mor'));
 
-            // 1. PRIORIDAD 1: ALERTA DE SALDO DEUDOR
+            // 1. PRIORIDAD 1: ALERTA DE SALDO DEUDOR (solo con saldo verificado en vivo / sincronizado, nunca desde fallback estático)
             const cfgDeuda = this.config.deuda;
-            if (cfgDeuda && cfgDeuda.enabled && !isTesorero) {
+            if (cfgDeuda && cfgDeuda.enabled && !isTesorero && isBalanceVerified) {
                 const threshold = typeof cfgDeuda.threshold === 'number' ? cfgDeuda.threshold : 0.00;
                 if (userSaldo < (threshold - 0.009)) {
                     if (this.canShowAlert('deuda', cfgDeuda.frequency, uid)) {

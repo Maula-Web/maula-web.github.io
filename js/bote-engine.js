@@ -1,6 +1,10 @@
-// Polyfill safe window reference for Node.js / Server environments (CI / GitHub Actions)
+// Polyfill safe window and localStorage references for Node.js / Server environments (CI / GitHub Actions)
 if (typeof window === 'undefined') {
     global.window = global;
+}
+if (typeof localStorage === 'undefined') {
+    global.localStorage = { getItem: () => null, setItem: () => null, removeItem: () => null };
+    window.localStorage = global.localStorage;
 }
 if (!window.AppUtils) {
     try {
@@ -74,6 +78,56 @@ class BoteEngine {
         const movements = [];
         this._winnerCache = new Map();
         this._loserCache = new Map();
+
+        // Ordenar socios por ID numérico ascendente para que memberIndex === 0 sea determinista en cliente y servidor
+        const sortedMembers = Array.isArray(members)
+            ? [...members].sort((a, b) => (parseInt(a.id, 10) || 0) - (parseInt(b.id, 10) || 0))
+            : [];
+        members = sortedMembers;
+
+        // Blindaje estricto contra cruces de temporadas (evita que pronosticos o pronosticos_extra
+        // de temporadas previas con jId "1", "2", "16"... colisionen con jornada.number de la temporada activa)
+        const validJornadaIds = new Set(
+            (jornadas || [])
+                .map(j => (j && (j.id !== undefined && j.id !== null ? String(j.id) : (j.number !== undefined ? String(j.number) : ''))))
+                .filter(Boolean)
+        );
+        const activeSeason = (jornadas && jornadas.length > 0 && jornadas[0].season)
+            ? jornadas[0].season
+            : (this.config.temporadaActual || '2026-2027');
+
+        if (validJornadaIds.size > 0) {
+            if (Array.isArray(pronosticos)) {
+                pronosticos = pronosticos.filter(p => {
+                    if (!p) return false;
+                    const pJ = String(p.jId !== undefined && p.jId !== null ? p.jId : (p.jornadaId !== undefined && p.jornadaId !== null ? p.jornadaId : ''));
+                    return validJornadaIds.has(pJ);
+                });
+            }
+            if (Array.isArray(pronosticosExtra)) {
+                pronosticosExtra = pronosticosExtra.filter(p => {
+                    if (!p) return false;
+                    const pJ = String(p.jId !== undefined && p.jId !== null ? p.jId : (p.jornadaId !== undefined && p.jornadaId !== null ? p.jornadaId : ''));
+                    return validJornadaIds.has(pJ);
+                });
+            }
+        }
+
+        const filterAccountingBySeason = (arr) => {
+            if (!Array.isArray(arr)) return [];
+            return arr.filter(item => {
+                if (!item) return false;
+                if (item.season) return item.season === activeSeason;
+                const itemJId = item.jornadaId !== undefined && item.jornadaId !== null ? String(item.jornadaId) : (item.jId !== undefined && item.jId !== null ? String(item.jId) : '');
+                if (itemJId && validJornadaIds.size > 0) return validJornadaIds.has(itemJId);
+                return activeSeason === '2026-2027';
+            });
+        };
+
+        repartos = filterAccountingBySeason(repartos);
+        cierresVuelta = filterAccountingBySeason(cierresVuelta);
+        ingresos = filterAccountingBySeason(ingresos);
+        cashPayments = filterAccountingBySeason(cashPayments);
 
         // Index pronosticos for O(1) fast lookup
         this._pMap = new Map();

@@ -1893,6 +1893,21 @@ Se eliminaron los umbrales variables y se homogeneizó en toda la plataforma la 
 
 ---
 
+## 76. SINCRONIZACIÓN AL CÉNTIMO DE SALDOS INDIVIDUALES EN NOTIFICACIONES DE DEUDA (IN-APP Y CRON PUSH DE LUNES)
+- **Diagnóstico**:
+  1. **Alertas emergentes de deuda en el Dashboard (`js/in-app-alerts.js`, `js/dashboard_2.js`, `js/bote_2.js`)**:
+     - `bote_2.js` guardaba los saldos individuales (`maulas_bote2_members`) únicamente en el `localStorage` local del navegador donde se abría `bote_2.html`, omitiendo `memberSummaries` al persistir `config/bote_official_summary` en Firestore.
+     - En `dashboard_2.js`, `syncOfficialBoteSummary()` leía `config/bote_official_summary` y ejecutaba `return;` prematuro antes de calcular con `BoteEngine`. Al faltar `memberSummaries`, el Dashboard (y `socios_2.js`) caían a cachés antiguas de `localStorage` o al snapshot estático `BOTE_FALLBACK_DATA` de la Jornada 8 (mostrando p. ej. `-0,01 €` o un saldo previo a un Bizum recién registrado en lugar del saldo real en vivo).
+  2. **Notificaciones Push de saldo bajo de los lunes (`scripts/monday_bote_reminder_cron.js` y `js/bote-engine.js`)**:
+     - `monday_bote_reminder_cron.js` pasaba a `BoteEngine` las colecciones `pronosticos` y `pronosticos_extra` completas sin filtrar por los `id` de jornada de la temporada activa (`2026-2027`), provocando que documentos históricos de `2025-2026` con `jId` cortos (`"1"`, `"2"`, `"16"`, ...) colisionaran con `jornada.number` de `2026-2027`.
+     - Adicionalmente, en entorno Node.js sin `localStorage` global definido, `require('./scoring.js')` fallaba silenciosamente al inicializarse dentro de `bote-engine.js`, provocando diferencias de desempate en un sellado (`12,00 €`).
+- **Solución Implementada (`js/bote-engine.js`, `js/bote_2.js`, `js/dashboard_2.js`, `js/in-app-alerts.js`, `js/socios_2.js`, `scripts/monday_bote_reminder_cron.js`)**:
+  - **Cálculo en vivo prioritario en Dashboard y Socios**: `dashboard_2.js` y `socios_2.js` ejecutan de forma prioritaria `BoteEngine.calculateOfficialSummary(...)` contra las colecciones contables reales de Firestore (`jornadas`, `pronosticos`, `pronosticos_extra`, `ingresos`, `repartos`, `cierres_vuelta`, `reembolsos_efectivo`), actualizando `maulas_bote2_summary` y `maulas_bote2_members` al instante (incluidos Bizums recién grabados sin necesidad de abrir antes `bote_2.html`).
+  - **Persistencia de `memberSummaries` en Firestore y bloqueo de falsas alertas offline**: `bote_2.js` incluye `memberSummaries` compactos dentro de `config/bote_official_summary` como respaldo sincronizado, e `InAppAlerts.evaluateAndShow()` exige `isBalanceVerified !== false` (impidiendo que un fallback estático offline dispare un aviso de deuda falso) además de esperar la carga de `config/in_app_alerts`.
+  - **Blindaje multi-temporada y polyfill Node.js en `BoteEngine` y `monday_bote_reminder_cron.js`**: Se añadió polyfill seguro de `localStorage` en `bote-engine.js` para que `ScoringSystem` cargue íntegramente en Node.js/GitHub Actions, ordenación determinista de socios por ID y filtrado estricto por `validJornadaIds` y `activeSeason`, logrando paridad `100%` (`0,00 €` de diferencia) en los 19 socios entre `Bote 2.0`, `Dashboard`, `Socios` y el Push de los lunes.
+
+---
+
 ## Recomendación de Flujo para la IA
 
 Cuando le pidas a una IA que retome el proyecto, la mejor instrucción es:

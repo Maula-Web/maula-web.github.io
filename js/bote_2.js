@@ -512,14 +512,24 @@ class BoteAppController {
 
         // Guardar automáticamente en localStorage y Firestore como fuente oficial absoluta de la web
         try {
+            const compactMemberSummaries = memberSummaries.map(ms => ({
+                id: ms.id,
+                name: ms.name,
+                phone: ms.phone || ms.name,
+                totIn: ms.totIn,
+                totOut: ms.totOut,
+                saldo: ms.saldo,
+                breakdown: ms.breakdown
+            }));
             const officialSummary = {
                 ...seasonModel.summary,
+                memberSummaries: compactMemberSummaries,
                 superavit: seasonModel.summary.cajaReal - seasonModel.summary.totalSaldosVirtuales,
-                version: '2026_caja_balance_v1',
+                version: '2026_caja_balance_v2',
                 updatedAt: new Date().toISOString()
             };
             localStorage.setItem('maulas_bote2_summary', JSON.stringify(officialSummary));
-            localStorage.setItem('maulas_bote2_members', JSON.stringify(memberSummaries));
+            localStorage.setItem('maulas_bote2_members', JSON.stringify(compactMemberSummaries));
 
             if (window.DataService && typeof window.DataService.save === 'function') {
                 window.DataService.save('config', {
@@ -543,15 +553,27 @@ class BoteAppController {
         if (!sd || !sd.summary) return;
         try {
             const s = sd.summary;
+            const compactMemberSummaries = Array.isArray(sd.memberSummaries)
+                ? sd.memberSummaries.map(ms => ({
+                    id: ms.id,
+                    name: ms.name,
+                    phone: ms.phone || ms.name,
+                    totIn: ms.totIn,
+                    totOut: ms.totOut,
+                    saldo: ms.saldo,
+                    breakdown: ms.breakdown
+                }))
+                : [];
             const officialSummary = {
                 ...s,
+                memberSummaries: compactMemberSummaries,
                 superavit: s.cajaReal - s.totalSaldosVirtuales,
-                version: '2026_caja_balance_v1',
+                version: '2026_caja_balance_v2',
                 updatedAt: new Date().toISOString()
             };
             localStorage.setItem('maulas_bote2_summary', JSON.stringify(officialSummary));
-            if (sd.memberSummaries && Array.isArray(sd.memberSummaries)) {
-                localStorage.setItem('maulas_bote2_members', JSON.stringify(sd.memberSummaries));
+            if (compactMemberSummaries.length > 0) {
+                localStorage.setItem('maulas_bote2_members', JSON.stringify(compactMemberSummaries));
             }
 
             if (window.DataService && typeof window.DataService.save === 'function') {

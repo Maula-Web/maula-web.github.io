@@ -189,6 +189,7 @@ async function main() {
         const d = doc.data();
         members.push({ ...d, id: d.id || doc.id });
     });
+    members.sort((a, b) => (parseInt(a.id, 10) || 0) - (parseInt(b.id, 10) || 0));
 
     const activeSeason = config.temporadaActual || '2026-2027';
     const jornadas = [];
@@ -198,26 +199,59 @@ async function main() {
             jornadas.push({ ...d, id: d.id || doc.id });
         }
     });
+    const seasonJornadaIds = new Set(jornadas.map(j => String(j.id)));
 
     const pronosticos = [];
-    pronosticosSnap.forEach(doc => pronosticos.push(doc.data()));
+    pronosticosSnap.forEach(doc => {
+        const p = doc.data();
+        const jId = String(p.jId !== undefined && p.jId !== null ? p.jId : (p.jornadaId !== undefined && p.jornadaId !== null ? p.jornadaId : ''));
+        if (seasonJornadaIds.has(jId)) {
+            pronosticos.push(p);
+        }
+    });
 
     const pronosticosExtra = [];
-    (pronosticosExtraSnap.docs || []).forEach(doc => pronosticosExtra.push(doc.data()));
+    (pronosticosExtraSnap.docs || []).forEach(doc => {
+        const p = doc.data();
+        const jId = String(p.jId !== undefined && p.jId !== null ? p.jId : (p.jornadaId !== undefined && p.jornadaId !== null ? p.jornadaId : ''));
+        if (seasonJornadaIds.has(jId)) {
+            pronosticosExtra.push(p);
+        }
+    });
+
+    const filterBySeason = (item) => {
+        if (!item) return false;
+        if (item.season) return item.season === activeSeason;
+        const jId = item.jornadaId !== undefined && item.jornadaId !== null ? String(item.jornadaId) : (item.jId !== undefined && item.jId !== null ? String(item.jId) : '');
+        if (jId) return seasonJornadaIds.has(jId);
+        return activeSeason === '2026-2027';
+    };
 
     const repartos = [];
-    (repartosSnap.docs || []).forEach(doc => repartos.push(doc.data()));
+    (repartosSnap.docs || []).forEach(doc => {
+        const d = doc.data();
+        if (filterBySeason(d)) repartos.push(d);
+    });
 
     const cierresVuelta = [];
-    (cierresVueltaSnap.docs || []).forEach(doc => cierresVuelta.push(doc.data()));
+    (cierresVueltaSnap.docs || []).forEach(doc => {
+        const d = doc.data();
+        if (filterBySeason(d)) cierresVuelta.push(d);
+    });
 
     const ingresos = [];
-    (ingresosSnap.docs || []).forEach(doc => ingresos.push(doc.data()));
+    (ingresosSnap.docs || []).forEach(doc => {
+        const d = doc.data();
+        if (filterBySeason(d)) ingresos.push(d);
+    });
 
     const cashPayments = [];
-    (cashPaymentsSnap.docs || []).forEach(doc => cashPayments.push(doc.data()));
+    (cashPaymentsSnap.docs || []).forEach(doc => {
+        const d = doc.data();
+        if (filterBySeason(d)) cashPayments.push(d);
+    });
 
-    console.log(`✅ Datos leídos: ${members.length} socios, ${jornadas.length} jornadas, ${pronosticos.length} pronósticos.`);
+    console.log(`✅ Datos leídos (${activeSeason}): ${members.length} socios, ${jornadas.length} jornadas, ${pronosticos.length} pronósticos, ${pronosticosExtra.length} dobles.`);
 
     // 4. Calcular movimientos mediante BoteEngine
     const engine = new BoteEngine(config);

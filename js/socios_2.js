@@ -120,20 +120,68 @@ class SociosAppController {
         try {
             if (window.DataService) {
                 await window.DataService.init();
-                const [liveMembers, livePronos, liveJornadas] = await Promise.all([
-                    window.DataService.getAll('members').catch(() => null),
-                    window.DataService.getAll('pronosticos').catch(() => null),
-                    window.DataService.getAll('jornadas').catch(() => null)
+                const [
+                    seasonData,
+                    boteConfig,
+                    remoteSummary,
+                    cashPayments,
+                    repartos,
+                    cierresVuelta,
+                    ingresos
+                ] = await Promise.all([
+                    window.DataService.loadSeasonData().catch(() => null),
+                    window.DataService.getDoc('config', 'bote_config').catch(() => null),
+                    window.DataService.getDoc('config', 'bote_official_summary').catch(() => null),
+                    window.DataService.getAll('reembolsos_efectivo').catch(() => []),
+                    window.DataService.getAll('repartos').catch(() => []),
+                    window.DataService.getAll('cierres_vuelta').catch(() => []),
+                    window.DataService.getAll('ingresos').catch(() => [])
                 ]);
 
-                if (Array.isArray(liveMembers) && liveMembers.length > 0) {
-                    this.members = liveMembers;
+                if (seasonData) {
+                    if (Array.isArray(seasonData.members) && seasonData.members.length > 0) {
+                        this.members = seasonData.members;
+                    }
+                    if (Array.isArray(seasonData.pronosticos)) {
+                        this.pronosticos = seasonData.pronosticos;
+                    }
+                    if (Array.isArray(seasonData.jornadas)) {
+                        this.jornadas = seasonData.jornadas;
+                    }
+                    this.pronosticosExtra = Array.isArray(seasonData.pronosticosExtra) ? seasonData.pronosticosExtra : [];
                 }
-                if (Array.isArray(livePronos) && livePronos.length > 0) {
-                    this.pronosticos = livePronos;
+
+                // Calcular saldos individuales en vivo con BoteEngine (o recuperarlos de Firestore si falla)
+                if (window.BoteEngine && Array.isArray(this.members) && this.members.length > 0 && Array.isArray(this.jornadas) && this.jornadas.length > 0) {
+                    try {
+                        const engine = new window.BoteEngine(boteConfig || {});
+                        const calculated = engine.calculateOfficialSummary(
+                            this.members,
+                            this.jornadas,
+                            this.pronosticos || [],
+                            this.pronosticosExtra || [],
+                            repartos || [],
+                            cierresVuelta || [],
+                            ingresos || [],
+                            cashPayments || []
+                        );
+                        if (calculated && Array.isArray(calculated.memberSummaries) && calculated.memberSummaries.length > 0) {
+                            this.liveMemberSummaries = calculated.memberSummaries;
+                            try {
+                                localStorage.setItem('maulas_bote2_summary', JSON.stringify(calculated));
+                                localStorage.setItem('maulas_bote2_members', JSON.stringify(calculated.memberSummaries));
+                            } catch (e) { }
+                        }
+                    } catch (errCalc) {
+                        console.warn('[Socios 2.0] Error calculando saldos en vivo con BoteEngine:', errCalc);
+                    }
                 }
-                if (Array.isArray(liveJornadas) && liveJornadas.length > 0) {
-                    this.jornadas = liveJornadas;
+
+                if ((!this.liveMemberSummaries || this.liveMemberSummaries.length === 0) && remoteSummary && Array.isArray(remoteSummary.memberSummaries) && remoteSummary.memberSummaries.length > 0) {
+                    this.liveMemberSummaries = remoteSummary.memberSummaries;
+                    try {
+                        localStorage.setItem('maulas_bote2_members', JSON.stringify(remoteSummary.memberSummaries));
+                    } catch (e) { }
                 }
             }
             if (!this.members || this.members.length === 0) {
@@ -179,9 +227,12 @@ class SociosAppController {
     loadMemberBalancesFromBote2() {
         this.memberBalances = new Map();
 
-        // 1. Obtener la fuente oficial consolidada de Bote 2
+        // 1. Obtener la fuente oficial consolidada en vivo o de Bote 2
         let memberSummaries = [];
-        if (window.BoteApp && typeof window.BoteApp.getSeasonData === 'function') {
+        if (Array.isArray(this.liveMemberSummaries) && this.liveMemberSummaries.length > 0) {
+            memberSummaries = this.liveMemberSummaries;
+        }
+        if (memberSummaries.length === 0 && window.BoteApp && typeof window.BoteApp.getSeasonData === 'function') {
             const sd = window.BoteApp.getSeasonData();
             if (sd && Array.isArray(sd.memberSummaries) && sd.memberSummaries.length > 0) {
                 memberSummaries = sd.memberSummaries;
