@@ -78,6 +78,7 @@ class BoteEngine {
         const movements = [];
         this._winnerCache = new Map();
         this._loserCache = new Map();
+        this._allLosersCache = new Map();
 
         // Ordenar socios por ID numérico ascendente para que memberIndex === 0 sea determinista en cliente y servidor
         const sortedMembers = Array.isArray(members)
@@ -561,15 +562,31 @@ class BoteEngine {
             return costs;
         }
 
-        if (!pronostico) {
+        const currentSelection = pronostico ? (pronostico.selection || pronostico.forecast) : null;
+        const hasValidPronostico = Boolean(
+            currentSelection &&
+            Array.isArray(currentSelection) &&
+            currentSelection.some(s => s && String(s).trim() !== '' && String(s) !== '-')
+        );
+
+        // Si la jornada aún no ha comenzado (!hasResults && !isJornadaCompleted) y el socio todavía no ha enviado pronóstico,
+        // no se le imputa cuota ni multas hasta que rellene o arranque la jornada.
+        if (!hasValidPronostico && !hasResults && !isJornadaCompleted) {
             costs.columna = jornadaPlayed ? this.getHistoricalPrice('costeColumna', jDate) : 0;
             return costs;
         }
 
-        const currentSelection = pronostico.selection || pronostico.forecast;
-        if (jornada.matches && currentSelection) {
-            costs.aciertos = hasResults ? this.calculateAciertos(jornada.matches, currentSelection) : 0;
-        }
+        const rawAciertos = (hasResults && jornada.matches && hasValidPronostico)
+            ? this.calculateAciertos(jornada.matches, currentSelection)
+            : 0;
+        const hadCurrentOfficialPrize = this.getPrizesForMemberJornada(memberId, jornada, pronosticos) > 0;
+        // REGLA OFICIAL (Estatutos pto. 5): Pronóstico no presentado o entregado fuera de plazo sin perdón
+        // y sin premio económico oficial equivale a 0 aciertos a todos los efectos (puntos, penalización económica y sellado).
+        const isPenalizedZero = !hasValidPronostico || Boolean(pronostico && pronostico.late && !pronostico.pardoned && !hadCurrentOfficialPrize);
+
+        costs.rawAciertos = rawAciertos;
+        costs.isLateZero = Boolean(pronostico && pronostico.late && !pronostico.pardoned && !hadCurrentOfficialPrize);
+        costs.aciertos = hasResults ? (isPenalizedZero ? 0 : rawAciertos) : 0;
 
         if (jornadaIndex > 0) {
             const prevJornada = jornadas[jornadaIndex - 1];
@@ -642,13 +659,15 @@ class BoteEngine {
             }
         }
 
-                // REGLA: Las penalizaciones solo se activan cuando se rellene el primer resultado de un partido (hasResults === true)
-        if (hasResults && currentSelection && Array.isArray(currentSelection)) {
-            const first14 = currentSelection.slice(0, 14);
-            const numUnos = first14.filter(f => f === '1').length;
-            costs.penalizacionUnos = this.calculateHistoricalPenalty('unos', numUnos, jDate);
+        // REGLA: Las penalizaciones solo se activan cuando se rellene el primer resultado de un partido (hasResults === true)
+        if (hasResults) {
+            if (!isPenalizedZero && hasValidPronostico) {
+                const first14 = currentSelection.slice(0, 14);
+                const numUnos = first14.filter(f => f === '1').length;
+                costs.penalizacionUnos = this.calculateHistoricalPenalty('unos', numUnos, jDate);
+            }
 
-            // Bajos aciertos (<= 3): solo al completarse la jornada (al menos 14 partidos disputados)
+            // Bajos aciertos (<= 3, incluidos 0 aciertos por fuera de plazo o no presentado): solo al completarse la jornada (al menos 14 partidos disputados)
             if (isJornadaCompleted && costs.aciertos <= 3) {
                 costs.penalizacionBajosAciertos = this.calculateHistoricalPenalty('bajos_aciertos', costs.aciertos, jDate);
             }
@@ -670,7 +689,7 @@ class BoteEngine {
                 const pigRes = pigMatch ? (pigMatch.result !== undefined ? pigMatch.result : pigMatch.r) : null;
                 if (pigMatch && pigRes && pigRes !== '' && pigRes !== '-' && String(pigRes).toLowerCase() !== 'por definir') {
                     const resultSign = this.normalizeSign(pigRes);
-                    const prediction = String(currentSelection[pigIdx] || '').trim().toUpperCase();
+                    const prediction = hasValidPronostico ? String(currentSelection[pigIdx] || '').trim().toUpperCase() : '';
                     if (resultSign !== prediction) {
                         costs.penalizacionPIG = this.calculateHistoricalPenalty('pig', null, jDate);
                     }
@@ -747,13 +766,15 @@ class BoteEngine {
             costs.sellado = -((numMembers * cCol) + totalCDob);
         }
 
-                let isCurrentLoser = false;
+        let isCurrentLoser = false;
         // Ganador y Maula solo se liquidan cuando la jornada ha concluido
+        // REGLA OFICIAL (Estatutos pto. 10.a y Hoja Marcelo): TODOS los socios que empaten en la peor
+        // puntuación de la jornada abonan 1,00 € al Bote, aunque solo uno (desempatado) selle la siguiente.
         if (isJornadaCompleted) {
             if (this.wasWinnerOfJornada(memberId, jornada, members, jornadas, pronosticos)) {
                 costs.isWinner = true;
             }
-            if (this.wasLoserOfJornada(memberId, jornada, members, jornadas, pronosticos)) {
+            if (this.wasAmongLowestScorersOfJornada(memberId, jornada, members, jornadas, pronosticos)) {
                 isCurrentLoser = true;
                 costs.isLoser = true;
             }
@@ -816,7 +837,7 @@ class BoteEngine {
             if (type === 'unos' && value >= 10) return this.calculatePenalizacionUnos(value);
             if (type === 'pig') return defaultPIGVal;
             if (type === 'maula' || type === 'perdedor') return defaultMaulaVal;
-            if (type === 'bajos_aciertos') return { 0: 3.0, 1: 2.0, 2: 1.0, 3: 0.5 }[value] || 0;
+            if (type === 'bajos_aciertos') return { 0: 2.5, 1: 2.0, 2: 1.0, 3: 0.5 }[value] || 0;
             return 0;
         };
 
@@ -1117,30 +1138,34 @@ class BoteEngine {
         return winnerId !== null && String(winnerId) === String(memberId);
     }
 
-    getLoserOfJornada(prevJornada, members, jornadas, pronosticos) {
-        if (!prevJornada || !prevJornada.matches || prevJornada.matches.length < 14) {
-            return null;
+    /**
+     * Devuelve el array con los IDs de TODOS los socios empatados en la peor puntuación / condición
+     * de la jornada (sin desempatar). Según Estatutos 10.a y Hoja Marcelo, todos ellos abonan la
+     * penalización económica de peor de la jornada (+1,00 €).
+     */
+    getAllLowestScorersOfJornada(targetJornada, members, jornadas, pronosticos) {
+        if (!targetJornada || !targetJornada.matches || targetJornada.matches.length < 14) {
+            return [];
         }
-        const filledMatches = (prevJornada.matches || []).filter(m => {
+        const filledMatches = (targetJornada.matches || []).filter(m => {
             const r = String(m.result !== undefined ? m.result : (m.r || '')).trim().toLowerCase();
             return r !== '' && r !== '-' && r !== 'por definir';
         });
         if (filledMatches.length < 14) {
-            return null;
+            return [];
         }
-        const cacheKey = String(prevJornada.id || prevJornada.number);
-        if (this._loserCache && this._loserCache.has(cacheKey)) {
-            return this._loserCache.get(cacheKey);
+        const cacheKey = String(targetJornada.id || targetJornada.number);
+        if (this._allLosersCache && this._allLosersCache.has(cacheKey)) {
+            return this._allLosersCache.get(cacheKey);
         }
 
-        const prizeThreshold = prevJornada.minHitsToWin || 10;
-        const jDate = window.AppUtils ? window.AppUtils.parseDate(prevJornada.date) : new Date(prevJornada.date);
+        const prizeThreshold = targetJornada.minHitsToWin || 10;
 
         // Build results for ALL members
         const memberResults = (members || []).map(m => {
             const mIdStr = String(m.id);
-            const p = pronosticos ? (this._pMap ? (this._pMap.get(`${prevJornada.id}_${mIdStr}`) || (!prevJornada.id ? this._pMap.get(`${prevJornada.number}_${mIdStr}`) : null)) : pronosticos.find(pr =>
-                String(pr.jId || pr.jornadaId) === String(prevJornada.id) &&
+            const p = pronosticos ? (this._pMap ? (this._pMap.get(`${targetJornada.id}_${mIdStr}`) || (!targetJornada.id ? this._pMap.get(`${targetJornada.number}_${mIdStr}`) : null)) : pronosticos.find(pr =>
+                String(pr.jId || pr.jornadaId) === String(targetJornada.id) &&
                 String(pr.mId || pr.memberId) === mIdStr
             )) : null;
 
@@ -1149,25 +1174,29 @@ class BoteEngine {
             let isPardoned = false;
             let hits = 0;
             let points = 0;
+            const hadOfficialPrize = this.getPrizesForMemberJornada(m.id, targetJornada, pronosticos || []) > 0;
 
             if (p) {
                 if (window.ScoringSystem && typeof window.ScoringSystem.evaluateMember === 'function') {
-                    const ev = window.ScoringSystem.evaluateMember(m, prevJornada, p, { forceFinished: true });
+                    const ev = window.ScoringSystem.evaluateMember(m, targetJornada, p, { forceFinished: true });
                     if (ev.played) {
                         hasPronostico = true;
-                        isLate = ev.isLate;
-                        isPardoned = ev.isPardoned;
-                        hits = ev.hits;
-                        points = ev.points;
+                        isLate = ev.isLate && !hadOfficialPrize;
+                        isPardoned = ev.isPardoned || hadOfficialPrize;
+                        hits = hadOfficialPrize && ev.potentialHits !== null ? ev.potentialHits : ev.hits;
+                        points = hadOfficialPrize && ev.potentialHits !== null
+                            ? window.ScoringSystem.calculateScore(ev.potentialHits, window.AppUtils ? window.AppUtils.parseDate(targetJornada.date) : new Date(targetJornada.date))
+                            : ev.points;
                     }
                 } else {
                     const sel = p.selection || p.forecast;
                     if (sel && Array.isArray(sel) && sel.some(s => s && String(s).trim() !== '' && String(s) !== '-')) {
                         hasPronostico = true;
-                        isLate = p.late || false;
-                        isPardoned = p.pardoned || false;
-                        hits = this.calculateAciertos(prevJornada.matches, sel);
-                        points = this.calculatePoints(hits, p);
+                        isLate = Boolean(p.late) && !hadOfficialPrize;
+                        isPardoned = Boolean(p.pardoned) || hadOfficialPrize;
+                        const rawHits = this.calculateAciertos(targetJornada.matches, sel);
+                        hits = (isLate && !isPardoned) ? 0 : rawHits;
+                        points = (isLate && !isPardoned) ? -5 : this.calculatePoints(hits, p);
                     }
                 }
             }
@@ -1178,34 +1207,58 @@ class BoteEngine {
                 points,
                 isLate,
                 isPardoned,
-                hasPronostico
+                hasPronostico,
+                hadOfficialPrize
             };
         });
 
-        if (memberResults.length === 0) return null;
+        if (memberResults.length === 0) return [];
 
-        // Condition A: Offenders (Missing pronostico or unpardoned late with hits < prizeThreshold)
+        // Condition A: Offenders (Missing pronostico or unpardoned late without official prize)
         const offenders = memberResults.filter(r =>
-            !r.hasPronostico || (r.isLate && !r.isPardoned && r.hits < prizeThreshold)
+            !r.hasPronostico || (r.isLate && !r.isPardoned && !r.hadOfficialPrize && r.hits < prizeThreshold)
         );
 
         let maulaCandidates = [];
         if (offenders.length > 0) {
             maulaCandidates = offenders;
         } else {
-            // Condition B: Lowest points
+            // Condition B: All members tied with the lowest points
             const minPoints = Math.min(...memberResults.map(r => r.points));
             maulaCandidates = memberResults.filter(r => r.points === minPoints);
         }
 
-        let finalLoserId = null;
-        if (maulaCandidates.length === 1) {
-            finalLoserId = String(maulaCandidates[0].memberId);
-        } else {
-            finalLoserId = String(this.resolveTie(maulaCandidates.map(c => c.memberId), prevJornada.number - 1, 'min', jornadas, pronosticos));
+        const candidateIds = maulaCandidates.map(c => String(c.memberId));
+        if (this._allLosersCache) this._allLosersCache.set(cacheKey, candidateIds);
+        return candidateIds;
+    }
+
+    wasAmongLowestScorersOfJornada(memberId, jornada, members, jornadas, pronosticos) {
+        const allLowest = this.getAllLowestScorersOfJornada(jornada, members, jornadas, pronosticos);
+        return Array.isArray(allLowest) && allLowest.includes(String(memberId));
+    }
+
+    /**
+     * Devuelve el ID del ÚNICO perdedor tras resolver empates hacia atrás.
+     * Se utiliza exclusivamente para designar al único responsable de sellar la jornada siguiente.
+     */
+    getLoserOfJornada(prevJornada, members, jornadas, pronosticos) {
+        const cacheKey = prevJornada ? String(prevJornada.id || prevJornada.number) : '';
+        if (cacheKey && this._loserCache && this._loserCache.has(cacheKey)) {
+            return this._loserCache.get(cacheKey);
         }
 
-        if (this._loserCache) this._loserCache.set(cacheKey, finalLoserId);
+        const candidateIds = this.getAllLowestScorersOfJornada(prevJornada, members, jornadas, pronosticos);
+        if (!candidateIds || candidateIds.length === 0) return null;
+
+        let finalLoserId = null;
+        if (candidateIds.length === 1) {
+            finalLoserId = String(candidateIds[0]);
+        } else {
+            finalLoserId = String(this.resolveTie(candidateIds, prevJornada.number - 1, 'min', jornadas, pronosticos));
+        }
+
+        if (cacheKey && this._loserCache) this._loserCache.set(cacheKey, finalLoserId);
         return finalLoserId;
     }
 
@@ -1237,10 +1290,12 @@ class BoteEngine {
 
         // Inicializar cachés O(1) cuando getSealerForJornada se invoca directamente desde el Panel de Sellado
         if (!this._loserCache) this._loserCache = new Map();
+        if (!this._allLosersCache) this._allLosersCache = new Map();
         if (pronosticos && Array.isArray(pronosticos) && this._pMapSource !== pronosticos) {
             this._pMapSource = pronosticos;
             this._pMap = new Map();
             this._loserCache.clear();
+            this._allLosersCache.clear();
             pronosticos.forEach(p => {
                 if (!p) return;
                 const jIds = [p.jId, p.jornadaId].filter(x => x !== undefined && x !== null).map(String);
@@ -1331,7 +1386,13 @@ class BoteEngine {
             const currentSelection = pronostico.selection || pronostico.forecast;
             if (!currentSelection || !Array.isArray(currentSelection)) return { mId: String(mId), points: -5 };
 
-            const aciertos = this.calculateAciertos(prevJornada.matches, currentSelection);
+            if (window.ScoringSystem && typeof window.ScoringSystem.evaluateMember === 'function') {
+                const ev = window.ScoringSystem.evaluateMember({ id: mIdStr }, prevJornada, pronostico, { forceFinished: true });
+                if (!ev.played) return { mId: String(mId), points: -5 };
+                return { mId: String(mId), points: ev.points };
+            }
+
+            const aciertos = (pronostico.late && !pronostico.pardoned) ? 0 : this.calculateAciertos(prevJornada.matches, currentSelection);
             const jDate = window.AppUtils ? window.AppUtils.parseDate(prevJornada.date) : new Date(prevJornada.date);
             const points = window.ScoringSystem ? window.ScoringSystem.calculateScore(aciertos, jDate) : this.calculatePoints(aciertos, pronostico);
             return { mId: String(mId), points };

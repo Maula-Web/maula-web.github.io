@@ -1908,6 +1908,24 @@ Se eliminaron los umbrales variables y se homogeneizó en toda la plataforma la 
 
 ---
 
+## 77. PENALIZACIÓN ECONÓMICA POR CERO FUERA DE PLAZO (`2,50 €` → TOTAL `5,00 €` / `5,20 €`) Y MULTA A TODOS LOS EMPATADOS EN LA PEOR PUNTUACIÓN (`1,00 €`)
+- **Reglas Reglamentarias y Contables Oficiales (`ESTATUTOS.pdf` y Hoja Excel de Marcelo)**:
+  1. **Cero por entrega fuera de plazo o no presentación (Estatutos pto. 5 y Hoja Marcelo)**:
+     - Todo pronóstico no presentado (sin Dado) o entregado fuera de plazo (`late: true`) sin perdón (`!pardoned`) y sin premio económico oficial LAE (`prizes === 0`) tiene consideración oficial de **`0 aciertos`** a todos los efectos: puntuación (`-5 pts`), designación de sellador y penalización económica en el Bote.
+     - En la contabilidad oficial de la Hoja de Marcelo con cuota semanal de `1,50 €`, el recargo adicional por `0 aciertos` es de **`2,50 €`** (`bajos_aciertos[0] = 2.50`), de modo que el cargo total de una jornada con `0 aciertos` suma **`5,00 €`** en semanas sin exentos (`1,50 € cuota + 1,00 € peor + 2,50 € por 0 aciertos`, ej. Raúl Romera en J.25) y **`5,20 €`** en semanas con 1 socio exento (`1,70 € cuota + 1,00 € peor + 2,50 € por 0 aciertos`, ej. Juanjo en J.27).
+  2. **Multa de `1,00 €` a TODOS los empatados en la peor puntuación (Estatutos pto. 8 y 10.a, y Hoja Marcelo)**:
+     - Cuando varios socios empatan en la peor condición o puntuación mínima de la jornada (ej. Emilio, Javier Mora y Raúl Romera con `6 pts` en J.23), **todos los empatados abonan `+1,00 €` de `penalizacionMaula`** al Bote (art. 10.a: *"Todos los jugadores que tengan la puntuación más baja abonarán 1 € al Bote"*).
+     - El desempate recursivo hacia jornadas anteriores (`resolveTie`) se aplica **exclusivamente** para designar al **único responsable de sellar** la jornada siguiente (art. 8, ej. Emilio sella J.25 tras desempatar en J.20).
+- **Diagnóstico Previo**:
+  - `BoteEngine.calculateJornadaCosts()` calculaba `costs.aciertos` contando signos brutos con `calculateAciertos()` sin comprobar `pronostico.late`, por lo que omitía la multa de `0 aciertos` en pronósticos fuera de plazo (J.25 Romera y J.27 Juanjo).
+  - Asimismo, usaba `wasLoserOfJornada()` (perdedor único ya desempatado) para aplicar `penalizacionMaula`, dejando sin cobrar el `1,00 €` a los co-empatados en última posición (Javier Mora y Raúl Romera en J.23).
+- **Solución Implementada (`js/bote-engine.js`, `js/bote_2.js`, `config/bote_config` y `config/bote_official_summary` en Firestore)**:
+  - En `BoteEngine.calculateJornadaCosts()`: si `!hasValidPronostico` (en jornada iniciada/completada) o `pronostico.late && !pronostico.pardoned && !hadCurrentOfficialPrize`, fuerza `costs.aciertos = 0` y aplica `bajos_aciertos[0] = 2,50 €` al completarse la jornada.
+  - En `BoteEngine`: se incorporaron `getAllLowestScorersOfJornada()` y `wasAmongLowestScorersOfJornada()` (sin desempatar, con caché `_allLosersCache`) para imputar `penalizacionMaula` (`1,00 €`) e `isLoser = true` a todos los empatados en última posición, reservando `getLoserOfJornada()` (con `resolveTie` integrado con `ScoringSystem.evaluateMember`) únicamente para asignar el sellador de la jornada siguiente.
+  - Se actualizó `bajos_aciertos[0]` a **`2,50 €`** tanto en `config/bote_config` y `config/bote_official_summary` de Firestore como en los valores por defecto de `js/bote-engine.js` y `js/bote_2.js`.
+
+---
+
 ## Recomendación de Flujo para la IA
 
 Cuando le pidas a una IA que retome el proyecto, la mejor instrucción es:

@@ -74,7 +74,7 @@ class BoteAppController {
             penalties_history: {
                 bajos_aciertos: [{
                     date: '2026-08-01',
-                    values: { 0: 3.00, 1: 2.00, 2: 1.00, 3: 0.50 }
+                    values: { 0: 2.50, 1: 2.00, 2: 1.00, 3: 0.50 }
                 }],
                 unos: [{
                     date: '2026-08-01',
@@ -397,8 +397,10 @@ class BoteAppController {
             const doblesPlayerMov = doblesPlayerMovs[0] || null;
             const doblesPlayerNames = doblesPlayerMovs.map(m => m.memberName).join(', ');
             let maulaId = (this.engine && typeof this.engine.getLoserOfJornada === 'function') ? this.engine.getLoserOfJornada(j, members, jornadas, pronosticos) : null;
-            const maulaMov = jMovements.find(m => m.isLoser || (maulaId && String(m.memberId) === String(maulaId)) || (m.penalizacionMaula && m.penalizacionMaula > 0));
+            const allLoserMovs = jMovements.filter(m => m.isLoser || (m.penalizacionMaula && m.penalizacionMaula > 0));
+            const maulaMov = jMovements.find(m => (maulaId && String(m.memberId) === String(maulaId))) || allLoserMovs[0] || null;
             let maulaName = maulaMov ? maulaMov.memberName : (maulaId ? (members.find(m => String(m.id) === String(maulaId)) || {}).name : null);
+            const allMaulaNames = allLoserMovs.length > 1 ? allLoserMovs.map(m => m.memberName).join(', ') : maulaName;
             if (!maulaId && jMovements.length > 0) {
                 const validMovs = jMovements.filter(m => typeof m.aciertos === 'number' && !isNaN(m.aciertos));
                 if (validMovs.length > 0) {
@@ -1527,7 +1529,7 @@ class BoteAppController {
                                 <span>💀</span> Penalización Maula de la Jornada
                             </strong>
                             <p class="leading-relaxed">
-                                Multa de <strong>+${m.penalizacionMaula.toSpanishFormat()} €</strong> aplicada al socio que ha quedado en última posición de aciertos en la jornada.
+                                Multa de <strong>+${m.penalizacionMaula.toSpanishFormat()} €</strong> aplicada a todos los socios con la puntuación más baja de la jornada (Estatutos 10.a).
                             </p>
                         </div>
                     </div>
@@ -1578,7 +1580,11 @@ class BoteAppController {
                 icons += ' <span title="Juega gratis esta jornada (premio oficial en jornada previa)">🎁</span>';
             }
             if (m.isLoser || (jSummary.loserId && String(m.memberId) === String(jSummary.loserId))) {
-                icons += ' <span title="Maula de la jornada (menor puntuación, sella la próxima)">💀</span>';
+                const isNextSealer = jSummary.loserId && String(m.memberId) === String(jSummary.loserId);
+                const skullTitle = isNextSealer
+                    ? 'Maula de la jornada (menor puntuación y encargado de sellar la próxima)'
+                    : 'Empatado en la menor puntuación de la jornada (+1,00 € al Bote)';
+                icons += ` <span title="${skullTitle}">💀</span>`;
             }
             if (m.isSealer || m.sellado < 0) {
                 icons += m.isSustituto ? ' <span title="Sustituto: este socio selló la quiniela en lugar del Maula oficial" class="text-amber-400 font-bold">🔄🎟️</span>' : ' <span title="Sellador de esta jornada (reembolso lotería)">🎟️</span>';
@@ -4111,7 +4117,7 @@ class BoteAppController {
             this.config.penalties_history.maula = [{ date: '2026-08-01', value: this.config.penalizacionMaula || 1.00 }];
         }
         if (!this.config.penalties_history.bajos_aciertos || this.config.penalties_history.bajos_aciertos.length === 0) {
-            this.config.penalties_history.bajos_aciertos = [{ date: '2026-08-01', values: { 0: 3.00, 1: 2.00, 2: 1.00, 3: 0.50 } }];
+            this.config.penalties_history.bajos_aciertos = [{ date: '2026-08-01', values: { 0: 2.50, 1: 2.00, 2: 1.00, 3: 0.50 } }];
         }
         if (!this.config.penalties_history.unos || this.config.penalties_history.unos.length === 0) {
             this.config.penalties_history.unos = [{ date: '2026-08-01', values: { 10: 0.10, 11: 0.20, 12: 0.30, 13: 0.50, 14: 1.00, 15: 2.00 } }];
@@ -4394,12 +4400,12 @@ class BoteAppController {
         const history = c.penalties_history || {};
         const lowSetting = (history.bajos_aciertos || []).sort((a, b) => new Date(b.date) - new Date(a.date))[0];
         if (lowSetting && lowSetting.values) {
-            setValue('config-pen-0', lowSetting.values[0] !== undefined ? lowSetting.values[0] : 3.00);
+            setValue('config-pen-0', lowSetting.values[0] !== undefined ? lowSetting.values[0] : 2.50);
             setValue('config-pen-1', lowSetting.values[1] !== undefined ? lowSetting.values[1] : 2.00);
             setValue('config-pen-2', lowSetting.values[2] !== undefined ? lowSetting.values[2] : 1.00);
             setValue('config-pen-3', lowSetting.values[3] !== undefined ? lowSetting.values[3] : 0.50);
         } else {
-            setValue('config-pen-0', 3.00);
+            setValue('config-pen-0', 2.50);
             setValue('config-pen-1', 2.00);
             setValue('config-pen-2', 1.00);
             setValue('config-pen-3', 0.50);
@@ -4439,7 +4445,7 @@ class BoteAppController {
         const newPIG = getValue('config-penalizacion-pig', 1.00);
 
         const newLowValues = {
-            0: getValue('config-pen-0', 3.00),
+            0: getValue('config-pen-0', 2.50),
             1: getValue('config-pen-1', 2.00),
             2: getValue('config-pen-2', 1.00),
             3: getValue('config-pen-3', 0.50)
