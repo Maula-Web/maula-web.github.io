@@ -1926,6 +1926,22 @@ Se eliminaron los umbrales variables y se homogeneizó en toda la plataforma la 
 
 ---
 
+## 78. FILTRADO ESTRICTO DE SOLO PRÓXIMAS JORNADAS AL IMPORTAR PARTIDOS (`QuinielaService`, `jornadas_2.js` y `jornadas.js`)
+- **Regla de Negocio**:
+  - Al utilizar la función **"Importar Partidos"** (tanto en descarga oficial en 1 clic como en pegado manual de texto), el sistema debe ofrecer y permitir **exclusivamente próximas jornadas futuras** (`fecha > hoy_medianoche` y `number > última_jornada_disputada_o_pasada`), sin signos ni resultados históricos (`result: ''`), y cumpliendo siempre la regla oficial de la Peña (domingo oficial con al menos 5 equipos de Primera División).
+  - Como todas las jornadas de la Peña Maulas tienen fecha oficial en domingo, la condición `candDate > todayMidnight` incluye la próxima jornada dominical de lunes a sábado inclusive y excluye automáticamente tanto la jornada del propio domingo ya en juego/disputada como cualquier jornada pasada.
+- **Diagnóstico Previo**:
+  1. `QuinielaService.fetchUpcomingJornadas()` leía `datos_auxiliares/proximas_jornadas_cache.json` comprobando solo `isSunday && hasPrimera` sin verificar si las fechas seguían siendo futuras. Al contener jornadas ya pasadas (`J.23`, `J.25`, `J.27`), devolvía inmediatamente ese listado caducado sin llegar a consultar la API en vivo de Eduardo Losilla (`api.eduardolosilla.es`).
+  2. En `js/jornadas_2.js` (`handleAutoImportMatches`) y `js/jornadas.js` (`handleV1AutoImportMatches`), cuando `futureOnly` y `uncreatedList` quedaban vacíos, la expresión `futureOnly.length > 0 ? futureOnly : (uncreatedList.length > 0 ? uncreatedList : this.availableUpcomingJornadas)` hacía fallback a `this.availableUpcomingJornadas`, ofreciendo en pantalla jornadas pasadas ya jugadas.
+  3. Además, `d.getTime() >= today.getTime()` incluía el mismo domingo por la noche la jornada recién disputada de ese día; en `fetchUpcomingFromEduardoLosilla()`, las jornadas de fin de semana sin Primera División (p. ej. `J.32` de Premier League navideña) se descartaban antes de avanzar `+7 días` el cursor dominical `lastAssignedSunday`, y en entorno Node.js sin `window` el escaneo arrancaba en `J.16` (`16..24`).
+- **Solución Implementada (`js/quiniela-service.js`, `js/jornadas_2.js`, `js/jornadas.js`, `functions/quinielaScraper.js`, `scripts/auto_import_quiniela.js`, `datos_auxiliares/proximas_jornadas_cache.json`, `css/light-theme.css`)**:
+  - **`QuinielaService.parseJornadaDate()` y `QuinielaService.isStrictlyUpcomingJornada(cand, existingJornadas)`**: Validan que `candDate > todayMidnight`, que la jornada no tenga resultados ni esté cerrada (`finalizada`/`closed`/`completed`) y que `cand.number > maxPlayedOrPastNum`. `sanitizeUpcomingJornada()` fuerza `result: ''` en los 15 partidos.
+  - **Fusión en vivo + purga de pasadas en `fetchUpcomingJornadas()` y `fetchUpcomingFromEduardoLosilla()`**: Se fusionan las entradas futuras válidas del caché con la consulta en vivo a Eduardo Losilla (arrancando desde el máximo entre las jornadas registradas y el calendario conocido, avanzando `lastAssignedSunday` en fines de semana sin Primera División y normalizando nombres con `cleanTeamName` + `AppUtils.normalizeTeamName`), sin devolver jamás jornadas pasadas ni en el respaldo `BUILTIN_UPCOMING_JORNADAS`.
+  - **Eliminación del fallback a jornadas pasadas en `jornadas_2.js` y `jornadas.js`**: Tanto la descarga automática como el análisis de texto manual rechazan jornadas pasadas o con resultados ya cargados, mostrando un aviso claro si aún no hay una próxima jornada dominical de Primera División publicada.
+  - **Endurecimiento de `quinielaScraper.js` y `auto_import_quiniela.js` + Modo Claro**: `fechaInicioInclusiva` arranca en mañana con `fechaFinInclusiva` dinámico por temporada (`${endYear}0630`) y `result: ''`, actualizando `proximas_jornadas_cache.json` con la próxima **Jornada 31 (`20/12/2026`)** y añadiendo reglas específicas `.light-theme #modal-import-matches` en `css/light-theme.css`.
+
+---
+
 ## Recomendación de Flujo para la IA
 
 Cuando le pidas a una IA que retome el proyecto, la mejor instrucción es:

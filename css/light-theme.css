@@ -3531,3 +3531,82 @@ html.light-theme #md-analysis-sidebar .bg-slate-900 {
 [data-theme="light"] #cd-deadline-container {
     color: #334155 !important;
 }
+
+/* Modal de Importar Partidos en Jornadas 2.0 (Modo Claro) */
+.light-theme #modal-import-matches #import-matches-step-1 > div:first-child,
+[data-theme="light"] #modal-import-matches #import-matches-step-1 > div:first-child {
+    background: linear-gradient(135deg, #fff7ed 0%, #fffbeb 55%, #ffffff 100%) !important;
+    border-color: #fdba74 !important;
+    box-shadow: 0 8px 24px rgba(234, 88, 12, 0.08) !important;
+}
+
+.light-theme #modal-import-matches #import-matches-step-1 > div:first-child h3,
+[data-theme="light"] #modal-import-matches #import-matches-step-1 > div:first-child h3 {
+    color: #9a3412 !important;
+}
+
+.light-theme #modal-import-matches #import-matches-step-1 > div:first-child p,
+[data-theme="light"] #modal-import-matches #import-matches-step-1 > div:first-child p {
+    color: #475569 !important;
+}
+
+.light-theme #modal-import-matches #btn-auto-import-matches,
+.light-theme #modal-import-matches #btn-auto-import-matches span,
+.light-theme #modal-import-matches #btn-confirm-import-matches,
+[data-theme="light"] #modal-import-matches #btn-auto-import-matches,
+[data-theme="light"] #modal-import-matches #btn-auto-import-matches span,
+[data-theme="light"] #modal-import-matches #btn-confirm-import-matches {
+    color: #ffffff !important;
+}
+
+.light-theme #modal-import-matches #import-matches-error-box,
+[data-theme="light"] #modal-import-matches #import-matches-error-box {
+    background-color: #fef2f2 !important;
+    border-color: #fecaca !important;
+    color: #be123c !important;
+}
+
+.light-theme #modal-import-matches #import-matches-preview-header,
+[data-theme="light"] #modal-import-matches #import-matches-preview-header {
+    background-color: #fffbeb !important;
+    border-color: #fcd34d !important;
+    color: #0f172a !important;
+}
+
+.light-theme #modal-import-matches #import-matches-preview-header select,
+[data-theme="light"] #modal-import-matches #import-matches-preview-header select {
+    background-color: #ffffff !important;
+    border-color: #f59e0b !important;
+    color: #0f172a !important;
+}
+
+.light-theme #modal-import-matches #import-matches-preview-header .text-amber-400,
+.light-theme #modal-import-matches #import-matches-preview-header .text-amber-300,
+[data-theme="light"] #modal-import-matches #import-matches-preview-header .text-amber-400,
+[data-theme="light"] #modal-import-matches #import-matches-preview-header .text-amber-300 {
+    color: #b45309 !important;
+}
+
+.light-theme #modal-import-matches #import-matches-preview-header .text-emerald-300,
+[data-theme="light"] #modal-import-matches #import-matches-preview-header .text-emerald-300 {
+    color: #047857 !important;
+}
+
+.light-theme #modal-import-matches #import-matches-preview-list,
+[data-theme="light"] #modal-import-matches #import-matches-preview-list {
+    background-color: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+}
+
+.light-theme #modal-import-matches #import-matches-preview-list > div,
+[data-theme="light"] #modal-import-matches #import-matches-preview-list > div {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+.light-theme #modal-import-matches #import-matches-preview-list > div:last-child,
+[data-theme="light"] #modal-import-matches #import-matches-preview-list > div:last-child {
+    background-color: #fffbeb !important;
+    border-color: #fcd34d !important;
+}

@@ -826,6 +826,17 @@ class JornadaManager {
             return;
         }
 
+        if (window.QuinielaService && typeof window.QuinielaService.isStrictlyUpcomingJornada === 'function' && parsed.dateStr) {
+            if (!window.QuinielaService.isStrictlyUpcomingJornada({ number: parsed.jNum, dateStr: parsed.dateStr, matches: parsed.matches }, this.jornadas)) {
+                if (this.importErrorMsg) {
+                    this.importErrorMsg.innerHTML = `<strong>❌ Jornada pasada o ya disputada:</strong> La Jornada ${parsed.jNum || ''} (${parsed.dateStr}) no es una próxima jornada.`;
+                    this.importErrorMsg.style.display = 'block';
+                }
+                return;
+            }
+        }
+        parsed.matches = (parsed.matches || []).map(m => m ? { ...m, result: '' } : m);
+
         if (this.importErrorMsg) {
             this.importErrorMsg.style.display = 'none';
             this.importErrorMsg.innerHTML = '';
@@ -1375,24 +1386,41 @@ class JornadaManager {
 
         try {
             if (!window.QuinielaService) throw new Error('Servicio QuinielaService no cargado.');
-            const upcoming = await window.QuinielaService.fetchUpcomingJornadas();
-            if (!upcoming || upcoming.length === 0) throw new Error('No se encontraron próximas jornadas oficiales.');
+            const upcoming = await window.QuinielaService.fetchUpcomingJornadas(this.jornadas);
 
             const todayV1 = new Date();
             todayV1.setHours(0, 0, 0, 0);
-            const futureUpcoming = upcoming.filter(c => {
-                if (!c.dateStr) return false;
-                const p = c.dateStr.split('/');
-                if (p.length !== 3) return false;
-                const d = new Date(parseInt(p[2], 10), parseInt(p[1], 10) - 1, parseInt(p[0], 10));
-                return d.getTime() >= todayV1.getTime();
-            });
-            const uncreatedList = upcoming.filter(c => !this.jornadas.some(j => parseInt(j.number, 10) === parseInt(c.number, 10)));
-            const validList = futureUpcoming.length > 0 ? futureUpcoming : (uncreatedList.length > 0 ? uncreatedList : upcoming);
-            const cand = validList.find(c => c.isSunday && !this.jornadas.some(j => parseInt(j.number, 10) === parseInt(c.number, 10)))
-                || validList.find(c => !this.jornadas.some(j => parseInt(j.number, 10) === parseInt(c.number, 10)))
-                || validList.find(c => c.isSunday)
-                || validList[0];
+            const futureUpcoming = (upcoming || [])
+                .filter(c => {
+                    if (window.QuinielaService && typeof window.QuinielaService.isStrictlyUpcomingJornada === 'function') {
+                        return window.QuinielaService.isStrictlyUpcomingJornada(c, this.jornadas);
+                    }
+                    if (!c || !c.dateStr) return false;
+                    const p = c.dateStr.split('/');
+                    if (p.length !== 3) return false;
+                    const d = new Date(parseInt(p[2], 10), parseInt(p[1], 10) - 1, parseInt(p[0], 10));
+                    d.setHours(0, 0, 0, 0);
+                    return d.getTime() > todayV1.getTime();
+                })
+                .map(c => ({
+                    ...c,
+                    matches: (c.matches || []).slice(0, 15).map((m, idx) => ({
+                        position: (m && m.position) ? m.position : (idx + 1),
+                        home: m ? (m.home || '') : '',
+                        away: m ? (m.away || '') : '',
+                        result: ''
+                    }))
+                }))
+                .sort((a, b) => parseInt(a.number, 10) - parseInt(b.number, 10));
+
+            if (futureUpcoming.length === 0) {
+                throw new Error('Todavía no hay próximas jornadas oficiales de domingo con Primera División publicadas.');
+            }
+
+            const cand = futureUpcoming.find(c => c.isSunday && !this.jornadas.some(j => parseInt(j.number, 10) === parseInt(c.number, 10)))
+                || futureUpcoming.find(c => !this.jornadas.some(j => parseInt(j.number, 10) === parseInt(c.number, 10)))
+                || futureUpcoming.find(c => c.isSunday)
+                || futureUpcoming[0];
 
             this.pendingImportData = {
                 jNum: cand.number,

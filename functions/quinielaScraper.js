@@ -339,12 +339,17 @@ async function fetchUpcomingQuinielaJornadas() {
     try {
         console.log('[quinielaScraper] Consultando próximas jornadas en SELAE API...');
         const today = new Date();
-        const yyyy = today.getFullYear();
-        const mm = String(today.getMonth() + 1).padStart(2, '0');
-        const dd = String(today.getDate()).padStart(2, '0');
+        today.setHours(0, 0, 0, 0);
+        const tomorrow = new Date(today.getTime());
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const yyyy = tomorrow.getFullYear();
+        const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+        const dd = String(tomorrow.getDate()).padStart(2, '0');
         const fechaInicio = `${yyyy}${mm}${dd}`;
+        const endYear = today.getMonth() >= 6 ? today.getFullYear() + 1 : today.getFullYear();
+        const fechaFin = `${endYear}0630`;
 
-        const url = `https://www.loteriasyapuestas.es/servicios/buscadorSorteos?game_id=LAQU&celebrados=false&fechaInicioInclusiva=${fechaInicio}&fechaFinInclusiva=20261231`;
+        const url = `https://www.loteriasyapuestas.es/servicios/buscadorSorteos?game_id=LAQU&celebrados=false&fechaInicioInclusiva=${fechaInicio}&fechaFinInclusiva=${fechaFin}`;
         const res = await fetch(url);
         if (res.ok) {
             const list = await res.json();
@@ -357,6 +362,10 @@ async function fetchUpcomingQuinielaJornadas() {
                     if (!fMatch) continue;
 
                     const dateObj = new Date(parseInt(fMatch[1], 10), parseInt(fMatch[2], 10) - 1, parseInt(fMatch[3], 10));
+                    dateObj.setHours(0, 0, 0, 0);
+                    if (dateObj.getTime() <= today.getTime()) {
+                        continue;
+                    }
                     const isSunday = (sorteo.dia_semana || '').toLowerCase().includes('domingo') || dateObj.getDay() === 0;
 
                     // REGLA 1: Solo jornadas que se jueguen en Domingo
@@ -374,7 +383,7 @@ async function fetchUpcomingQuinielaJornadas() {
                         position: p.posicion,
                         home: normalizeTeamNameScraper(p.local),
                         away: normalizeTeamNameScraper(p.visitante),
-                        result: p.signo || ''
+                        result: ''
                     }));
 
                     // REGLA 2: Debe contener presencia de Primera División (>= 5 equipos)
@@ -410,11 +419,15 @@ async function fetchUpcomingQuinielaJornadas() {
         if (QuinielaService && typeof QuinielaService.fetchUpcomingFromEduardoLosilla === 'function') {
             const losillaList = await QuinielaService.fetchUpcomingFromEduardoLosilla();
             if (Array.isArray(losillaList) && losillaList.length > 0) {
-                // Doble filtro de seguridad: domingo + 1ª división
+                // Doble filtro de seguridad: fecha futura + domingo + 1ª división
+                const todayRef = new Date();
+                todayRef.setHours(0, 0, 0, 0);
                 const validLosilla = losillaList.filter(item => {
-                    const isSun = item.isSunday === true || (item.dateStr && parseDateHelper(item.dateStr)?.getDay() === 0);
+                    const dt = parseDateHelper(item.dateStr);
+                    const isFuture = dt ? (dt.getTime() > todayRef.getTime()) : false;
+                    const isSun = item.isSunday === true || (dt && dt.getDay() === 0);
                     const hasPrim = hasPrimeraTeamsScraper(item.matches, 5);
-                    return isSun && hasPrim;
+                    return isFuture && isSun && hasPrim;
                 });
                 if (validLosilla.length > 0) {
                     console.log(`[quinielaScraper] ✅ Obtenidas ${validLosilla.length} próximas jornadas válidas (domingo + 1ª div) desde Eduardo Losilla.`);

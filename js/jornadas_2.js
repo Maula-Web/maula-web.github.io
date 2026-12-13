@@ -2192,35 +2192,45 @@ class Jornadas2AppController {
                 throw new Error('El servicio QuinielaService no está disponible para consultar próximas jornadas.');
             }
 
-            const upcoming = await window.QuinielaService.fetchUpcomingJornadas();
+            const upcoming = await window.QuinielaService.fetchUpcomingJornadas(this.jornadas);
 
-            if (!upcoming || upcoming.length === 0) {
-                throw new Error('No se encontraron próximas jornadas oficiales que cumplan con la regla de domingo y Primera División.');
-            }
-
-            this.availableUpcomingJornadas = upcoming.sort((a, b) => parseInt(a.number, 10) - parseInt(b.number, 10));
-
-            // REGLA MAULA: Filtrar jornadas que sean estrictamente futuras o de hoy en adelante
             const today = new Date();
             today.setHours(0, 0, 0, 0);
 
-            const futureOnly = this.availableUpcomingJornadas.filter(cand => {
-                if (!cand.dateStr) return false;
-                const p = cand.dateStr.split('/');
-                if (p.length !== 3) return false;
-                const d = new Date(parseInt(p[2], 10), parseInt(p[1], 10) - 1, parseInt(p[0], 10));
-                return d.getTime() >= today.getTime();
-            });
+            const futureOnly = (upcoming || [])
+                .filter(cand => {
+                    if (window.QuinielaService && typeof window.QuinielaService.isStrictlyUpcomingJornada === 'function') {
+                        return window.QuinielaService.isStrictlyUpcomingJornada(cand, this.jornadas);
+                    }
+                    if (!cand || !cand.dateStr) return false;
+                    const p = cand.dateStr.split('/');
+                    if (p.length !== 3) return false;
+                    const d = new Date(parseInt(p[2], 10), parseInt(p[1], 10) - 1, parseInt(p[0], 10));
+                    d.setHours(0, 0, 0, 0);
+                    return d.getTime() > today.getTime();
+                })
+                .map(cand => ({
+                    ...cand,
+                    matches: (cand.matches || []).slice(0, 15).map((m, idx) => ({
+                        position: (m && m.position) ? m.position : (idx + 1),
+                        home: m ? (m.home || '') : '',
+                        away: m ? (m.away || '') : '',
+                        result: ''
+                    }))
+                }))
+                .sort((a, b) => parseInt(a.number, 10) - parseInt(b.number, 10));
 
-            const uncreatedList = this.availableUpcomingJornadas.filter(cand => !this.jornadas.some(j => parseInt(j.number, 10) === parseInt(cand.number, 10)));
-            const candidateList = futureOnly.length > 0 ? futureOnly : (uncreatedList.length > 0 ? uncreatedList : this.availableUpcomingJornadas);
-            this.availableUpcomingJornadas = candidateList;
+            if (futureOnly.length === 0) {
+                throw new Error('Todavía no hay próximas jornadas oficiales de domingo con Primera División publicadas (las jornadas pasadas o ya disputadas se descartan automáticamente).');
+            }
 
-            // Seleccionar la primera jornada futura o no existente que sea preferentemente de domingo (regla oficial de la Peña)
-            const newCandidate = candidateList.find(cand => cand.isSunday && !this.jornadas.some(j => parseInt(j.number, 10) === parseInt(cand.number, 10)))
-                || candidateList.find(cand => !this.jornadas.some(j => parseInt(j.number, 10) === parseInt(cand.number, 10)))
-                || candidateList.find(cand => cand.isSunday)
-                || candidateList[0];
+            this.availableUpcomingJornadas = futureOnly;
+
+            // Seleccionar la primera próxima jornada futura (priorizando las que aún no están creadas)
+            const newCandidate = futureOnly.find(cand => cand.isSunday && !this.jornadas.some(j => parseInt(j.number, 10) === parseInt(cand.number, 10)))
+                || futureOnly.find(cand => !this.jornadas.some(j => parseInt(j.number, 10) === parseInt(cand.number, 10)))
+                || futureOnly.find(cand => cand.isSunday)
+                || futureOnly[0];
 
             // Mostrar vista previa (Paso 2)
             document.getElementById('import-matches-step-1').classList.add('hidden');
@@ -2362,6 +2372,32 @@ class Jornadas2AppController {
             return;
         }
 
+        // Bloquear importación de partidos de jornadas pasadas o ya disputadas
+        const manualCandidate = {
+            number: res.jNum,
+            dateStr: res.dateStr,
+            matches: res.matches
+        };
+        if (window.QuinielaService && typeof window.QuinielaService.isStrictlyUpcomingJornada === 'function') {
+            if (res.dateStr && !window.QuinielaService.isStrictlyUpcomingJornada(manualCandidate, this.jornadas)) {
+                if (errorBox) {
+                    errorBox.innerHTML = `<div>❌ La Jornada ${res.jNum || ''} (${res.dateStr}) corresponde a una jornada pasada o ya disputada. Solo se permite importar partidos de próximas jornadas.</div>`;
+                    errorBox.classList.remove('hidden');
+                }
+                return;
+            }
+            const existingManual = this.jornadas.find(j => parseInt(j.number, 10) === parseInt(res.jNum, 10));
+            const existingHasResults = existingManual && Array.isArray(existingManual.matches) && existingManual.matches.some(m => m && m.result && String(m.result).trim() !== '');
+            if (existingHasResults || (existingManual && (existingManual.finalizada || existingManual.status === 'closed' || existingManual.status === 'completed'))) {
+                if (errorBox) {
+                    errorBox.innerHTML = `<div>❌ La Jornada ${res.jNum} ya se ha disputado y tiene resultados registrados. Solo se permite importar partidos de próximas jornadas.</div>`;
+                    errorBox.classList.remove('hidden');
+                }
+                return;
+            }
+        }
+
+        res.matches = (res.matches || []).map(m => m ? { ...m, result: '' } : m);
         this.pendingImportMatches = res;
 
         // Mostrar vista previa (Paso 2)
@@ -2424,7 +2460,7 @@ class Jornadas2AppController {
         const cleanMatches = res.matches.map(m => ({
             home: (window.AppUtils && window.AppUtils.normalizeTeamName) ? window.AppUtils.normalizeTeamName(m ? m.home : '') : (m ? m.home : ''),
             away: (window.AppUtils && window.AppUtils.normalizeTeamName) ? window.AppUtils.normalizeTeamName(m ? m.away : '') : (m ? m.away : ''),
-            result: (m && m.result) ? m.result : ''
+            result: ''
         }));
 
         if (existing) {

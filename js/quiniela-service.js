@@ -117,14 +117,129 @@ class QuinielaService {
         };
     }
     /**
+     * Convierte una fecha 'DD/MM/YYYY' o 'YYYY-MM-DD' a objeto Date local a medianoche (00:00:00).
+     */
+    static parseJornadaDate(dateStr) {
+        if (!dateStr || typeof dateStr !== 'string') return null;
+        const clean = dateStr.trim();
+        let day, month, year;
+        if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(clean)) {
+            const p = clean.split('/');
+            day = parseInt(p[0], 10);
+            month = parseInt(p[1], 10) - 1;
+            year = parseInt(p[2], 10);
+        } else if (/^\d{4}-\d{1,2}-\d{1,2}/.test(clean)) {
+            const p = clean.slice(0, 10).split('-');
+            year = parseInt(p[0], 10);
+            month = parseInt(p[1], 10) - 1;
+            day = parseInt(p[2], 10);
+        } else {
+            return null;
+        }
+        const dt = new Date(year, month, day);
+        if (isNaN(dt.getTime())) return null;
+        dt.setHours(0, 0, 0, 0);
+        return dt;
+    }
+
+    /**
+     * Verifica de forma estricta que una jornada candidata sea PRÓXIMA (futura):
+     *  - Fecha oficial estrictamente posterior a hoy (candDate > todayMidnight).
+     *    Como todas las jornadas de la Peña tienen fecha oficial en Domingo, de Lunes a Sábado
+     *    el domingo próximo cumple candDate > todayMidnight, y el mismo Domingo (o fechas pasadas)
+     *    queda automáticamente excluido.
+     *  - Número de jornada superior a cualquier jornada ya disputada, cerrada, con resultados
+     *    cargados o con fecha pasada/hoy en la temporada activa.
+     */
+    static isStrictlyUpcomingJornada(cand, existingJornadas = null) {
+        if (!cand || !cand.number || !Array.isArray(cand.matches) || cand.matches.length < 14) {
+            return false;
+        }
+        const candNum = parseInt(cand.number, 10);
+        if (isNaN(candNum) || candNum <= 0) return false;
+
+        const candDate = QuinielaService.parseJornadaDate(cand.dateStr || cand.date);
+        if (!candDate) return false;
+
+        const todayMidnight = new Date();
+        todayMidnight.setHours(0, 0, 0, 0);
+
+        // Excluir jornadas con fecha pasada o del propio domingo ya en curso/disputado
+        if (candDate.getTime() <= todayMidnight.getTime()) {
+            return false;
+        }
+
+        const knownList = Array.isArray(existingJornadas)
+            ? existingJornadas
+            : ((typeof window !== 'undefined' && window.JornadasApp && Array.isArray(window.JornadasApp.jornadas))
+                ? window.JornadasApp.jornadas
+                : []);
+
+        let maxPlayedOrPastNum = 0;
+        for (const j of knownList) {
+            if (!j) continue;
+            const season = j.season || '2026-2027';
+            if (season !== '2026-2027') continue;
+
+            const jNum = parseInt(j.number, 10);
+            if (isNaN(jNum)) continue;
+
+            const hasResults = Array.isArray(j.matches) && j.matches.some(m => m && m.result && String(m.result).trim() !== '');
+            const isClosed = j.finalizada === true || j.status === 'closed' || j.status === 'completed';
+            const jDate = QuinielaService.parseJornadaDate(j.date || j.dateStr);
+            const isPastOrToday = jDate ? (jDate.getTime() <= todayMidnight.getTime()) : false;
+
+            if (jNum === candNum && (hasResults || isClosed || isPastOrToday)) {
+                return false;
+            }
+            if ((hasResults || isClosed || isPastOrToday) && jNum > maxPlayedOrPastNum) {
+                maxPlayedOrPastNum = jNum;
+            }
+        }
+
+        if (maxPlayedOrPastNum > 0 && candNum <= maxPlayedOrPastNum) {
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Limpia cualquier resultado residual para asegurar que la importación de partidos
+     * solo ofrezca emparejamientos limpios de próximas jornadas.
+     */
+    static sanitizeUpcomingJornada(cand) {
+        return {
+            ...cand,
+            matches: (cand.matches || []).slice(0, 15).map((m, idx) => ({
+                position: (m && m.position) ? m.position : (idx + 1),
+                home: m ? (m.home || '') : '',
+                away: m ? (m.away || '') : '',
+                result: ''
+            }))
+        };
+    }
+
+    /**
      * Obtiene y parsea las próximas jornadas desde el calendario oficial / proxies
      * aplicando el filtro estricto de:
+     *  - Jornada estrictamente futura (nunca jornadas pasadas ni ya disputadas)
      *  - Domingo oficial (day === 0 o fin de semana)
      *  - Equipos de Primera División (LaLiga EA Sports >= 5 equipos)
-     * @returns {Promise<Array<Object>>} Lista de jornadas normalizadas con 15 partidos
+     * @param {Array<Object>|null} existingJornadas Lista opcional de jornadas ya registradas
+     * @returns {Promise<Array<Object>>} Lista de próximas jornadas normalizadas con 15 partidos sin resultados
      */
-    static async fetchUpcomingJornadas() {
-        // 1. Intentar archivo cacheado localmente / sincronizado en GitHub (con timeout rápido de 1.2s)
+    static async fetchUpcomingJornadas(existingJornadas = null) {
+        const mergedByNum = new Map();
+
+        const isValidUpcomingCandidate = (j) => {
+            if (!j) return false;
+            const isSun = j.isSunday === true || (typeof window !== 'undefined' && window.AppUtils && window.AppUtils.isSundayDate ? window.AppUtils.isSundayDate(j.dateStr) : true);
+            const hasPrim = (typeof window !== 'undefined' && window.AppUtils && window.AppUtils.hasPrimeraTeams) ? window.AppUtils.hasPrimeraTeams(j.matches, 5) : true;
+            return isSun && hasPrim && QuinielaService.isStrictlyUpcomingJornada(j, existingJornadas);
+        };
+
+        // 1. Intentar archivo cacheado localmente / sincronizado en GitHub (solo entradas estrictamente futuras)
         try {
             const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
             const timer = ctrl ? setTimeout(() => ctrl.abort(), 1200) : null;
@@ -135,51 +250,43 @@ class QuinielaService {
             if (localRes && localRes.ok) {
                 const localData = await localRes.json();
                 if (Array.isArray(localData) && localData.length > 0) {
-                    const filtered = localData.filter(j => {
-                        const isSun = j.isSunday === true || (typeof window !== 'undefined' && window.AppUtils && window.AppUtils.isSundayDate ? window.AppUtils.isSundayDate(j.dateStr) : true);
-                        const hasPrim = (typeof window !== 'undefined' && window.AppUtils && window.AppUtils.hasPrimeraTeams) ? window.AppUtils.hasPrimeraTeams(j.matches, 5) : true;
-                        return isSun && hasPrim;
+                    localData.filter(isValidUpcomingCandidate).forEach(j => {
+                        mergedByNum.set(parseInt(j.number, 10), QuinielaService.sanitizeUpcomingJornada(j));
                     });
-                    if (filtered.length > 0) {
-                        console.log('[QuinielaService] Usando próximas jornadas desde archivo sincronizado.');
-                        return filtered.sort((a, b) => parseInt(a.number, 10) - parseInt(b.number, 10));
-                    }
                 }
             }
         } catch (e) {
             console.warn('[QuinielaService] Archivo local o de red omitido:', e.message);
         }
 
-        // 2. Consulta en vivo a la API oficial de Eduardo Losilla (con CORS abierto)
+        // 2. Consulta en vivo a la API oficial de Eduardo Losilla (con CORS abierto) para incorporar nuevas jornadas publicadas
         try {
-            const losillaJornadas = await QuinielaService.fetchUpcomingFromEduardoLosilla();
+            const losillaJornadas = await QuinielaService.fetchUpcomingFromEduardoLosilla(null, existingJornadas);
             if (Array.isArray(losillaJornadas) && losillaJornadas.length > 0) {
-                console.log('[QuinielaService] Obtenidas jornadas oficiales en vivo desde Eduardo Losilla.');
-                return losillaJornadas;
+                losillaJornadas.filter(isValidUpcomingCandidate).forEach(j => {
+                    mergedByNum.set(parseInt(j.number, 10), QuinielaService.sanitizeUpcomingJornada(j));
+                });
             }
         } catch (e) {
             console.warn('[QuinielaService] Fallo consultando API Eduardo Losilla:', e.message);
         }
 
-        // 3. Respuesta instantánea con datos base incorporados oficiales y garantizados
-        console.log('[QuinielaService] Usando catálogo oficial incorporado de próximas jornadas oficiales.');
-        return (QuinielaService.BUILTIN_UPCOMING_JORNADAS || []).slice();
-    }
-
-    static async fetchUpcomingFromEduardoLosilla(customCandidates = null) {
-        let candidateNumbers = Array.isArray(customCandidates) ? customCandidates : null;
-        if (!candidateNumbers || candidateNumbers.length === 0) {
-            let maxJ = 16;
-            if (typeof window !== 'undefined' && window.JornadasApp && Array.isArray(window.JornadasApp.jornadas) && window.JornadasApp.jornadas.length > 0) {
-                const nums = window.JornadasApp.jornadas.map(j => parseInt(j.number, 10)).filter(n => !isNaN(n));
-                if (nums.length > 0) maxJ = Math.max(...nums);
-            }
-            candidateNumbers = [];
-            for (let n = Math.max(1, maxJ); n <= maxJ + 8; n++) {
-                candidateNumbers.push(n);
-            }
+        if (mergedByNum.size > 0) {
+            const sorted = Array.from(mergedByNum.values()).sort((a, b) => parseInt(a.number, 10) - parseInt(b.number, 10));
+            console.log(`[QuinielaService] Próximas jornadas futuras disponibles: ${sorted.map(j => 'J' + j.number + ' (' + j.dateStr + ')').join(', ')}`);
+            return sorted;
         }
 
+        // 3. Respaldo offline incorporado (filtrado estrictamente a fechas futuras; jamás devuelve jornadas pasadas)
+        const builtinFuture = (QuinielaService.BUILTIN_UPCOMING_JORNADAS || [])
+            .filter(isValidUpcomingCandidate)
+            .map(QuinielaService.sanitizeUpcomingJornada)
+            .sort((a, b) => parseInt(a.number, 10) - parseInt(b.number, 10));
+
+        return builtinFuture;
+    }
+
+    static async fetchUpcomingFromEduardoLosilla(customCandidates = null, existingJornadas = null) {
         const KNOWN_DATES = {
             14: '18/10/2026',
             16: '25/10/2026',
@@ -188,11 +295,55 @@ class QuinielaService {
             23: '22/11/2026',
             25: '29/11/2026',
             27: '06/12/2026',
-            29: '13/12/2026'
+            29: '13/12/2026',
+            31: '20/12/2026'
         };
+
+        const todayMidnight = new Date();
+        todayMidnight.setHours(0, 0, 0, 0);
+
+        let latestKnownPastOrTodayJ = 16;
+        for (const [kStr, dStr] of Object.entries(KNOWN_DATES)) {
+            const kNum = parseInt(kStr, 10);
+            const dt = QuinielaService.parseJornadaDate(dStr);
+            if (dt && dt.getTime() <= todayMidnight.getTime() && kNum > latestKnownPastOrTodayJ) {
+                latestKnownPastOrTodayJ = kNum;
+            }
+        }
+
+        let candidateNumbers = Array.isArray(customCandidates) ? customCandidates : null;
+        if (!candidateNumbers || candidateNumbers.length === 0) {
+            let maxJ = latestKnownPastOrTodayJ;
+            const sourceList = Array.isArray(existingJornadas)
+                ? existingJornadas
+                : ((typeof window !== 'undefined' && window.JornadasApp && Array.isArray(window.JornadasApp.jornadas))
+                    ? window.JornadasApp.jornadas
+                    : []);
+            if (sourceList.length > 0) {
+                const nums = sourceList
+                    .filter(j => !j.season || j.season === '2026-2027')
+                    .map(j => parseInt(j.number, 10))
+                    .filter(n => !isNaN(n));
+                if (nums.length > 0) maxJ = Math.max(maxJ, ...nums);
+            }
+            candidateNumbers = [];
+            for (let n = Math.max(1, maxJ); n <= maxJ + 10; n++) {
+                candidateNumbers.push(n);
+            }
+        }
 
         let lastAssignedSunday = new Date(2026, 11, 13); // 13/12/2026 (J.29)
         let lastAssignedJNum = 29;
+        for (const [kStr, dStr] of Object.entries(KNOWN_DATES)) {
+            const kNum = parseInt(kStr, 10);
+            if (kNum <= candidateNumbers[0]) {
+                const dt = QuinielaService.parseJornadaDate(dStr);
+                if (dt) {
+                    lastAssignedSunday = dt;
+                    lastAssignedJNum = kNum;
+                }
+            }
+        }
 
         const results = [];
 
@@ -207,22 +358,26 @@ class QuinielaService {
 
                 if (!res.ok) continue;
                 const xml = await res.text();
-                const regex = /<partido\s+num="(\d+)"\s+local="([^"]+)"\s+visitante="([^"]+)"/g;
+                const regex = /<partido\s+num="(\d+)"\s+local="([^"]*)"\s+visitante="([^"]*)"/g;
                 let match;
                 const matches = [];
 
                 while ((match = regex.exec(xml)) !== null) {
                     const pos = parseInt(match[1], 10);
-                    let rawHome = match[2].trim();
-                    let rawAway = match[3].trim();
+                    const rawHome = (match[2] || '').trim();
+                    const rawAway = (match[3] || '').trim();
+                    if (!rawHome || !rawAway) continue;
+
+                    const cleanedHome = QuinielaService.cleanTeamName(rawHome);
+                    const cleanedAway = QuinielaService.cleanTeamName(rawAway);
 
                     const home = (typeof window !== 'undefined' && window.AppUtils && window.AppUtils.normalizeTeamName)
-                        ? window.AppUtils.normalizeTeamName(rawHome)
-                        : QuinielaService.cleanTeamName(rawHome);
+                        ? window.AppUtils.normalizeTeamName(cleanedHome)
+                        : cleanedHome;
 
                     const away = (typeof window !== 'undefined' && window.AppUtils && window.AppUtils.normalizeTeamName)
-                        ? window.AppUtils.normalizeTeamName(rawAway)
-                        : QuinielaService.cleanTeamName(rawAway);
+                        ? window.AppUtils.normalizeTeamName(cleanedAway)
+                        : cleanedAway;
 
                     matches.push({ position: pos, home, away, result: '' });
                 }
@@ -234,6 +389,43 @@ class QuinielaService {
                         (m.away && m.away.toUpperCase().includes('DETERMINAR'))
                     );
                     if (hasPlaceholders) continue;
+
+                    // Consultar horarios para comprobar si es jornada de fin de semana (DOM/SAB)
+                    let isSunday = true;
+                    try {
+                        const ctrlH = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+                        const timerH = ctrlH ? setTimeout(() => ctrlH.abort(), 1500) : null;
+                        const resH = await fetch(`https://api.eduardolosilla.es/v1/xml2/horarios?jornada=${jNum}`, {
+                            signal: ctrlH ? ctrlH.signal : undefined
+                        });
+                        if (timerH) clearTimeout(timerH);
+                        if (resH.ok) {
+                            const txtH = await resH.text();
+                            const dias = [...txtH.matchAll(/dia="([^"]+)"/g)].map(m => m[1]);
+                            if (dias.length > 0) {
+                                isSunday = dias.some(d => ['DOM', 'SAB', 'SÁB'].includes(d.toUpperCase()));
+                            }
+                        }
+                    } catch (eH) {
+                        isSunday = true;
+                    }
+
+                    // Actualizar cursor dominical incluso si este fin de semana es de Premier/Selecciones/2ª sin 1ª División
+                    let dateStr = KNOWN_DATES[jNum] || '';
+                    if (dateStr) {
+                        const dtKnown = QuinielaService.parseJornadaDate(dateStr);
+                        if (dtKnown) {
+                            lastAssignedSunday = dtKnown;
+                            lastAssignedJNum = jNum;
+                        }
+                    } else if (isSunday) {
+                        const d = new Date(lastAssignedSunday.getTime());
+                        const stepWeeks = jNum > lastAssignedJNum ? 1 : 0;
+                        d.setDate(d.getDate() + (stepWeeks * 7));
+                        dateStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+                        lastAssignedSunday = d;
+                        lastAssignedJNum = jNum;
+                    }
 
                     // REGLA 1: Validar si los partidos contienen presencia de Primera División (Mínimo 5 equipos)
                     const hasPrimera = (typeof window !== 'undefined' && window.AppUtils && typeof window.AppUtils.hasPrimeraTeams === 'function')
@@ -251,53 +443,16 @@ class QuinielaService {
                         })();
 
                     if (!hasPrimera) {
-                        // Descartar jornadas de Segunda, Selecciones o Liga F sin Primera División
+                        // Descartar jornadas de Segunda, Ligas Extranjeras, Selecciones o Liga F sin Primera División
                         continue;
                     }
 
-                    // REGLA 2: Consultar horarios para comprobar si es jornada de fin de semana (DOM/SAB)
-                    let isSunday = true;
-                    try {
-                        const ctrlH = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-                        const timerH = ctrlH ? setTimeout(() => ctrlH.abort(), 1500) : null;
-                        const resH = await fetch(`https://api.eduardolosilla.es/v1/xml2/horarios?jornada=${jNum}`, {
-                            signal: ctrlH ? ctrlH.signal : undefined
-                        });
-                        if (timerH) clearTimeout(timerH);
-                        if (resH.ok) {
-                            const txtH = await resH.text();
-                            const dias = [...txtH.matchAll(/dia="([^"]+)"/g)].map(m => m[1]);
-                            if (dias.length > 0) {
-                                isSunday = dias.some(d => ['DOM', 'SAB', 'SÁB'].includes(d.toUpperCase()));
-                            }
-                        }
-                    } catch(eH) {
-                        isSunday = true;
-                    }
-
-                    // Calcular o asignar fecha oficial dominical
-                    let dateStr = KNOWN_DATES[jNum] || '';
-                    if (dateStr) {
-                        const kp = dateStr.split('/');
-                        lastAssignedSunday = new Date(parseInt(kp[2], 10), parseInt(kp[1], 10) - 1, parseInt(kp[0], 10));
-                        lastAssignedJNum = jNum;
-                    } else if (isSunday) {
-                        const d = new Date(lastAssignedSunday.getTime());
-                        const stepWeeks = jNum > lastAssignedJNum ? 1 : Math.max(1, Math.round((jNum - 25) / 2));
-                        d.setDate(d.getDate() + (stepWeeks * 7));
-                        dateStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
-                        lastAssignedSunday = d;
-                        lastAssignedJNum = jNum;
-                    }
-
-                    // Verificar que la fecha oficial corresponda estrictamente a un Domingo
+                    // REGLA 2: Verificar que la fecha oficial corresponda estrictamente a un Domingo
                     const isSundayByDate = (typeof window !== 'undefined' && window.AppUtils && typeof window.AppUtils.isSundayDate === 'function')
                         ? window.AppUtils.isSundayDate(dateStr)
                         : (function() {
-                            const parts = dateStr.split('/');
-                            if (parts.length !== 3) return false;
-                            const dt = new Date(parseInt(parts[2], 10), parseInt(parts[1], 10) - 1, parseInt(parts[0], 10));
-                            return dt.getDay() === 0;
+                            const dt = QuinielaService.parseJornadaDate(dateStr);
+                            return dt ? dt.getDay() === 0 : false;
                         })();
 
                     if (!isSunday || !isSundayByDate) {
@@ -305,14 +460,21 @@ class QuinielaService {
                         continue;
                     }
 
-                    results.push({
+                    const candidateObj = {
                         number: jNum,
                         dateStr: dateStr,
                         season: '2026-2027',
                         isSunday: true,
                         source: 'Eduardo Losilla Oficial',
                         matches: matches
-                    });
+                    };
+
+                    // REGLA 3: Solo ofrecer jornadas estrictamente próximas (nunca pasadas ni ya jugadas)
+                    if (!QuinielaService.isStrictlyUpcomingJornada(candidateObj, existingJornadas)) {
+                        continue;
+                    }
+
+                    results.push(candidateObj);
                 }
             } catch (err) {
                 console.warn(`[QuinielaService] Error recuperando Jornada ${jNum} de Losilla:`, err.message);
@@ -506,147 +668,27 @@ class QuinielaService {
 
 QuinielaService.BUILTIN_UPCOMING_JORNADAS = [
     {
-        number: 25,
-        dateStr: "29/11/2026",
+        number: 31,
+        dateStr: "20/12/2026",
         season: "2026-2027",
         isSunday: true,
         source: "Eduardo Losilla Oficial",
         matches: [
-            { position: 1, home: "Betis", away: "Rayo Vallecano", result: "" },
-            { position: 2, home: "Málaga", away: "Athletic Club", result: "" },
-            { position: 3, home: "Elche", away: "Atlético de Madrid", result: "" },
-            { position: 4, home: "Real Madrid", away: "Alavés", result: "" },
-            { position: 5, home: "Valencia", away: "Osasuna", result: "" },
-            { position: 6, home: "Deportivo", away: "Barcelona", result: "" },
-            { position: 7, home: "Celta", away: "Villarreal", result: "" },
-            { position: 8, home: "Real Sociedad", away: "Sevilla", result: "" },
-            { position: 9, home: "Las Palmas", away: "Andorra", result: "" },
-            { position: 10, home: "Albacete", away: "Tenerife", result: "" },
-            { position: 11, home: "Eibar", away: "Burgos", result: "" },
-            { position: 12, home: "Granada", away: "Ceuta", result: "" },
-            { position: 13, home: "Mallorca", away: "Castellón", result: "" },
-            { position: 14, home: "Almería", away: "Sporting de Gijón", result: "" },
-            { position: 15, home: "Espanyol", away: "Getafe", result: "" }
-        ]
-    },
-    {
-        number: 23,
-        dateStr: "22/11/2026",
-        season: "2026-2027",
-        isSunday: true,
-        source: "Eduardo Losilla Oficial",
-        matches: [
-            { position: 1, home: "Alavés", away: "Deportivo", result: "" },
-            { position: 2, home: "Rayo Vallecano", away: "Valencia", result: "" },
-            { position: 3, home: "Real Madrid", away: "Celta", result: "" },
-            { position: 4, home: "Barcelona", away: "Villarreal", result: "" },
-            { position: 5, home: "Racing Santander", away: "Real Sociedad", result: "" },
-            { position: 6, home: "Osasuna", away: "Málaga", result: "" },
-            { position: 7, home: "Getafe", away: "Atlético de Madrid", result: "" },
-            { position: 8, home: "Tenerife", away: "Mallorca", result: "" },
-            { position: 9, home: "Sporting de Gijón", away: "Las Palmas", result: "" },
-            { position: 10, home: "Girona", away: "Eibar", result: "" },
-            { position: 11, home: "Eibar (f)", away: "Atlético de Madrid (f)", result: "" },
-            { position: 12, home: "Granada (f)", away: "Real Madrid (f)", result: "" },
-            { position: 13, home: "Real Sociedad (f)", away: "Sevilla (f)", result: "" },
-            { position: 14, home: "Tenerife (f)", away: "Madrid CFF (f)", result: "" },
-            { position: 15, home: "Sevilla", away: "Betis", result: "" }
-        ]
-    },
-    {
-        number: 18,
-        dateStr: "01/11/2026",
-        season: "2026-2027",
-        isSunday: true,
-        source: "Eduardo Losilla Oficial",
-        matches: [
-            { position: 1, home: "Levante", away: "Atlético de Madrid", result: "" },
-            { position: 2, home: "Rayo Vallecano", away: "Celta", result: "" },
-            { position: 3, home: "Betis", away: "Málaga", result: "" },
-            { position: 4, home: "Barcelona", away: "Alavés", result: "" },
-            { position: 5, home: "Getafe", away: "Sevilla", result: "" },
-            { position: 6, home: "Racing Santander", away: "Real Madrid", result: "" },
-            { position: 7, home: "Elche", away: "Valencia", result: "" },
-            { position: 8, home: "Eibar", away: "Almería", result: "" },
-            { position: 9, home: "Eldense", away: "Granada", result: "" },
-            { position: 10, home: "Burgos", away: "Castellón", result: "" },
-            { position: 11, home: "Alavés (f)", away: "Real Sociedad (f)", result: "" },
-            { position: 12, home: "Madrid CFF (f)", away: "Deportivo (f)", result: "" },
-            { position: 13, home: "Sevilla (f)", away: "Real Madrid (f)", result: "" },
-            { position: 14, home: "Tenerife (f)", away: "Athletic Club (f)", result: "" },
-            { position: 15, home: "Athletic Club", away: "Real Sociedad", result: "" }
-        ]
-    },
-    {
-        number: 20,
-        dateStr: "08/11/2026",
-        season: "2026-2027",
-        isSunday: true,
-        source: "Eduardo Losilla Oficial",
-        matches: [
-            { position: 1, home: "Málaga", away: "Racing Santander", result: "" },
-            { position: 2, home: "Sevilla", away: "Levante", result: "" },
-            { position: 3, home: "Alavés", away: "Getafe", result: "" },
-            { position: 4, home: "Betis", away: "Elche", result: "" },
-            { position: 5, home: "Almería", away: "Burgos", result: "" },
-            { position: 6, home: "Real Madrid", away: "Rayo Vallecano", result: "" },
-            { position: 7, home: "Valencia", away: "Athletic Club", result: "" },
-            { position: 8, home: "Celta", away: "Espanyol", result: "" },
-            { position: 9, home: "Deportivo", away: "Eibar", result: "" },
-            { position: 10, home: "Castellón", away: "Sabadell", result: "" },
-            { position: 11, home: "Badalona Women (f)", away: "Real Madrid (f)", result: "" },
-            { position: 12, home: "Real Sociedad (f)", away: "Tenerife (f)", result: "" },
-            { position: 13, home: "Deportivo (f)", away: "Logroño (f)", result: "" },
-            { position: 14, home: "Madrid CFF (f)", away: "Sevilla (f)", result: "" },
-            { position: 15, home: "Atlético de Madrid", away: "Barcelona", result: "" }
-        ]
-    },
-    {
-        number: 16,
-        dateStr: "25/10/2026",
-        season: "2026-2027",
-        isSunday: true,
-        source: "Eduardo Losilla Oficial",
-        matches: [
-            { position: 1, home: "Rayo Vallecano", away: "Elche", result: "" },
-            { position: 2, home: "Valencia", away: "Villarreal", result: "" },
-            { position: 3, home: "Atlético de Madrid", away: "Deportivo", result: "" },
-            { position: 4, home: "Athletic Club", away: "Getafe", result: "" },
-            { position: 5, home: "Celta", away: "Betis", result: "" },
-            { position: 6, home: "Real Sociedad", away: "Levante", result: "" },
-            { position: 7, home: "Sevilla", away: "Osasuna", result: "" },
-            { position: 8, home: "Leganés", away: "Mallorca", result: "" },
-            { position: 9, home: "Almería", away: "Oviedo", result: "" },
-            { position: 10, home: "Sabadell", away: "Tenerife", result: "" },
-            { position: 11, home: "Logroño (f)", away: "Badalona Women (f)", result: "" },
-            { position: 12, home: "Deportivo (f)", away: "Alavés (f)", result: "" },
-            { position: 13, home: "Eibar (f)", away: "Madrid CFF (f)", result: "" },
-            { position: 14, home: "Real Madrid (f)", away: "Tenerife (f)", result: "" },
-            { position: 15, home: "Barcelona", away: "Real Madrid", result: "" }
-        ]
-    },
-    {
-        number: 14,
-        dateStr: "18/10/2026",
-        season: "2026-2027",
-        isSunday: true,
-        source: "Eduardo Losilla Oficial",
-        matches: [
-            { position: 1, home: "Espanyol", away: "Atlético de Madrid", result: "" },
-            { position: 2, home: "Villarreal", away: "Elche", result: "" },
-            { position: 3, home: "Betis", away: "Barcelona", result: "" },
-            { position: 4, home: "Valencia", away: "Athletic Club", result: "" },
-            { position: 5, home: "Celta", away: "Alavés", result: "" },
-            { position: 6, home: "Málaga", away: "Real Sociedad", result: "" },
-            { position: 7, home: "Real Madrid", away: "Sevilla", result: "" },
-            { position: 8, home: "Eibar", away: "Mallorca", result: "" },
-            { position: 9, home: "Las Palmas", away: "Castellón", result: "" },
-            { position: 10, home: "Burgos", away: "Sabadell", result: "" },
-            { position: 11, home: "Athletic Club (f)", away: "Valencia (f)", result: "" },
-            { position: 12, home: "Real Madrid (f)", away: "Espanyol (f)", result: "" },
-            { position: 13, home: "Eibar (f)", away: "Deportivo (f)", result: "" },
-            { position: 14, home: "Atlético de Madrid (f)", away: "Madrid CFF (f)", result: "" },
-            { position: 15, home: "Getafe", away: "Rayo Vallecano", result: "" }
+            { position: 1, home: "Sevilla", away: "Racing Santander", result: "" },
+            { position: 2, home: "Valencia", away: "Espanyol", result: "" },
+            { position: 3, home: "Osasuna", away: "Villarreal", result: "" },
+            { position: 4, home: "Barcelona", away: "Real Sociedad", result: "" },
+            { position: 5, home: "Rayo Vallecano", away: "Málaga", result: "" },
+            { position: 6, home: "Celta", away: "Atlético de Madrid", result: "" },
+            { position: 7, home: "Alavés", away: "Elche", result: "" },
+            { position: 8, home: "Deportivo", away: "Real Madrid", result: "" },
+            { position: 9, home: "Burgos", away: "Girona", result: "" },
+            { position: 10, home: "Castellón", away: "Granada", result: "" },
+            { position: 11, home: "Ceuta", away: "Eibar", result: "" },
+            { position: 12, home: "Sabadell", away: "Las Palmas", result: "" },
+            { position: 13, home: "Sporting de Gijón", away: "Leganés", result: "" },
+            { position: 14, home: "Tenerife", away: "Oviedo", result: "" },
+            { position: 15, home: "Athletic Club", away: "Betis", result: "" }
         ]
     }
 ];

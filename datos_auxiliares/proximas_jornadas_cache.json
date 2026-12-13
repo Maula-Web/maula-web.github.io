@@ -1,297 +1,99 @@
 [
   {
-    "number": 23,
-    "dateStr": "22/11/2026",
+    "number": 31,
+    "dateStr": "20/12/2026",
     "season": "2026-2027",
     "isSunday": true,
     "source": "Eduardo Losilla Oficial",
     "matches": [
       {
         "position": 1,
-        "home": "Alavés",
-        "away": "Deportivo",
+        "home": "Sevilla",
+        "away": "Racing Santander",
         "result": ""
       },
       {
         "position": 2,
-        "home": "Rayo Vallecano",
-        "away": "Valencia",
+        "home": "Valencia",
+        "away": "Espanyol",
         "result": ""
       },
       {
         "position": 3,
-        "home": "Real Madrid",
-        "away": "Celta",
+        "home": "Osasuna",
+        "away": "Villarreal",
         "result": ""
       },
       {
         "position": 4,
         "home": "Barcelona",
-        "away": "Villarreal",
-        "result": ""
-      },
-      {
-        "position": 5,
-        "home": "Racing Santander",
         "away": "Real Sociedad",
         "result": ""
       },
       {
-        "position": 6,
-        "home": "Osasuna",
+        "position": 5,
+        "home": "Rayo Vallecano",
         "away": "Málaga",
         "result": ""
       },
       {
-        "position": 7,
-        "home": "Getafe",
-        "away": "Atlético de Madrid",
-        "result": ""
-      },
-      {
-        "position": 8,
-        "home": "Tenerife",
-        "away": "Mallorca",
-        "result": ""
-      },
-      {
-        "position": 9,
-        "home": "Sporting de Gijón",
-        "away": "Las Palmas",
-        "result": ""
-      },
-      {
-        "position": 10,
-        "home": "Girona",
-        "away": "Eibar",
-        "result": ""
-      },
-      {
-        "position": 11,
-        "home": "Eibar (f)",
-        "away": "Atlético de Madrid (f)",
-        "result": ""
-      },
-      {
-        "position": 12,
-        "home": "Granada (f)",
-        "away": "Real Madrid (f)",
-        "result": ""
-      },
-      {
-        "position": 13,
-        "home": "Real Sociedad (f)",
-        "away": "Sevilla (f)",
-        "result": ""
-      },
-      {
-        "position": 14,
-        "home": "Tenerife (f)",
-        "away": "Madrid CFF (f)",
-        "result": ""
-      },
-      {
-        "position": 15,
-        "home": "Sevilla",
-        "away": "Betis",
-        "result": ""
-      }
-    ]
-  },
-  {
-    "number": 25,
-    "dateStr": "29/11/2026",
-    "season": "2026-2027",
-    "isSunday": true,
-    "source": "Eduardo Losilla Oficial",
-    "matches": [
-      {
-        "position": 1,
-        "home": "Betis",
-        "away": "Rayo Vallecano",
-        "result": ""
-      },
-      {
-        "position": 2,
-        "home": "Málaga",
-        "away": "Athletic Club",
-        "result": ""
-      },
-      {
-        "position": 3,
-        "home": "Elche",
-        "away": "Atlético de Madrid",
-        "result": ""
-      },
-      {
-        "position": 4,
-        "home": "Real Madrid",
-        "away": "Alavés",
-        "result": ""
-      },
-      {
-        "position": 5,
-        "home": "Valencia",
-        "away": "Osasuna",
-        "result": ""
-      },
-      {
         "position": 6,
-        "home": "Deportivo",
-        "away": "Barcelona",
+        "home": "Celta",
+        "away": "Atlético de Madrid",
         "result": ""
       },
       {
         "position": 7,
-        "home": "Celta",
-        "away": "Villarreal",
-        "result": ""
-      },
-      {
-        "position": 8,
-        "home": "Real Sociedad",
-        "away": "Sevilla",
-        "result": ""
-      },
-      {
-        "position": 9,
-        "home": "Las Palmas",
-        "away": "Andorra Fc",
-        "result": ""
-      },
-      {
-        "position": 10,
-        "home": "Albacete",
-        "away": "Tenerife",
-        "result": ""
-      },
-      {
-        "position": 11,
-        "home": "Eibar",
-        "away": "Burgos",
-        "result": ""
-      },
-      {
-        "position": 12,
-        "home": "Granada",
-        "away": "Ceuta",
-        "result": ""
-      },
-      {
-        "position": 13,
-        "home": "Mallorca",
-        "away": "Castellón",
-        "result": ""
-      },
-      {
-        "position": 14,
-        "home": "Almería",
-        "away": "Sporting de Gijón",
-        "result": ""
-      },
-      {
-        "position": 15,
-        "home": "Espanyol",
-        "away": "Getafe",
-        "result": ""
-      }
-    ]
-  },
-  {
-    "number": 27,
-    "dateStr": "06/12/2026",
-    "season": "2026-2027",
-    "isSunday": true,
-    "source": "Eduardo Losilla Oficial",
-    "matches": [
-      {
-        "position": 1,
-        "home": "Racing Santander",
-        "away": "Deportivo",
-        "result": ""
-      },
-      {
-        "position": 2,
-        "home": "Rayo Vallecano",
-        "away": "Levante",
-        "result": ""
-      },
-      {
-        "position": 3,
-        "home": "Villarreal",
-        "away": "Real Sociedad",
-        "result": ""
-      },
-      {
-        "position": 4,
-        "home": "Barcelona",
-        "away": "Celta",
-        "result": ""
-      },
-      {
-        "position": 5,
-        "home": "Osasuna",
+        "home": "Alavés",
         "away": "Elche",
         "result": ""
       },
       {
-        "position": 6,
-        "home": "Athletic Club",
-        "away": "Real Madrid",
-        "result": ""
-      },
-      {
-        "position": 7,
-        "home": "Getafe",
-        "away": "Valencia",
-        "result": ""
-      },
-      {
         "position": 8,
-        "home": "Atlético de Madrid",
-        "away": "Betis",
+        "home": "Deportivo",
+        "away": "Real Madrid",
         "result": ""
       },
       {
         "position": 9,
         "home": "Burgos",
-        "away": "Cádiz",
+        "away": "Girona",
         "result": ""
       },
       {
         "position": 10,
         "home": "Castellón",
-        "away": "Almería",
+        "away": "Granada",
         "result": ""
       },
       {
         "position": 11,
         "home": "Ceuta",
-        "away": "Albacete",
+        "away": "Eibar",
         "result": ""
       },
       {
         "position": 12,
-        "home": "Córdoba",
+        "home": "Sabadell",
         "away": "Las Palmas",
         "result": ""
       },
       {
         "position": 13,
-        "home": "Sabadell",
-        "away": "Eibar",
+        "home": "Sporting de Gijón",
+        "away": "Leganés",
         "result": ""
       },
       {
         "position": 14,
-        "home": "Sporting de Gijón",
-        "away": "Granada",
+        "home": "Tenerife",
+        "away": "Oviedo",
         "result": ""
       },
       {
         "position": 15,
-        "home": "Sevilla",
-        "away": "Málaga",
+        "home": "Athletic Club",
+        "away": "Betis",
         "result": ""
       }
     ]

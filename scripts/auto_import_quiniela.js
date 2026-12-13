@@ -114,12 +114,28 @@ async function run() {
 
         if (typeof fetchUpcomingQuinielaJornadas === 'function') {
             const rawUpcoming = await fetchUpcomingQuinielaJornadas();
-            // Filtrar estrictamente por regla de domingo y regla de 1ª división
+            const todayMidnight = new Date();
+            todayMidnight.setHours(0, 0, 0, 0);
+            // Filtrar estrictamente por fecha futura, regla de domingo y regla de 1ª división
             const upcomingList = (rawUpcoming || []).filter(uJ => {
+                if (!uJ || !uJ.dateStr) return false;
+                const p = uJ.dateStr.split('/');
+                if (p.length !== 3) return false;
+                const dt = new Date(parseInt(p[2], 10), parseInt(p[1], 10) - 1, parseInt(p[0], 10));
+                dt.setHours(0, 0, 0, 0);
+                const isFuture = dt.getTime() > todayMidnight.getTime();
                 const isSunday = uJ.isSunday || (AppUtils ? AppUtils.isSundayDate(uJ.dateStr) : true);
                 const hasPrimera = AppUtils ? AppUtils.hasPrimeraTeams(uJ.matches, 5) : true;
-                return isSunday && hasPrimera;
-            });
+                return isFuture && isSunday && hasPrimera;
+            }).map(uJ => ({
+                ...uJ,
+                matches: (uJ.matches || []).slice(0, 15).map((m, idx) => ({
+                    position: (m && m.position) ? m.position : (idx + 1),
+                    home: m ? (m.home || '') : '',
+                    away: m ? (m.away || '') : '',
+                    result: ''
+                }))
+            }));
             console.log(`ℹ️ Detectadas ${upcomingList.length} jornadas válidas en el calendario (domingo + 1ª división).`);
 
             if (serviceAccount && upcomingList.length > 0) {
