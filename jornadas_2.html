@@ -27,7 +27,7 @@
     <!-- Tailwind CSS & Stylesheets -->
     <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/light-theme.css?v=20261213a">
+    <link rel="stylesheet" href="css/light-theme.css?v=20261213b">
 
     <!-- Firebase SDKs Compat -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -331,7 +331,7 @@
     <script src="js/scoring.js"></script>
     <script src="js/telegram-service.js?v=20261105c"></script>
     <script src="js/dice-service.js"></script>
-    <script src="js/text-importer.js"></script>
+    <script src="js/text-importer.js?v=20261213b"></script>
     <script src="js/quiniela-service.js?v=20261213a"></script>
 
     <!-- =====================================================================
@@ -1239,7 +1239,7 @@
                             <p class="text-slate-400 text-[11px]">
                                 Si alguna vez no tienes conexión a internet, pega aquí el texto de resultados y premios copiado de la web:
                             </p>
-                            <textarea id="import-results-textarea" rows="4" placeholder="Pega aquí el texto oficial de Loterías..." class="w-full p-2.5 bg-slate-950 border border-slate-700 focus:border-amber-500 rounded-xl font-mono text-xs text-white placeholder-slate-500 focus:outline-none"></textarea>
+                            <textarea id="import-results-textarea" rows="4" placeholder="Pega aquí el texto oficial (reconoce &quot;Jornada 29&quot;, &quot;J. 29&quot;, &quot;J29&quot;...)..." class="w-full p-2.5 bg-slate-950 border border-slate-700 focus:border-amber-500 rounded-xl font-mono text-xs text-white placeholder-slate-500 focus:outline-none"></textarea>
 
                             <div class="flex justify-end gap-2 pt-0.5">
                                 <button type="button" onclick="window.JornadasApp.handleAnalyzeResultsText()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition shadow">🔍 Analizar Texto Pegado</button>

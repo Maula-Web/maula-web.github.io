@@ -1942,6 +1942,18 @@ Se eliminaron los umbrales variables y se homogeneizó en toda la plataforma la 
 
 ---
 
+## 79. RECONOCIMIENTO DE ABREVIATURA `J.` Y FORMATOS COMPACTOS EN EL ANALIZADOR DE TEXTO (`TextImporterService`)
+- **Diagnóstico Previo (`js/text-importer.js`)**:
+  - Tanto `TextImporterService.parseResultsText()` como `TextImporterService.parseMatchesText()` exigían literalmente la palabra completa `jornada` (`/jornada(?:\s*n[º°ª])?\s*:?\s*(\d+)/i`).
+  - Cuando el texto copiado desde Loterías y Apuestas del Estado (cabecera móvil/compacta), Eduardo Losilla, Quinielista u otros portales indicaba la jornada abreviada con **`J.`** (`"J. 29"`, `"J.29"`, `"J. 29ª"`, `"J.: 29"`, `"J. - 29"`, `"J.\n29"`, `"La QuinielaJ. 29domingo"`, etc.) o formas compactas (`"J29"`, `"Jor. 29"`, `"Jorn. 29"`, `"Jda. 29"`), el analizador devolvía `result.jNum = null` y bloqueaba la importación con error.
+  - Adicionalmente, en `parseResultsText()` la búsqueda de encabezados de partidos `1..15` arrancaba siempre desde la línea `0` (pudiendo colisionar con una cabecera `"J. 5."`) y omitía equipos/signos situados en la misma línea del ordinal (`"1. Local - Visitante 2"` o `"P.15 Local - Visitante 1-1"`), además de añadir un mensaje erróneo secundario cuando los 15 signos sí eran válidos pero faltaba `jNum`.
+- **Solución Implementada (`js/text-importer.js`, `css/light-theme.css`, `jornadas_2.html`, `jornadas.html`)**:
+  - **`TextImporterService.extractJornadaNumber(text)`**: Nuevo extractor unificado utilizado tanto en `parseResultsText()` como en `parseMatchesText()` con prioridad jerárquica (palabra completa `Jornada` → cabecera antes del partido 1 → resto del texto) que reconoce `Jornada`, `Jorn.`, `Jor.`, `Jda.`, `J.` / `J .` (en la misma línea, pegado a texto `QuinielaJ. 29domingo` o con salto de línea `J.\n29`) y `J29` / `J-29`.
+  - **Protección frente a falsos positivos**: Excluye horas (`"J. 21:00"`), fechas (`"J. 13/12"`), años de 4 dígitos (`"2026"`), abreviaturas de días/meses (`"Jue. 13"`, `"Jun. 13"`, `"Jul. 13"`) e iniciales compuestas de clubes (`"S.J. 10"`, `"A.J. 19"`).
+  - **Búsqueda secuencial de partidos y soporte monolineal en `parseResultsText()`**: Los partidos `1..15` (incluidos `P.15`, `P 15`, `P-15`, `Pleno al 15`, `15.` y `1º..15º`) se localizan secuencialmente ignorando líneas puras de cabecera de jornada y soportando tanto el formato multilínea de Loterías como líneas compactas o tabuladas. Se añadieron también estilos `.light-theme #modal-import-results` en `css/light-theme.css`.
+
+---
+
 ## Recomendación de Flujo para la IA
 
 Cuando le pidas a una IA que retome el proyecto, la mejor instrucción es:
