@@ -27,7 +27,7 @@
     <!-- Tailwind CSS & Stylesheets -->
     <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/light-theme.css?v=20261217a">
+    <link rel="stylesheet" href="css/light-theme.css?v=20261217b">
 
     <!-- Firebase SDKs Compat -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -1305,12 +1305,17 @@
                         </div>
                     </div>
 
-                    <!-- Botón de recarga / sincronización -->
-                    <div class="pt-1 flex flex-wrap items-center gap-2">
-                        <button type="button" id="btn-sync-md-data" onclick="window.JornadasApp.refreshMDAnalysis(true)" class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-black transition shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-95">
+                    <!-- Botones de recarga / sincronización y disparo móvil del bot -->
+                    <div class="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <button type="button" id="btn-sync-md-data" onclick="window.JornadasApp.refreshMDAnalysis(true)" class="py-2 px-3 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-black transition shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-95">
                             <span id="btn-sync-md-spinner" class="hidden animate-spin text-sm">⏳</span>
                             <span id="btn-sync-md-icon" class="text-sm">🔄</span>
                             <span id="btn-sync-md-text">Actualizar / Sincronizar Ahora</span>
+                        </button>
+                        <button type="button" id="btn-mobile-cloud-md" onclick="window.JornadasApp.triggerMobileCloudMDBot()" class="py-2 px-3 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white text-xs font-black transition shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-95">
+                            <span id="btn-mobile-cloud-md-spinner" class="hidden animate-spin text-sm">⏳</span>
+                            <span id="btn-mobile-cloud-md-icon" class="text-sm">🚀</span>
+                            <span id="btn-mobile-cloud-md-text">Ejecutar Bot Ahora (Móvil)</span>
                         </button>
                     </div>
 
@@ -1350,25 +1355,67 @@
                     </div>
                 </div>
 
-                <!-- Contingencia directa para desplegables ocultos: pegar código fuente HTML (Ctrl+U) o texto -->
+                <!-- Opciones rápidas para Móvil (Android / iPhone) y extracción de desplegables sin Ctrl+U -->
                 <details id="md-manual-import-details" class="rounded-xl border border-cyan-500/30 bg-slate-900/60 p-2.5 text-xs space-y-2 group">
                     <summary class="font-bold text-slate-300 cursor-pointer flex items-center justify-between select-none">
                         <span class="flex items-center gap-1.5 text-cyan-300 group-hover:text-cyan-200 transition">
-                            <span>📂</span> ¿Análisis ocultos en desplegables? Pegar HTML (Ctrl+U) o texto
+                            <span>📱</span> Herramientas Móviles para Desplegables (sin ordenador ni Ctrl+U)
                         </span>
                         <span class="text-[10px] text-cyan-400 font-mono group-open:rotate-180 transition-transform">▼</span>
                     </summary>
-                    <div class="pt-2 text-slate-300 text-[11px] space-y-2 border-t border-slate-800/80">
-                        <p class="leading-snug text-slate-400">
-                            Si Mundo Deportivo muestra los análisis cerrados en desplegables y aún no ha corrido el bot horario, abre la página de Mundo Deportivo, pulsa <strong class="text-white">Ctrl+U</strong> (Ver código fuente), copia todo (<strong class="text-white">Ctrl+A</strong> y <strong class="text-white">Ctrl+C</strong>) y pégalo aquí: la app extraerá automáticamente los 15 desplegables ocultos para todos los socios.
-                        </p>
-                        <textarea id="md-manual-paste-textarea" rows="3" placeholder="Pega aquí el código fuente HTML (Ctrl+U) o el texto de los análisis de Mundo Deportivo..." class="w-full p-2 bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl font-mono text-[11px] text-white placeholder-slate-500 focus:outline-none"></textarea>
-                        <div class="flex items-center justify-between gap-2">
-                            <span id="md-manual-import-feedback" class="text-[11px] font-semibold text-cyan-400"></span>
-                            <button type="button" id="btn-manual-parse-md" onclick="window.JornadasApp.handleManualImportMD()" class="px-3.5 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-black transition shadow cursor-pointer shrink-0">
-                                🔍 Extraer Desplegables y Guardar
+                    <div class="pt-2 text-slate-300 text-[11px] space-y-2.5 border-t border-slate-800/80">
+                        <!-- Atajos móviles 1 toque -->
+                        <div class="space-y-1.5">
+                            <p class="leading-snug text-slate-400">
+                                <strong class="text-white">Opción A (Recomendada):</strong> Pulsa arriba <strong class="text-amber-400">🚀 Ejecutar Bot Ahora (Móvil)</strong>; el servidor extrae los 15 desplegables ocultos y esta pantalla se actualiza sola en ~25 s.
+                            </p>
+                            <p class="leading-snug text-slate-400">
+                                <strong class="text-white">Opción B (Copiar HTML en el móvil sin Ctrl+U):</strong>
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                                <button type="button" id="btn-md-copy-android-vs" onclick="window.JornadasApp.copyMDAndroidViewSource()" class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <span>🤖</span> Copiar view-source: (Android)
+                                </button>
+                                <button type="button" id="btn-md-copy-ios-bm" onclick="window.JornadasApp.copyMDIosBookmarklet()" class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <span>🍏</span> Marcador 1-Toque (iPhone)
+                                </button>
+                                <a href="https://www.mundodeportivo.com/servicios/quiniela" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                                    <span>🌐</span> Abrir Mundo Deportivo ↗
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Botón directo para leer portapapeles en RAM (sin colgar el móvil pegando 500 KB en el cuadro) -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-0.5">
+                            <button type="button" id="btn-md-paste-clipboard" onclick="window.JornadasApp.pasteAndExtractMDFromClipboard()" class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-black transition shadow flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+                                <span>📋</span> Pegar del Portapapeles y Extraer 15 Desplegables
+                            </button>
+                            <button type="button" id="btn-manual-parse-md" onclick="window.JornadasApp.handleManualImportMD()" class="py-2 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-black transition shadow cursor-pointer shrink-0">
+                                🔍 Analizar Cuadro
                             </button>
                         </div>
+
+                        <textarea id="md-manual-paste-textarea" rows="2" placeholder="O pega aquí manualmente el HTML / texto copiado..." class="w-full p-2 bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl font-mono text-[11px] text-white placeholder-slate-500 focus:outline-none"></textarea>
+
+                        <div id="md-manual-import-feedback" class="text-[11px] font-semibold text-cyan-400"></div>
+
+                        <!-- Configuración opcional de disparo en 1 clic sin salir de la app -->
+                        <details id="md-gh-token-details" class="rounded-lg border border-slate-800 bg-slate-950/70 p-2 text-[11px]">
+                            <summary class="cursor-pointer font-bold text-slate-400 hover:text-amber-400 select-none flex items-center justify-between">
+                                <span>🔑 Configurar disparo directo en 1 toque sin abrir GitHub (opcional)</span>
+                                <span id="md-gh-token-badge" class="text-[10px] font-mono text-slate-500">No configurado</span>
+                            </summary>
+                            <div class="pt-2 space-y-1.5 text-slate-400">
+                                <p class="text-[10px] leading-snug">
+                                    Si guardas un token de GitHub con permiso <code class="text-amber-300">workflow</code> (se guarda <strong>solo en este móvil</strong>, nunca en la nube), el botón <strong class="text-amber-400">🚀 Ejecutar Bot Ahora</strong> lanzará el scraper en segundo plano sin abrir ninguna pestaña.
+                                </p>
+                                <div class="flex items-center gap-1.5">
+                                    <input type="password" id="md-gh-token-input" placeholder="ghp_... o github_pat_..." class="flex-1 px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-white font-mono text-[11px] focus:outline-none focus:border-amber-400">
+                                    <button type="button" onclick="window.JornadasApp.saveMDGithubToken()" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] cursor-pointer">Guardar</button>
+                                    <button type="button" onclick="window.JornadasApp.clearMDGithubToken()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-[11px] cursor-pointer">Borrar</button>
+                                </div>
+                            </div>
+                        </details>
                     </div>
                 </details>
 
@@ -1529,7 +1576,7 @@
     <!-- Script Ordenación de Tablas Universal -->
     <script src="js/app-table-sorter.js"></script>
     <!-- Script Controlador de Resultados 2.0 -->
-    <script src="js/jornadas_2.js?v=20261217a"></script>
+    <script src="js/jornadas_2.js?v=20261217b"></script>
     <script>
         // Blindaje contra desplazamiento horizontal accidental en WebKit / Safari iOS
         window.addEventListener('DOMContentLoaded', () => {

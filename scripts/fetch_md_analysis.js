@@ -261,8 +261,11 @@ async function main() {
             // 3. Contiene datos verificados y completos
             const isSameJornada = targetJornadaNum && existingJNum && targetJornadaNum === existingJNum;
             const isFresh = ageHours < 12;
+            const commentsCount = (existing && Array.isArray(existing.matches))
+                ? existing.matches.filter(m => m && m.comment && m.comment.length > 25).length
+                : 0;
 
-            if (isSameJornada && isFresh && existing.available === true && existing.matchCountWithTarget >= 8 && Array.isArray(existing.matches) && existing.matches.length >= 14) {
+            if (isSameJornada && isFresh && existing.available === true && existing.matchCountWithTarget >= 8 && Array.isArray(existing.matches) && existing.matches.length >= 14 && commentsCount >= 12) {
                 console.log(`ℹ️ [MD Bot] Los análisis para la jornada ${existingJNum} ya están actualizados (hace ${ageHours.toFixed(1)}h).`);
                 console.log(`ℹ️ [MD Bot] Omitiendo descarga para evitar llamadas innecesarias (usa --force para forzar la actualización).`);
                 return;

@@ -2008,11 +2008,16 @@ class Jornadas2AppController {
         if (modal) {
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            this.updateMDGithubTokenBadge();
             this.refreshMDAnalysis(false);
         }
     }
 
     closeImportMDModal() {
+        if (this._mdCloudWatchTimer) {
+            clearInterval(this._mdCloudWatchTimer);
+            this._mdCloudWatchTimer = null;
+        }
         const modal = document.getElementById('modal-import-md');
         if (modal) {
             modal.classList.add('hidden');
@@ -2140,17 +2145,20 @@ class Jornadas2AppController {
         }
     }
 
-    async handleManualImportMD() {
+    async handleManualImportMD(directRawText = null) {
         const textarea = document.getElementById('md-manual-paste-textarea');
         const feedback = document.getElementById('md-manual-import-feedback');
         const btn = document.getElementById('btn-manual-parse-md');
-        if (!textarea) return;
+        const clipBtn = document.getElementById('btn-md-paste-clipboard');
 
-        const raw = textarea.value.trim();
+        const raw = (typeof directRawText === 'string' && directRawText.trim())
+            ? directRawText.trim()
+            : (textarea ? textarea.value.trim() : '');
+
         if (!raw) {
             if (feedback) {
                 feedback.className = 'text-[11px] font-semibold text-rose-400';
-                feedback.textContent = '⚠️ Pega primero el código fuente HTML (Ctrl+U) o el texto de Mundo Deportivo.';
+                feedback.textContent = '⚠️ No hay contenido para analizar. Copia primero el HTML o texto de Mundo Deportivo.';
             }
             return;
         }
@@ -2164,16 +2172,17 @@ class Jornadas2AppController {
         }
 
         if (btn) btn.disabled = true;
+        if (clipBtn) clipBtn.disabled = true;
         if (feedback) {
             feedback.className = 'text-[11px] font-semibold text-cyan-400';
-            feedback.textContent = '⏳ Extrayendo desplegables y sincronizando...';
+            feedback.textContent = '⏳ Extrayendo desplegables y sincronizando en la nube...';
         }
 
         try {
             const minJ = window.AppUtils.getMinTargetJornadaNum(this.jornadas || []);
             const parsed = window.AppUtils.parseMDAnalysisManualInput(raw, minJ || null);
             if (!parsed || !Array.isArray(parsed.matches) || parsed.matches.length < 14) {
-                throw new Error('No se detectaron al menos 14 análisis de partidos en el contenido pegado.');
+                throw new Error('No se detectaron al menos 14 análisis de partidos en el contenido copiado.');
             }
 
             if (typeof window.AppUtils.enrichMDWithLosillaAPI === 'function') {
@@ -2198,11 +2207,11 @@ class Jornadas2AppController {
                 sessionStorage.setItem('maulas_md_analysis', JSON.stringify(payload));
             } catch (e) {}
 
-            textarea.value = '';
+            if (textarea) textarea.value = '';
             const withComments = payload.matches.filter(m => m && m.comment).length;
             if (feedback) {
                 feedback.className = 'text-[11px] font-semibold text-emerald-400';
-                feedback.textContent = `✅ Extraídos ${payload.matches.length}/15 partidos (${withComments} con texto de análisis) y sincronizados en la nube.`;
+                feedback.textContent = `✅ Extraídos ${payload.matches.length}/15 partidos (${withComments} desplegables con texto) y publicados para todos los socios.`;
             }
             await this.refreshMDAnalysis(false);
         } catch (err) {
@@ -2213,7 +2222,230 @@ class Jornadas2AppController {
             }
         } finally {
             if (btn) btn.disabled = false;
+            if (clipBtn) clipBtn.disabled = false;
         }
+    }
+
+    async pasteAndExtractMDFromClipboard() {
+        const feedback = document.getElementById('md-manual-import-feedback');
+        const textarea = document.getElementById('md-manual-paste-textarea');
+        try {
+            if (!navigator.clipboard || typeof navigator.clipboard.readText !== 'function') {
+                throw new Error('Tu navegador requiere pegar manualmente en el cuadro inferior.');
+            }
+            const clipText = await navigator.clipboard.readText();
+            if (!clipText || !clipText.trim()) {
+                if (feedback) {
+                    feedback.className = 'text-[11px] font-semibold text-amber-400';
+                    feedback.textContent = '⚠️ El portapapeles está vacío. Copia primero la página o HTML de Mundo Deportivo.';
+                }
+                return;
+            }
+            // Procesar directamente en memoria RAM sin volcar 500 KB en el textarea móvil
+            await this.handleManualImportMD(clipText);
+        } catch (err) {
+            if (textarea) textarea.focus();
+            if (feedback) {
+                feedback.className = 'text-[11px] font-semibold text-amber-400';
+                feedback.textContent = 'ℹ️ Mantén pulsado el cuadro de texto inferior, toca "Pegar" y pulsa "🔍 Analizar Cuadro".';
+            }
+        }
+    }
+
+    async copyMDAndroidViewSource() {
+        const feedback = document.getElementById('md-manual-import-feedback');
+        const vsUrl = 'view-source:https://www.mundodeportivo.com/servicios/quiniela';
+        try {
+            await navigator.clipboard.writeText(vsUrl);
+            if (feedback) {
+                feedback.className = 'text-[11px] font-semibold text-emerald-400';
+                feedback.textContent = '✅ Enlace "view-source:" copiado. Pégalo en la barra de Chrome (Android) → Seleccionar todo → Copiar → vuelve aquí y toca "Pegar del Portapapeles".';
+            }
+        } catch (e) {
+            if (feedback) {
+                feedback.className = 'text-[11px] font-semibold text-amber-400';
+                feedback.textContent = `Copia esta dirección en Chrome Android: ${vsUrl}`;
+            }
+        }
+    }
+
+    async copyMDIosBookmarklet() {
+        const feedback = document.getElementById('md-manual-import-feedback');
+        const bookmarklet = "javascript:(function(){var h=document.documentElement.outerHTML;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(h).then(function(){alert('HTML con los 15 desplegables copiado. Vuelve a Pena Maulas y pulsa Pegar del Portapapeles.');}).catch(function(e){prompt('Copia este HTML:',h);});}else{var t=document.createElement('textarea');t.value=h;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();alert('HTML copiado. Vuelve a Pena Maulas.');}})();";
+        try {
+            await navigator.clipboard.writeText(bookmarklet);
+            if (feedback) {
+                feedback.className = 'text-[11px] font-semibold text-emerald-400';
+                feedback.textContent = '✅ Marcador 1-Toque copiado. Guárdalo una vez como favorito en Safari/Chrome, tócalo cuando estés en Mundo Deportivo y vuelve aquí para pulsar "Pegar del Portapapeles".';
+            }
+        } catch (e) {
+            if (feedback) {
+                feedback.className = 'text-[11px] font-semibold text-rose-400';
+                feedback.textContent = '❌ No se pudo copiar automáticamente el marcador al portapapeles.';
+            }
+        }
+    }
+
+    updateMDGithubTokenBadge() {
+        const badge = document.getElementById('md-gh-token-badge');
+        const input = document.getElementById('md-gh-token-input');
+        let hasToken = false;
+        try {
+            hasToken = Boolean(localStorage.getItem('maulas_gh_workflow_pat'));
+        } catch (e) {}
+        if (badge) {
+            badge.textContent = hasToken ? '✅ Activo en este móvil' : 'No configurado';
+            badge.className = hasToken ? 'text-[10px] font-mono text-emerald-400 font-bold' : 'text-[10px] font-mono text-slate-500';
+        }
+        if (input && hasToken) {
+            input.placeholder = 'Token guardado en este dispositivo (••••••••)';
+        }
+    }
+
+    saveMDGithubToken() {
+        const input = document.getElementById('md-gh-token-input');
+        const feedback = document.getElementById('md-manual-import-feedback');
+        if (!input || !input.value.trim()) return;
+        try {
+            localStorage.setItem('maulas_gh_workflow_pat', input.value.trim());
+            input.value = '';
+            this.updateMDGithubTokenBadge();
+            if (feedback) {
+                feedback.className = 'text-[11px] font-semibold text-emerald-400';
+                feedback.textContent = '✅ Token guardado localmente en este móvil. Ahora "🚀 Ejecutar Bot Ahora" funcionará en 1 toque sin salir de la app.';
+            }
+        } catch (e) {}
+    }
+
+    clearMDGithubToken() {
+        const feedback = document.getElementById('md-manual-import-feedback');
+        try {
+            localStorage.removeItem('maulas_gh_workflow_pat');
+            this.updateMDGithubTokenBadge();
+            if (feedback) {
+                feedback.className = 'text-[11px] font-semibold text-amber-400';
+                feedback.textContent = '🗑️ Token eliminado de este dispositivo.';
+            }
+        } catch (e) {}
+    }
+
+    async triggerMobileCloudMDBot() {
+        const btn = document.getElementById('btn-mobile-cloud-md');
+        const spinner = document.getElementById('btn-mobile-cloud-md-spinner');
+        const icon = document.getElementById('btn-mobile-cloud-md-icon');
+        const text = document.getElementById('btn-mobile-cloud-md-text');
+        const statusBox = document.getElementById('md-modal-status-feedback');
+
+        let baselineTs = 0;
+        try {
+            const cached = JSON.parse(sessionStorage.getItem('maulas_md_analysis') || 'null');
+            if (cached && cached.updatedAt) baselineTs = new Date(cached.updatedAt).getTime() || 0;
+        } catch (e) {}
+        if (!baselineTs) baselineTs = Date.now() - 2000;
+
+        let pat = '';
+        try { pat = localStorage.getItem('maulas_gh_workflow_pat') || ''; } catch (e) {}
+
+        if (btn) btn.disabled = true;
+        if (spinner) spinner.classList.remove('hidden');
+        if (icon) icon.classList.add('hidden');
+        if (text) text.textContent = 'Ejecutando bot...';
+
+        let dispatchedViaApi = false;
+        if (pat) {
+            try {
+                const apiRes = await fetch('https://api.github.com/repos/Maula-Web/maula-web.github.io/actions/workflows/update_data.yml/dispatches', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/vnd.github+json',
+                        'Authorization': `Bearer ${pat}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ ref: 'main' })
+                });
+                if (apiRes.status === 204 || apiRes.ok) {
+                    dispatchedViaApi = true;
+                    if (statusBox) {
+                        statusBox.textContent = '🚀 Bot lanzado en la nube en 1 toque. Esperando extracción de los 15 desplegables (~25 s)...';
+                    }
+                } else if (apiRes.status === 401 || apiRes.status === 403) {
+                    if (statusBox) {
+                        statusBox.textContent = '⚠️ El token guardado no tiene permiso "workflow". Abriendo disparador móvil de GitHub...';
+                    }
+                }
+            } catch (eApi) {
+                console.warn('[JornadasApp] Error disparando workflow vía API:', eApi.message);
+            }
+        }
+
+        if (!dispatchedViaApi) {
+            window.open('https://github.com/Maula-Web/maula-web.github.io/actions/workflows/update_data.yml', '_blank', 'noopener');
+            if (statusBox) {
+                statusBox.textContent = '📱 Toca "Run workflow" en la pestaña abierta. Esta ventana detectará los 15 desplegables automáticamente al terminar...';
+            }
+        }
+
+        this.watchMDCloudUpdate(baselineTs, 110000);
+    }
+
+    watchMDCloudUpdate(baselineTs, maxWaitMs = 110000) {
+        if (this._mdCloudWatchTimer) {
+            clearInterval(this._mdCloudWatchTimer);
+            this._mdCloudWatchTimer = null;
+        }
+        const btn = document.getElementById('btn-mobile-cloud-md');
+        const spinner = document.getElementById('btn-mobile-cloud-md-spinner');
+        const icon = document.getElementById('btn-mobile-cloud-md-icon');
+        const text = document.getElementById('btn-mobile-cloud-md-text');
+        const statusBox = document.getElementById('md-modal-status-feedback');
+        const startedAt = Date.now();
+
+        const stopWatch = (finalMsg = '') => {
+            if (this._mdCloudWatchTimer) {
+                clearInterval(this._mdCloudWatchTimer);
+                this._mdCloudWatchTimer = null;
+            }
+            if (btn) btn.disabled = false;
+            if (spinner) spinner.classList.add('hidden');
+            if (icon) icon.classList.remove('hidden');
+            if (text) text.textContent = 'Ejecutar Bot Ahora (Móvil)';
+            if (statusBox && finalMsg) statusBox.textContent = finalMsg;
+        };
+
+        this._mdCloudWatchTimer = setInterval(async () => {
+            const elapsedSec = Math.round((Date.now() - startedAt) / 1000);
+            if (Date.now() - startedAt > maxWaitMs) {
+                stopWatch('ℹ️ Tiempo de espera agotado. Si lanzaste el workflow, pulsa "🔄 Actualizar / Sincronizar Ahora".');
+                return;
+            }
+
+            try {
+                let freshDoc = null;
+                if (window.db && typeof window.db.collection === 'function') {
+                    const snap = await window.db.collection('config').doc('md_analysis').get();
+                    if (snap && snap.exists) freshDoc = snap.data();
+                }
+                if (!freshDoc) {
+                    const ghRes = await fetch(`https://raw.githubusercontent.com/Maula-Web/maula-web.github.io/main/datos_auxiliares/analisis_mundodeportivo.json?t=${Date.now()}`, { cache: 'no-store' });
+                    if (ghRes.ok) freshDoc = await ghRes.json();
+                }
+
+                const docTs = (freshDoc && freshDoc.updatedAt) ? (new Date(freshDoc.updatedAt).getTime() || 0) : 0;
+                if (freshDoc && docTs > baselineTs + 1500) {
+                    try { sessionStorage.setItem('maulas_md_analysis', JSON.stringify(freshDoc)); } catch (e) {}
+                    const commentsCount = Array.isArray(freshDoc.matches) ? freshDoc.matches.filter(m => m && m.comment).length : 0;
+                    await this.refreshMDAnalysis(false);
+                    stopWatch(`✅ ¡Bot finalizado! Jornada ${freshDoc.detectedJornadaNum || ''} recibida con ${commentsCount}/15 desplegables extraídos.`);
+                    return;
+                }
+
+                if (statusBox) {
+                    statusBox.textContent = `⏳ Esperando finalización del bot en la nube (${elapsedSec} s)...`;
+                }
+            } catch (ePoll) {
+                // Seguir comprobando en el siguiente ciclo
+            }
+        }, 5000);
     }
 
     openImportMatchesModal() {

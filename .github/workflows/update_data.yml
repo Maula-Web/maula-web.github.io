@@ -25,7 +25,11 @@ jobs:
       - name: Fetch External Data and MD Analysis
         run: |
           node scripts/fetch_external_data.js
-          node scripts/fetch_md_analysis.js
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            node scripts/fetch_md_analysis.js --force
+          else
+            node scripts/fetch_md_analysis.js
+          fi
 
       - name: Commit and Push changes
         run: |
