@@ -780,17 +780,179 @@ var AppUtils = (typeof window !== 'undefined' ? window.AppUtils : null) || {
         return false;
     },
 
+    decodeMDHtmlText(raw) {
+        if (!raw || typeof raw !== 'string') return '';
+        return raw
+            .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+            .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+            .replace(/<br\s*\/?>/gi, ' ')
+            .replace(/<\/p>/gi, ' ')
+            .replace(/<[^>]+>/g, ' ')
+            .replace(/&nbsp;/gi, ' ')
+            .replace(/&amp;/gi, '&')
+            .replace(/&quot;/gi, '"')
+            .replace(/&apos;|&#0*39;/gi, "'")
+            .replace(/&ordm;/gi, 'º')
+            .replace(/&ordf;/gi, 'ª')
+            .replace(/&aacute;/gi, 'á').replace(/&eacute;/gi, 'é').replace(/&iacute;/gi, 'í').replace(/&oacute;/gi, 'ó').replace(/&uacute;/gi, 'ú')
+            .replace(/&Aacute;/gi, 'Á').replace(/&Eacute;/gi, 'É').replace(/&Iacute;/gi, 'Í').replace(/&Oacute;/gi, 'Ó').replace(/&Uacute;/gi, 'Ú')
+            .replace(/&ntilde;/gi, 'ñ').replace(/&Ntilde;/gi, 'Ñ')
+            .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
+            .replace(/&#(\d+);/g, (_, d) => String.fromCharCode(parseInt(d, 10)))
+            .replace(/\s+/g, ' ')
+            .trim();
+    },
+
+    extractMDTeamsFromHeading(rawHeading, fallbackNum = null) {
+        const cleanTitle = this.decodeMDHtmlText(rawHeading);
+        if (!cleanTitle) return null;
+
+        let detectedNum = fallbackNum;
+        const leadNum = cleanTitle.match(/^(?:p(?:leno)?(?:\s*al)?[\.\-\s]*)?(\d{1,2})\s*[\.º°\)\-:]\s*/i);
+        if (leadNum) {
+            const parsedN = parseInt(leadNum[1], 10);
+            if (parsedN >= 1 && parsedN <= 15) detectedNum = parsedN;
+        }
+
+        const withoutPrefix = cleanTitle.replace(/^(?:pleno\s*al\s*15|p[\.\-_ ]?15|\d{1,2})\s*[\.º°\)\-:]?\s*/i, '').trim();
+        const sepMatch = withoutPrefix.match(/\s+(?:-|–|—|vs\.?)\s+|\s*-\s*/i);
+        if (!sepMatch) return null;
+
+        const parts = withoutPrefix.split(/\s+(?:–|—|vs\.?)\s+|\s*-\s*/i);
+        if (parts.length < 2) return null;
+
+        const rawHomePart = parts[0] || '';
+        const rawAwayPart = parts.slice(1).join('-') || '';
+
+        const hRankMatch = rawHomePart.match(/\((\d+)\s*º?\s*\)/);
+        const aRankMatch = rawAwayPart.match(/\((\d+)\s*º?\s*\)/);
+
+        const homeTeam = rawHomePart.replace(/\(.*?\)/g, '').trim();
+        const awayTeam = rawAwayPart.replace(/\(.*?\)/g, '').trim();
+        if (!homeTeam || !awayTeam || homeTeam.length > 45 || awayTeam.length > 45) return null;
+
+        return {
+            num: detectedNum,
+            home: homeTeam,
+            away: awayTeam,
+            homeRank: hRankMatch ? (hRankMatch[1] + 'º') : '',
+            awayRank: aRankMatch ? (aRankMatch[1] + 'º') : ''
+        };
+    },
+
+    extractMDBlockDetails(block, num) {
+        const dateMatch = block.match(/<(?:p|span|div)\b[^>]*\bclass=["'][^"']*\bdate\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:p|span|div)>/i);
+        let dateStr = dateMatch ? this.decodeMDHtmlText(dateMatch[1]) : '';
+        if (!dateStr) {
+            const inlineSched = this.decodeMDHtmlText(block).match(/\b((?:LUNES|MARTES|MI[EÉ]RCOLES|JUEVES|VIERNES|S[AÁ]BADO|DOMINGO)\s*,?\s*\d{1,2}:\d{2})\b/i);
+            if (inlineSched) dateStr = inlineSched[1].toUpperCase();
+        }
+
+        // Capturar todos los elementos .comment-element aunque estén ocultos con style="display:none", clase .closed o varios párrafos
+        const commentParts = [];
+        const commentRegex = /<(?:p|div|section)\b[^>]*\bclass=["'][^"']*\bcomment-element\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:p|div|section)>/gi;
+        let cm;
+        while ((cm = commentRegex.exec(block)) !== null) {
+            const cleaned = this.decodeMDHtmlText(cm[1]);
+            if (cleaned) commentParts.push(cleaned);
+        }
+
+        // Fallback para desplegables (<details>, .js-comment-all, .accordion-collapse, .collapse) cuyos párrafos <p> no lleven clase comment-element
+        if (commentParts.length === 0) {
+            const pRegex = /<p\b([^>]*)>([\s\S]*?)<\/p>/gi;
+            let pm;
+            while ((pm = pRegex.exec(block)) !== null) {
+                const attrs = pm[1] || '';
+                if (/\bclass=["'][^"']*\b(?:date|title)\b/i.test(attrs)) continue;
+                const txt = this.decodeMDHtmlText(pm[2]);
+                if (txt && txt.length >= 35 && !/^%\s*en\s*(?:quinielista|lae)/i.test(txt)) {
+                    commentParts.push(txt);
+                }
+            }
+        }
+
+        const comment = commentParts.join(' ').trim();
+
+        const qMatch = block.match(/%\s*en\s*quinielista[\s\S]{0,120}?<td[^>]*>\s*(\d+(?:[\.,]\d+)?)\s*%?\s*<\/td>\s*<td[^>]*>\s*(\d+(?:[\.,]\d+)?)\s*%?\s*<\/td>\s*<td[^>]*>\s*(\d+(?:[\.,]\d+)?)\s*%?\s*<\/td>/i);
+        const lMatch = block.match(/%\s*en\s*lae[\s\S]{0,120}?<td[^>]*>\s*([^<]+?)\s*<\/td>\s*<td[^>]*>\s*([^<]+?)\s*<\/td>\s*<td[^>]*>\s*([^<]+?)\s*<\/td>/i);
+        const rMatch = block.match(/probabilidad\s*real[\s\S]{0,120}?<td[^>]*>\s*(\d+(?:[\.,]\d+)?)\s*%?\s*<\/td>\s*<td[^>]*>\s*(\d+(?:[\.,]\d+)?)\s*%?\s*<\/td>\s*<td[^>]*>\s*(\d+(?:[\.,]\d+)?)\s*%?\s*<\/td>/i);
+
+        let recommended = '';
+        if (num === 15) {
+            const p15RecMatches = block.match(/<td\b[^>]*\bclass=["'][^"']*\bbg-blue\b[^"']*["'][^>]*>\s*([012M])\s*<\/td>/gi) || [];
+            if (p15RecMatches.length >= 2) {
+                const hRec = this.decodeMDHtmlText(p15RecMatches[0]);
+                const aRec = this.decodeMDHtmlText(p15RecMatches[1]);
+                if (hRec && aRec) recommended = `${hRec}-${aRec}`;
+            }
+            if (!recommended) {
+                const txtRec15 = this.decodeMDHtmlText(block).match(/(?:recomendado|pron[óo]stico)\s*:?\s*([012M]\s*-\s*[012M])/i);
+                if (txtRec15) recommended = txtRec15[1].replace(/\s+/g, '').toUpperCase();
+            }
+        } else {
+            const recRowMatch = block.match(/recomendado<\/th>([\s\S]*?)<\/tr>/i);
+            if (recRowMatch) {
+                const cells = recRowMatch[1].match(/<td\b[^>]*\bclass=["'][^"']*\bbg-blue\b[^"']*["'][^>]*>([\s\S]*?)<\/td>/gi) || [];
+                cells.forEach(c => {
+                    const val = this.decodeMDHtmlText(c);
+                    if (/^[1X2]$/i.test(val)) recommended += val.toUpperCase();
+                });
+            }
+            if (!recommended) {
+                const txtRec = this.decodeMDHtmlText(block).match(/(?:recomendado|pron[óo]stico(?:\s+md)?)\s*:?\s*\b([1X2]{1,2})\b/i);
+                if (txtRec) recommended = txtRec[1].toUpperCase();
+            }
+            if (!recommended && num < 15) {
+                const pReal = rMatch ? { '1': Math.round(parseFloat(rMatch[1])), 'X': Math.round(parseFloat(rMatch[2])), '2': Math.round(parseFloat(rMatch[3])) } : null;
+                const pQuin = qMatch ? { '1': Math.round(parseFloat(qMatch[1])), 'X': Math.round(parseFloat(qMatch[2])), '2': Math.round(parseFloat(qMatch[3])) } : null;
+                const p = pReal || pQuin;
+                if (p) {
+                    const maxVal = Math.max(p['1'] || 0, p['X'] || 0, p['2'] || 0);
+                    if (maxVal > 0) {
+                        if (p['1'] === maxVal) recommended = '1';
+                        else if (p['2'] === maxVal) recommended = '2';
+                        else if (p['X'] === maxVal) recommended = 'X';
+                    }
+                }
+            }
+        }
+
+        const parseLaeCell = (v) => {
+            if (!v) return NaN;
+            const cl = String(v).replace('%', '').replace(',', '.').trim();
+            return cl === '-' ? NaN : Math.round(parseFloat(cl));
+        };
+        const lae1 = lMatch ? parseLaeCell(lMatch[1]) : NaN;
+        const laeX = lMatch ? parseLaeCell(lMatch[2]) : NaN;
+        const lae2 = lMatch ? parseLaeCell(lMatch[3]) : NaN;
+
+        return {
+            schedule: dateStr,
+            comment,
+            percentages: {
+                quinielista: qMatch ? { '1': Math.round(parseFloat(qMatch[1])), 'X': Math.round(parseFloat(qMatch[2])), '2': Math.round(parseFloat(qMatch[3])) } : null,
+                lae: (!isNaN(lae1) && !isNaN(laeX) && !isNaN(lae2)) ? { '1': lae1, 'X': laeX, '2': lae2 } : null,
+                real: rMatch ? { '1': Math.round(parseFloat(rMatch[1])), 'X': Math.round(parseFloat(rMatch[2])), '2': Math.round(parseFloat(rMatch[3])) } : null
+            },
+            recommended: recommended || null
+        };
+    },
+
     parseMDAnalysisHTML(html) {
         if (!html || typeof html !== 'string') return null;
 
-        const jNumMatch = html.match(/<h2 class="title-ticket blue">\s*Jornada\s*<span class="js-num-jornada">(\d+)<\/span>/i);
+        // Detectar número de jornada (flexible ante clases extra o atributos ocultos)
+        const jNumMatch = html.match(/class=["'][^"']*\bjs-num-jornada\b[^"']*["'][^>]*>\s*(\d+)\s*</i)
+            || html.match(/<h[1-4]\b[^>]*\btitle-ticket\b[^>]*>[\s\S]{0,120}?Jornada\s*(?:<[^>]+>\s*)*(\d+)/i)
+            || html.match(/(?:Quiniela[\s\-–:]+)?Jornada\s*(\d{1,2})\b/i)
+            || html.match(/\bJ\.\s*(\d{1,2})\b/i);
         const jNum = jNumMatch ? jNumMatch[1] : null;
 
-        // Extraer horario de cierre específico de La Quiniela dentro de su propio <header> (evitando El Quinigol y La Primitiva)
+        // Extraer horario de cierre específico de La Quiniela dentro de su propio <header>
         let jClose = null;
-        const quinielaHeader = html.match(/<header[^>]*>\s*<h2>\s*<span>\s*LA QUINIELA\s*<\/span>[\s\S]*?<\/header>/i);
+        const quinielaHeader = html.match(/<header[^>]*>\s*<h[1-4][^>]*>\s*<span[^>]*>\s*LA QUINIELA\s*<\/span>[\s\S]*?<\/header>/i);
         if (quinielaHeader) {
-            const cleanHdr = quinielaHeader[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+            const cleanHdr = this.decodeMDHtmlText(quinielaHeader[0]);
             const mDay = cleanHdr.match(/((?:lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)\s+\d+\s*\([^)]+\))/i);
             if (mDay) jClose = mDay[1].trim();
         }
@@ -799,107 +961,217 @@ var AppUtils = (typeof window !== 'undefined' ? window.AppUtils : null) || {
             if (altClose) jClose = altClose[1].replace(/\s+/g, ' ').trim();
         }
 
-        const articleRegex = /<article class="comment-block js-comment-block[^"]*">([\s\S]*?)<\/article>/gi;
-        let matchArt;
         const analysisList = [];
         const seenNums = new Set();
 
-        while ((matchArt = articleRegex.exec(html)) !== null) {
-            const block = matchArt[1];
-            const titleMatch = block.match(/<h2 class="title-comment">([\s\S]*?)<\/h2>/i);
-            const headerNumMatch = block.match(/data-comment="(\d+)"/i);
-            const num = headerNumMatch ? parseInt(headerNumMatch[1], 10) : (analysisList.length + 1);
+        // ESTRATEGIA 1: Bloques <article|div|section|details class="...comment-block..."> (incluso cerrados con .closed o style="display:none")
+        const blockRegex = /<(article|div|section|details)\b[^>]*\bclass=["'][^"']*\b(?:js-)?comment-block\b[^"']*["'][^>]*>([\s\S]*?)<\/\1>/gi;
+        let matchArt;
+        while ((matchArt = blockRegex.exec(html)) !== null) {
+            const block = matchArt[2];
+            const headerNumMatch = block.match(/\bdata-comment=["'](\d+)["']/i) || block.match(/\bid=["']js-comment-(\d+)["']/i);
+            const titleMatch = block.match(/<(?:h[1-5]|summary|div)\b[^>]*\bclass=["'][^"']*\btitle-comment\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:h[1-5]|summary|div)>/i);
+            const candidateNum = headerNumMatch ? parseInt(headerNumMatch[1], 10) : (analysisList.length + 1);
+
+            const teamInfo = titleMatch ? this.extractMDTeamsFromHeading(titleMatch[1], candidateNum) : null;
+            if (!teamInfo) continue;
+
+            const num = (teamInfo.num >= 1 && teamInfo.num <= 15) ? teamInfo.num : candidateNum;
             if (num < 1 || num > 15 || seenNums.has(num)) continue;
-
-            let homeTeam = '';
-            let awayTeam = '';
-            let homeRank = '';
-            let awayRank = '';
-
-            if (titleMatch) {
-                const rawTitle = titleMatch[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-                const parts = rawTitle.split('-');
-                if (parts.length >= 2) {
-                    homeTeam = parts[0].replace(/^\d+[\.\s]*/, '').replace(/\(.*?\)/g, '').trim();
-                    awayTeam = parts.slice(1).join('-').replace(/\(.*?\)/g, '').trim();
-
-                    const hRankMatch = parts[0].match(/\((\d+)\s*º?\s*\)/);
-                    if (hRankMatch) homeRank = hRankMatch[1] + 'º';
-                    const aRankMatch = parts.slice(1).join('-').match(/\((\d+)\s*º?\s*\)/);
-                    if (aRankMatch) awayRank = aRankMatch[1] + 'º';
-                }
-            }
-
-            // Descartar bloques promocionales vacíos sin equipos
-            if (!homeTeam || !awayTeam) continue;
             seenNums.add(num);
 
-            const dateMatch = block.match(/<p class="date">([^<]+)<\/p>/i);
-            const dateStr = dateMatch ? dateMatch[1].trim() : '';
-
-            const commentMatch = block.match(/<p class="comment-element">([\s\S]*?)<\/p>/i);
-            const comment = commentMatch ? commentMatch[1].replace(/<[^>]+>/g, ' ').trim().replace(/\s+/g, ' ') : '';
-
-            const qMatch = block.match(/% en quinielista<\/th>\s*<td>(\d+)<\/td>\s*<td>(\d+)<\/td>\s*<td>(\d+)<\/td>/i);
-            const lMatch = block.match(/% en lae<\/th>\s*<td>([^<]+)<\/td>\s*<td>([^<]+)<\/td>\s*<td>([^<]+)<\/td>/i);
-            const rMatch = block.match(/probabilidad real<\/th>\s*<td>(\d+)<\/td>\s*<td>(\d+)<\/td>\s*<td>(\d+)<\/td>/i);
-
-            let recommended = '';
-            if (num === 15) {
-                const p15RecMatches = block.match(/<td class="bg-blue[^"]*">([012M])<\/td>/gi) || [];
-                if (p15RecMatches.length >= 2) {
-                    const hRec = p15RecMatches[0].replace(/<[^>]+>/g, '').trim();
-                    const aRec = p15RecMatches[1].replace(/<[^>]+>/g, '').trim();
-                    recommended = `${hRec}-${aRec}`;
-                }
-            } else {
-                const recRowMatch = block.match(/recomendado<\/th>([\s\S]*?)<\/tr>/i);
-                if (recRowMatch) {
-                    const cells = recRowMatch[1].match(/<td class="bg-blue[^"]*">([^<]*)<\/td>/gi) || [];
-                    cells.forEach(c => {
-                        const val = c.replace(/<[^>]+>/g, '').trim();
-                        if (val) recommended += val;
-                    });
-                }
-                if (!recommended && num < 15) {
-                    const pReal = rMatch ? { '1': parseInt(rMatch[1], 10), 'X': parseInt(rMatch[2], 10), '2': parseInt(rMatch[3], 10) } : null;
-                    const pQuin = qMatch ? { '1': parseInt(qMatch[1], 10), 'X': parseInt(qMatch[2], 10), '2': parseInt(qMatch[3], 10) } : null;
-                    const p = pReal || pQuin;
-                    if (p) {
-                        const maxVal = Math.max(p['1'] || 0, p['X'] || 0, p['2'] || 0);
-                        if (maxVal > 0) {
-                            if (p['1'] === maxVal) recommended = '1';
-                            else if (p['2'] === maxVal) recommended = '2';
-                            else if (p['X'] === maxVal) recommended = 'X';
-                        }
-                    }
-                }
-            }
-
+            const details = this.extractMDBlockDetails(block, num);
             analysisList.push({
                 num,
-                home: homeTeam,
-                away: awayTeam,
-                homeRank,
-                awayRank,
-                schedule: dateStr,
-                comment,
-                percentages: {
-                    quinielista: qMatch ? { '1': parseInt(qMatch[1], 10), 'X': parseInt(qMatch[2], 10), '2': parseInt(qMatch[3], 10) } : null,
-                    lae: (lMatch && lMatch[1] && lMatch[1].trim() !== '-' && !isNaN(parseInt(lMatch[1], 10)))
-                        ? { '1': parseInt(lMatch[1], 10), 'X': parseInt(lMatch[2], 10), '2': parseInt(lMatch[3], 10) }
-                        : null,
-                    real: rMatch ? { '1': parseInt(rMatch[1], 10), 'X': parseInt(rMatch[2], 10), '2': parseInt(rMatch[3], 10) } : null
-                },
-                recommended: recommended || null
+                home: teamInfo.home,
+                away: teamInfo.away,
+                homeRank: teamInfo.homeRank,
+                awayRank: teamInfo.awayRank,
+                ...details
             });
         }
 
-        if (!jNum || analysisList.length < 14) return null;
+        // ESTRATEGIA 2: Anclaje directo por desplegables #js-comment-1..15 o data-comment="1..15" (si el contenedor padre cambió de etiqueta/clase)
+        if (analysisList.length < 14 && (/js-comment-\d+/i.test(html) || /data-comment=["']\d+["']/i.test(html))) {
+            const positions = [];
+            const anchorRe = /\bdata-comment=["'](\d{1,2})["']/gi;
+            let am;
+            while ((am = anchorRe.exec(html)) !== null) {
+                const n = parseInt(am[1], 10);
+                if (n >= 1 && n <= 15) positions.push({ num: n, start: Math.max(0, am.index - 120) });
+            }
+            for (let i = 0; i < positions.length; i++) {
+                const { num, start } = positions[i];
+                if (seenNums.has(num)) continue;
+                const end = (i + 1 < positions.length) ? positions[i + 1].start : Math.min(html.length, start + 12000);
+                const slice = html.slice(start, end);
+                const titleMatch = slice.match(/<(?:h[1-5]|summary|div)\b[^>]*\btitle-comment\b[^>]*>([\s\S]*?)<\/(?:h[1-5]|summary|div)>/i)
+                    || slice.match(/<(?:h[1-5]|summary)\b[^>]*>([\s\S]*?)<\/(?:h[1-5]|summary)>/i);
+                const teamInfo = titleMatch ? this.extractMDTeamsFromHeading(titleMatch[1], num) : null;
+                if (!teamInfo) continue;
+                seenNums.add(num);
+                const details = this.extractMDBlockDetails(slice, num);
+                analysisList.push({
+                    num,
+                    home: teamInfo.home,
+                    away: teamInfo.away,
+                    homeRank: teamInfo.homeRank,
+                    awayRank: teamInfo.awayRank,
+                    ...details
+                });
+            }
+        }
+
+        // ESTRATEGIA 3: Desplegables editoriales HTML5 (<details><summary>...</summary>...</details>) o acordeones (.accordion-item / encabezados numerados 1..15)
+        if (analysisList.length < 14) {
+            const detailsRe = /<details\b[^>]*>([\s\S]*?)<\/details>/gi;
+            let dm;
+            while ((dm = detailsRe.exec(html)) !== null) {
+                const inner = dm[1];
+                const sumMatch = inner.match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/i);
+                if (!sumMatch) continue;
+                const teamInfo = this.extractMDTeamsFromHeading(sumMatch[1], null);
+                if (!teamInfo || !teamInfo.num || teamInfo.num < 1 || teamInfo.num > 15 || seenNums.has(teamInfo.num)) continue;
+                seenNums.add(teamInfo.num);
+                const bodyHtml = inner.slice(sumMatch.index + sumMatch[0].length);
+                const details = this.extractMDBlockDetails(bodyHtml, teamInfo.num);
+                if (!details.comment) {
+                    details.comment = this.decodeMDHtmlText(bodyHtml);
+                }
+                analysisList.push({
+                    num: teamInfo.num,
+                    home: teamInfo.home,
+                    away: teamInfo.away,
+                    homeRank: teamInfo.homeRank,
+                    awayRank: teamInfo.awayRank,
+                    ...details
+                });
+            }
+        }
+
+        if (analysisList.length < 14) {
+            // Acordeones basados en encabezados numerados (<h2>/<h3>/<h4>/<button class="accordion-button"> "1. Local - Visitante")
+            const headingRe = /<(h[2-4]|button|summary)\b[^>]*>([\s\S]{3,180}?)<\/\1>/gi;
+            const foundHeadings = [];
+            let hm;
+            while ((hm = headingRe.exec(html)) !== null) {
+                const plain = this.decodeMDHtmlText(hm[2]);
+                if (!/^(?:pleno\s*al\s*15|p[\.\-_ ]?15|\d{1,2}\s*[\.º°\)\-:])/i.test(plain)) continue;
+                const tInfo = this.extractMDTeamsFromHeading(hm[2], null);
+                if (tInfo && tInfo.num >= 1 && tInfo.num <= 15 && !seenNums.has(tInfo.num)) {
+                    foundHeadings.push({ teamInfo: tInfo, headerEnd: hm.index + hm[0].length, headerStart: hm.index });
+                }
+            }
+            if (foundHeadings.length >= 14) {
+                for (let i = 0; i < foundHeadings.length; i++) {
+                    const cur = foundHeadings[i];
+                    if (seenNums.has(cur.teamInfo.num)) continue;
+                    const nextStart = (i + 1 < foundHeadings.length) ? foundHeadings[i + 1].headerStart : Math.min(html.length, cur.headerEnd + 6000);
+                    const slice = html.slice(cur.headerEnd, nextStart);
+                    const details = this.extractMDBlockDetails(slice, cur.teamInfo.num);
+                    seenNums.add(cur.teamInfo.num);
+                    analysisList.push({
+                        num: cur.teamInfo.num,
+                        home: cur.teamInfo.home,
+                        away: cur.teamInfo.away,
+                        homeRank: cur.teamInfo.homeRank,
+                        awayRank: cur.teamInfo.awayRank,
+                        ...details
+                    });
+                }
+            }
+        }
+
+        if (analysisList.length < 14) return null;
         return {
-            detectedJornadaNum: String(jNum),
+            detectedJornadaNum: jNum ? String(jNum) : null,
             closingSchedule: jClose,
             matches: analysisList.sort((a, b) => a.num - b.num)
+        };
+    },
+
+    parseMDAnalysisManualInput(rawInput, fallbackJornadaNum = null) {
+        if (!rawInput || typeof rawInput !== 'string' || !rawInput.trim()) return null;
+        // 1. Si incluye etiquetas HTML (p. ej. "Ver código fuente" Ctrl+U con desplegables ocultos), usar el extractor HTML completo
+        if (/<(?:article|div|details|p|table|h2|span)\b/i.test(rawInput)) {
+            const parsedHtml = this.parseMDAnalysisHTML(rawInput);
+            if (parsedHtml && parsedHtml.matches && parsedHtml.matches.length >= 14) {
+                if (!parsedHtml.detectedJornadaNum && fallbackJornadaNum) {
+                    parsedHtml.detectedJornadaNum = String(fallbackJornadaNum);
+                }
+                return parsedHtml;
+            }
+        }
+
+        // 2. Fallback: Texto plano copiado directamente de la página
+        const lines = rawInput.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const jMatch = rawInput.match(/(?:Jornada|J\.)\s*(\d{1,2})\b/i);
+        const detectedJ = jMatch ? jMatch[1] : (fallbackJornadaNum ? String(fallbackJornadaNum) : null);
+
+        const headerIdxs = [];
+        lines.forEach((line, idx) => {
+            if (/^(?:pleno\s*al\s*15|p[\.\-_ ]?15|\d{1,2}\s*[\.º°\)])\s+/i.test(line)) {
+                const info = this.extractMDTeamsFromHeading(line, null);
+                if (info && info.num >= 1 && info.num <= 15 && !headerIdxs.some(h => h.info.num === info.num)) {
+                    headerIdxs.push({ idx, info });
+                }
+            }
+        });
+
+        if (headerIdxs.length < 14) return null;
+
+        const matches = headerIdxs.map((entry, i) => {
+            const endIdx = (i + 1 < headerIdxs.length) ? headerIdxs[i + 1].idx : Math.min(lines.length, entry.idx + 25);
+            const sub = lines.slice(entry.idx + 1, endIdx);
+            let schedule = '';
+            let recommended = null;
+            let quinPct = null;
+            let laePct = null;
+            let realPct = null;
+            const commentLines = [];
+
+            for (const sl of sub) {
+                if (!schedule && /^(?:lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)\s*,?\s*\d{1,2}:\d{2}$/i.test(sl)) {
+                    schedule = sl.toUpperCase();
+                    continue;
+                }
+                const qM = sl.match(/%\s*en\s*quinielista\s+(\d+)\s+(\d+)\s+(\d+)/i);
+                if (qM) { quinPct = { '1': parseInt(qM[1], 10), 'X': parseInt(qM[2], 10), '2': parseInt(qM[3], 10) }; continue; }
+                const lM = sl.match(/%\s*en\s*lae\s+(\d+)\s+(\d+)\s+(\d+)/i);
+                if (lM) { laePct = { '1': parseInt(lM[1], 10), 'X': parseInt(lM[2], 10), '2': parseInt(lM[3], 10) }; continue; }
+                const rM = sl.match(/probabilidad\s*real\s+(\d+)\s+(\d+)\s+(\d+)/i);
+                if (rM) { realPct = { '1': parseInt(rM[1], 10), 'X': parseInt(rM[2], 10), '2': parseInt(rM[3], 10) }; continue; }
+                const recM = sl.match(/^recomendado\s+([1X2]{1,2}|[012M]\s*-\s*[012M])$/i);
+                if (recM) { recommended = recM[1].replace(/\s+/g, '').toUpperCase(); continue; }
+                if (/^(?:1\s+X\s+2|tu\s+pron[óo]stico|evoluci[óo]n\s+durante|local|visitante)$/i.test(sl)) continue;
+                if (sl.length >= 25) commentLines.push(sl);
+            }
+
+            if (!recommended && entry.info.num < 15) {
+                const p = realPct || quinPct;
+                if (p) {
+                    const mx = Math.max(p['1'] || 0, p['X'] || 0, p['2'] || 0);
+                    if (mx > 0) recommended = p['1'] === mx ? '1' : (p['2'] === mx ? '2' : 'X');
+                }
+            }
+
+            return {
+                num: entry.info.num,
+                home: entry.info.home,
+                away: entry.info.away,
+                homeRank: entry.info.homeRank,
+                awayRank: entry.info.awayRank,
+                schedule,
+                comment: commentLines.join(' ').trim(),
+                percentages: { quinielista: quinPct, lae: laePct, real: realPct },
+                recommended
+            };
+        });
+
+        return {
+            detectedJornadaNum: detectedJ,
+            closingSchedule: null,
+            matches: matches.sort((a, b) => a.num - b.num)
         };
     },
 
@@ -1001,23 +1273,230 @@ var AppUtils = (typeof window !== 'undefined' ? window.AppUtils : null) || {
         };
     },
 
-    async scrapeMDLiveFromBrowser(candidateJornadas = [], existingStandings = null) {
+    async fetchMDFromLosillaDirectAPI(preferredJornadaNum = null, existingMatches = []) {
+        try {
+            let jNum = preferredJornadaNum ? parseInt(preferredJornadaNum, 10) : null;
+            let closingSchedule = null;
+
+            try {
+                const jMetaRes = await fetch('https://static.quinielista.es/quinielista/jornada_quiniela.json?t=' + Date.now(), { cache: 'no-store' });
+                if (jMetaRes.ok) {
+                    const jMeta = await jMetaRes.json();
+                    const actual = jMeta && jMeta.Quiniela && jMeta.Quiniela.jornada_actual;
+                    if (actual && actual.num && !jNum) {
+                        jNum = parseInt(actual.num, 10);
+                    }
+                    if (actual && actual.fechaFinPenyas && (!jNum || parseInt(actual.num, 10) === jNum)) {
+                        const dt = new Date(actual.fechaFinPenyas);
+                        if (!isNaN(dt.getTime())) {
+                            const dayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+                            const hh = String(dt.getHours()).padStart(2, '0');
+                            const mm = String(dt.getMinutes()).padStart(2, '0');
+                            closingSchedule = `${dayNames[dt.getDay()]} ${dt.getDate()} (${hh}:${mm})`;
+                        }
+                    }
+                }
+            } catch (eMeta) {}
+
+            if (!jNum || isNaN(jNum)) return null;
+
+            const [resP, resLae, resA, resH, resC] = await Promise.allSettled([
+                fetch(`https://api.eduardolosilla.es/v1/xml2/porcentajes?jornada=${jNum}`),
+                fetch(`https://api.eduardolosilla.es/v1/xml2/porcentajes_lae?jornada=${jNum}`),
+                fetch(`https://api.eduardolosilla.es/v1/xml2/analisis?jornada=${jNum}`),
+                fetch(`https://api.eduardolosilla.es/v1/xml2/horarios?jornada=${jNum}`),
+                fetch(`https://api.eduardolosilla.es/v1/xml2/comentarios?jornada=${jNum}`)
+            ]);
+
+            const byNum = new Map();
+            const ensureEntry = (n) => {
+                if (!byNum.has(n)) {
+                    byNum.set(n, {
+                        num: n,
+                        home: '',
+                        away: '',
+                        homeRank: '',
+                        awayRank: '',
+                        schedule: '',
+                        comment: '',
+                        percentages: { quinielista: null, lae: null, real: null },
+                        recommended: null
+                    });
+                }
+                return byNum.get(n);
+            };
+
+            if (resP.status === 'fulfilled' && resP.value.ok) {
+                const xmlP = await resP.value.text();
+                for (const m of xmlP.matchAll(/<partido\s+num="(\d+)"\s+local="([^"]*)"\s+visitante="([^"]*)"\s+porc_1="([^"]*)"\s+porc_X="([^"]*)"\s+porc_2="([^"]*)"/gi)) {
+                    const n = parseInt(m[1], 10);
+                    if (n < 1 || n > 15 || !m[2] || !m[3]) continue;
+                    const entry = ensureEntry(n);
+                    entry.home = m[2].trim();
+                    entry.away = m[3].trim();
+                    entry.percentages.quinielista = {
+                        '1': Math.round(parseFloat(m[4]) || 0),
+                        'X': Math.round(parseFloat(m[5]) || 0),
+                        '2': Math.round(parseFloat(m[6]) || 0)
+                    };
+                }
+            }
+
+            if (resLae.status === 'fulfilled' && resLae.value.ok) {
+                const xmlL = await resLae.value.text();
+                for (const m of xmlL.matchAll(/<partido\s+num="(\d+)"\s+local="([^"]*)"\s+visitante="([^"]*)"(?:\s+porc_1="([^"]*)"\s+porc_X="([^"]*)"\s+porc_2="([^"]*)")?/gi)) {
+                    const n = parseInt(m[1], 10);
+                    if (n < 1 || n > 15 || !m[2] || !m[3]) continue;
+                    const entry = ensureEntry(n);
+                    if (!entry.home) entry.home = m[2].trim();
+                    if (!entry.away) entry.away = m[3].trim();
+                    if (m[4] !== undefined && m[4] !== '') {
+                        entry.percentages.lae = {
+                            '1': Math.round(parseFloat(m[4]) || 0),
+                            'X': Math.round(parseFloat(m[5]) || 0),
+                            '2': Math.round(parseFloat(m[6]) || 0)
+                        };
+                    }
+                }
+            }
+
+            if (resA.status === 'fulfilled' && resA.value.ok) {
+                const xmlA = await resA.value.text();
+                for (const m of xmlA.matchAll(/<partido\s+num="(\d+)"\s+uno="(\d+)"\s+equis="(\d+)"\s+dos="(\d+)"(?:\s+base="([^"]*)")?/gi)) {
+                    const n = parseInt(m[1], 10);
+                    if (n < 1 || n > 15) continue;
+                    const entry = ensureEntry(n);
+                    entry.percentages.real = {
+                        '1': parseInt(m[2], 10) || 0,
+                        'X': parseInt(m[3], 10) || 0,
+                        '2': parseInt(m[4], 10) || 0
+                    };
+                    if (n < 15 && m[5] && /^[1X2]{1,2}$/i.test(m[5].trim())) {
+                        entry.recommended = m[5].trim().toUpperCase();
+                    }
+                }
+            }
+
+            const dayExpand = {
+                'LUN': 'LUNES', 'MAR': 'MARTES', 'MIE': 'MIÉRCOLES', 'MIÉ': 'MIÉRCOLES',
+                'JUE': 'JUEVES', 'VIE': 'VIERNES', 'SAB': 'SÁBADO', 'SÁB': 'SÁBADO', 'DOM': 'DOMINGO'
+            };
+            if (resH.status === 'fulfilled' && resH.value.ok) {
+                const xmlH = await resH.value.text();
+                for (const m of xmlH.matchAll(/<partido\s+num="(\d+)"\s+dia="([^"]*)"\s+hora="([^"]*)"/gi)) {
+                    const n = parseInt(m[1], 10);
+                    if (n < 1 || n > 15) continue;
+                    const entry = ensureEntry(n);
+                    const fullDay = dayExpand[(m[2] || '').toUpperCase().trim()] || (m[2] || '').toUpperCase().trim();
+                    entry.schedule = fullDay && m[3] ? `${fullDay}, ${m[3].trim()}` : (fullDay || m[3] || '');
+                }
+            }
+
+            if (resC.status === 'fulfilled' && resC.value.ok) {
+                const xmlC = await resC.value.text();
+                for (const m of xmlC.matchAll(/<partido\s+num="(\d+)"[^>]*>([\s\S]*?)<\/partido>/gi)) {
+                    const n = parseInt(m[1], 10);
+                    if (n < 1 || n > 15) continue;
+                    const txt = this.decodeMDHtmlText(m[2].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1'));
+                    if (txt) ensureEntry(n).comment = txt;
+                }
+            }
+
+            const list = Array.from(byNum.values())
+                .filter(e => e.home && e.away)
+                .sort((a, b) => a.num - b.num);
+
+            if (list.length < 14) return null;
+
+            // Conservar comentarios redactados y rankings si ya estaban sincronizados para esos mismos emparejamientos
+            list.forEach(item => {
+                const prev = (existingMatches || []).find(pm =>
+                    pm && (pm.num === item.num || (this.areMDTeamsSimilar(pm.home, item.home) && this.areMDTeamsSimilar(pm.away, item.away)))
+                );
+                if (prev && this.areMDTeamsSimilar(prev.home, item.home) && this.areMDTeamsSimilar(prev.away, item.away)) {
+                    if (!item.comment && prev.comment) item.comment = prev.comment;
+                    if (!item.homeRank && prev.homeRank) item.homeRank = prev.homeRank;
+                    if (!item.awayRank && prev.awayRank) item.awayRank = prev.awayRank;
+                    if (!item.recommended && prev.recommended) item.recommended = prev.recommended;
+                }
+                if (!item.recommended && item.num < 15) {
+                    const p = item.percentages.real || item.percentages.quinielista || item.percentages.lae;
+                    if (p) {
+                        const mx = Math.max(p['1'] || 0, p['X'] || 0, p['2'] || 0);
+                        if (mx > 0) item.recommended = p['1'] === mx ? '1' : (p['2'] === mx ? '2' : 'X');
+                    }
+                } else if (!item.recommended && item.num === 15) {
+                    const p = item.percentages.real || item.percentages.quinielista;
+                    if (p) {
+                        if ((p['1'] || 0) >= 55) item.recommended = '2-1';
+                        else if ((p['2'] || 0) >= 55) item.recommended = '1-2';
+                        else item.recommended = '1-1';
+                    }
+                }
+            });
+
+            return {
+                detectedJornadaNum: String(jNum),
+                closingSchedule,
+                matches: list
+            };
+        } catch (e) {
+            console.warn('[AppUtils] Error en fetchMDFromLosillaDirectAPI:', e.message);
+            return null;
+        }
+    },
+
+    async scrapeMDLiveFromBrowser(candidateJornadas = [], existingStandings = null, existingBest = null) {
         const mdUrl = 'https://www.mundodeportivo.com/servicios/quiniela';
+        const minTargetJ = this.getMinTargetJornadaNum(candidateJornadas);
+
+        // 1. Endpoint propio en Firebase Cloud Functions (descarga el HTML crudo del servidor antes de que el JS oculte desplegables)
+        try {
+            const cfCtrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+            const cfTimer = cfCtrl ? setTimeout(() => cfCtrl.abort(), 4500) : null;
+            const cfRes = await fetch('https://europe-west1-maulasweb.cloudfunctions.net/getMDAnalysis', {
+                signal: cfCtrl ? cfCtrl.signal : undefined,
+                cache: 'no-store'
+            });
+            if (cfTimer) clearTimeout(cfTimer);
+            if (cfRes.ok) {
+                const cfJson = await cfRes.json();
+                const parsedCf = (cfJson && cfJson.html)
+                    ? this.parseMDAnalysisHTML(cfJson.html)
+                    : (cfJson && cfJson.matches && cfJson.matches.length >= 14 ? cfJson : null);
+                if (parsedCf && parsedCf.matches && parsedCf.matches.length >= 14) {
+                    await this.enrichMDWithLosillaAPI(parsedCf);
+                    const payload = this.buildValidatedMDAnalysisPayload(parsedCf, candidateJornadas, existingStandings);
+                    if (payload) {
+                        if (typeof window !== 'undefined' && window.db && typeof window.db.collection === 'function') {
+                            try { await window.db.collection('config').doc('md_analysis').set(payload); } catch (eDb) {}
+                        }
+                        return payload;
+                    }
+                }
+            }
+        } catch (eCf) {
+            // Continuar silenciosamente con siguientes canales
+        }
+
+        // 2. Intentos sobre HTML crudo (tolerante a desplegables cerrados .closed / style="display:none")
         const attempts = [
             {
-                url: `https://r.jina.ai/${mdUrl}`,
-                headers: { 'X-Return-Format': 'html', 'X-No-Cache': 'true' }
+                url: `https://api.allorigins.win/raw?url=${encodeURIComponent(mdUrl)}`,
+                headers: {},
+                timeoutMs: 8000
             },
             {
-                url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(mdUrl)}`,
-                headers: {}
+                url: `https://r.jina.ai/${mdUrl}`,
+                headers: { 'X-Return-Format': 'html', 'X-No-Cache': 'true' },
+                timeoutMs: 7000
             }
         ];
 
         for (const attempt of attempts) {
             try {
                 const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-                const timer = ctrl ? setTimeout(() => ctrl.abort(), 14000) : null;
+                const timer = ctrl ? setTimeout(() => ctrl.abort(), attempt.timeoutMs || 8000) : null;
                 const res = await fetch(attempt.url, {
                     headers: attempt.headers,
                     signal: ctrl ? ctrl.signal : undefined,
@@ -1032,21 +1511,38 @@ var AppUtils = (typeof window !== 'undefined' ? window.AppUtils : null) || {
                     await this.enrichMDWithLosillaAPI(parsed);
                     const payload = this.buildValidatedMDAnalysisPayload(parsed, candidateJornadas, existingStandings);
                     if (payload) {
-                        // Persistir en Firestore (config/md_analysis) para que todos los socios y dispositivos reciban la versión fresca
                         if (typeof window !== 'undefined' && window.db && typeof window.db.collection === 'function') {
-                            try {
-                                await window.db.collection('config').doc('md_analysis').set(payload);
-                            } catch (eDb) {
-                                console.warn('[AppUtils] No se pudo persistir md_analysis en Firestore:', eDb.message);
-                            }
+                            try { await window.db.collection('config').doc('md_analysis').set(payload); } catch (eDb) {}
                         }
                         return payload;
                     }
                 }
             } catch (e) {
-                console.warn('[AppUtils] Intento de raspado en vivo fallido:', attempt.url, e.message);
+                console.warn('[AppUtils] Canal intermedio omitido:', attempt.url, e.message);
             }
         }
+
+        // 3. Canal directo oficial CORS-abierto (Eduardo Losilla / Quinielista, proveedor real del módulo de Mundo Deportivo),
+        //    conservando los textos de análisis ya sincronizados por el bot del servidor en Firestore / GitHub Raw
+        const prevMatches = (existingBest && Array.isArray(existingBest.matches)) ? existingBest.matches : [];
+        const directLosilla = await this.fetchMDFromLosillaDirectAPI(minTargetJ || null, prevMatches);
+        if (directLosilla && directLosilla.matches && directLosilla.matches.length >= 14) {
+            const payload = this.buildValidatedMDAnalysisPayload(directLosilla, candidateJornadas, existingStandings);
+            if (payload) {
+                const existingJ = existingBest ? (parseInt(existingBest.detectedJornadaNum, 10) || 0) : 0;
+                const newJ = parseInt(payload.detectedJornadaNum, 10) || 0;
+                const existingHasComments = prevMatches.filter(m => m && m.comment && m.comment.length > 20).length >= 10;
+                const newHasComments = payload.matches.filter(m => m && m.comment && m.comment.length > 20).length >= 10;
+                // No sobrescribir Firestore si ya teníamos los 15 comentarios narrativos de esta misma jornada y este canal solo refrescó porcentajes
+                if (typeof window !== 'undefined' && window.db && typeof window.db.collection === 'function') {
+                    if (newJ > existingJ || newHasComments || !existingHasComments) {
+                        try { await window.db.collection('config').doc('md_analysis').set(payload); } catch (eDb) {}
+                    }
+                }
+                return payload;
+            }
+        }
+
         return null;
     },
 
@@ -1163,9 +1659,21 @@ var AppUtils = (typeof window !== 'undefined' ? window.AppUtils : null) || {
         }
 
         if (shouldScrapeLive) {
-            const liveData = await this.scrapeMDLiveFromBrowser(jornadas, fallbackStandings);
-            if (liveData && (forceLive || scoreData(liveData) >= scoreData(best))) {
-                best = liveData;
+            const liveData = await this.scrapeMDLiveFromBrowser(jornadas, fallbackStandings, best);
+            if (liveData) {
+                const bestComments = (best && Array.isArray(best.matches)) ? best.matches.filter(m => m && m.comment).length : 0;
+                const liveComments = Array.isArray(liveData.matches) ? liveData.matches.filter(m => m && m.comment).length : 0;
+                const sameJornada = best && String(best.detectedJornadaNum) === String(liveData.detectedJornadaNum);
+                // Si es la misma jornada y best ya tenía los textos narrativos de los desplegables, fusionar porcentajes frescos conservando textos
+                if (sameJornada && bestComments > liveComments) {
+                    liveData.matches = liveData.matches.map(lm => {
+                        const bm = best.matches.find(x => x.num === lm.num);
+                        return bm ? { ...lm, comment: lm.comment || bm.comment, homeRank: lm.homeRank || bm.homeRank, awayRank: lm.awayRank || bm.awayRank } : lm;
+                    });
+                }
+                if (forceLive || scoreData(liveData) >= scoreData(best)) {
+                    best = liveData;
+                }
             }
         }
 

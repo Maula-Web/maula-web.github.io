@@ -2,8 +2,8 @@ name: Actualizar Datos Loterías
 
 on:
   schedule:
-    # Se ejecuta cada 2 horas en minuto no congestionado (:23) de lunes a viernes (1-5)
-    - cron: '23 */2 * * 1-5'
+    # Se ejecuta cada hora en minuto no congestionado (:23) de lunes a domingo para capturar análisis y desplegables apenas se publiquen
+    - cron: '23 * * * *'
   workflow_dispatch:
     # Permite ejecución manual
 

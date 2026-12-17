@@ -1954,6 +1954,19 @@ Se eliminaron los umbrales variables y se homogeneizó en toda la plataforma la 
 
 ---
 
+## 80. EXTRACCIÓN DE ANÁLISIS DE MUNDO DEPORTIVO OCULTOS EN DESPLEGABLES Y CANAL EN VIVO MULTICAPA (`AppUtils`, `fetch_md_analysis.js` y `jornadas_2.js`)
+- **Diagnóstico Previo**:
+  1. **Ocultación cliente en desplegables en Mundo Deportivo**: En `https://www.mundodeportivo.com/servicios/quiniela`, los 15 textos de análisis vienen en el HTML del servidor dentro de `<article class="comment-block js-comment-block">` → `<div class="body js-comment-all" id="js-comment-1..15">`, pero su script cliente (`index_new2_unmin.js`) ejecuta `$(".js-comment-all").hide()` (`display: none`) y añade `.closed`, ocultándolos en desplegables.
+  2. **Fallo de proxies intermedios desde el navegador (`scrapeMDLiveFromBrowser` en `js/utils.js`)**: `r.jina.ai` recibía fragmentos `<esi:include>` sin expandir y descartaba nodos ocultos con `display: none` / `.closed` (`0` partidos), mientras que `api.codetabs.com` devolvía HTTP 521.
+  3. **Expresiones regulares rígidas y cron limitado**: `parseMDAnalysisHTML()` y `scrapeMDAnalysis()` exigían etiquetas literales sin atributos ni clases extra (p. ej. `<p class="comment-element">` exacto), no cubrían estructuras `<details><summary>` ni acordeones de artículos editoriales, `scripts/fetch_md_analysis.js` conservaba un respaldo fijo `[23, 24, 25, 26, 27]` y `.github/workflows/update_data.yml` corría únicamente cada 2 horas de lunes a viernes (`1-5`).
+- **Solución Implementada (`js/utils.js`, `scripts/fetch_md_analysis.js`, `functions/index.js`, `.github/workflows/update_data.yml`, `jornadas_2.html`, `js/jornadas_2.js`, `css/light-theme.css`)**:
+  - **Extractor HTML multi-estrategia inmune a desplegables cerrados (`AppUtils.parseMDAnalysisHTML`, `extractMDBlockDetails`, `decodeMDHtmlText`)**: Captura bloques `.comment-block` / `.js-comment-block` con cualquier orden de clases (`.closed`, `.hidden`) o `style="display:none"`, incluye anclaje secundario directo por `data-comment="1..15"` / `#js-comment-1..15`, soporte para etiquetas `<details><summary>` y acordeones basados en encabezados numerados `1..15`, extracción de múltiples párrafos y decodificación completa de entidades HTML. Unificado entre cliente y servidor (`scripts/fetch_md_analysis.js`).
+  - **Canal directo en vivo sin bloqueo CORS (`AppUtils.fetchMDFromLosillaDirectAPI` + Cloud Function `exports.getMDAnalysis`)**: Se añadió `getMDAnalysis` en `functions/index.js` y conexión directa en vivo contra las APIs oficiales con CORS abierto (`Access-Control-Allow-Origin: *`) de Eduardo Losilla (`jornada_quiniela.json`, `v1/xml2/porcentajes`, `porcentajes_lae`, `analisis`, `horarios` y `comentarios`), fusionando porcentajes y signos recomendados en tiempo real sin perder jamás los textos narrativos sincronizados en Firestore (`config/md_analysis`) y GitHub Raw.
+  - **Contingencia manual instantánea para desplegables (`handleManualImportMD`)**: Incorporada sección en `#modal-import-md` (`jornadas_2.html` / `js/jornadas_2.js`) con soporte Dual Oscuro/Claro para pegar código fuente HTML (`Ctrl+U`, con todos los desplegables cerrados incluidos) o texto y sincronizarlo en `config/md_analysis` para todos los socios.
+  - **Automatización horaria 24/7**: Eliminado el array fijo `[23..27]` en `scripts/fetch_md_analysis.js` y ampliado `update_data.yml` a ejecución horaria de lunes a domingo (`23 * * * *`).
+
+---
+
 ## Recomendación de Flujo para la IA
 
 Cuando le pidas a una IA que retome el proyecto, la mejor instrucción es:

@@ -2140,6 +2140,82 @@ class Jornadas2AppController {
         }
     }
 
+    async handleManualImportMD() {
+        const textarea = document.getElementById('md-manual-paste-textarea');
+        const feedback = document.getElementById('md-manual-import-feedback');
+        const btn = document.getElementById('btn-manual-parse-md');
+        if (!textarea) return;
+
+        const raw = textarea.value.trim();
+        if (!raw) {
+            if (feedback) {
+                feedback.className = 'text-[11px] font-semibold text-rose-400';
+                feedback.textContent = '⚠️ Pega primero el código fuente HTML (Ctrl+U) o el texto de Mundo Deportivo.';
+            }
+            return;
+        }
+
+        if (!window.AppUtils || typeof window.AppUtils.parseMDAnalysisManualInput !== 'function') {
+            if (feedback) {
+                feedback.className = 'text-[11px] font-semibold text-rose-400';
+                feedback.textContent = '❌ El motor de extracción no está disponible.';
+            }
+            return;
+        }
+
+        if (btn) btn.disabled = true;
+        if (feedback) {
+            feedback.className = 'text-[11px] font-semibold text-cyan-400';
+            feedback.textContent = '⏳ Extrayendo desplegables y sincronizando...';
+        }
+
+        try {
+            const minJ = window.AppUtils.getMinTargetJornadaNum(this.jornadas || []);
+            const parsed = window.AppUtils.parseMDAnalysisManualInput(raw, minJ || null);
+            if (!parsed || !Array.isArray(parsed.matches) || parsed.matches.length < 14) {
+                throw new Error('No se detectaron al menos 14 análisis de partidos en el contenido pegado.');
+            }
+
+            if (typeof window.AppUtils.enrichMDWithLosillaAPI === 'function') {
+                await window.AppUtils.enrichMDWithLosillaAPI(parsed);
+            }
+
+            let existingStandings = null;
+            try {
+                const cached = JSON.parse(sessionStorage.getItem('maulas_md_analysis') || 'null');
+                if (cached && cached.standings) existingStandings = cached.standings;
+            } catch (e) {}
+
+            const payload = window.AppUtils.buildValidatedMDAnalysisPayload(parsed, this.jornadas || [], existingStandings);
+            if (!payload) {
+                throw new Error('No se pudo validar el análisis extraído.');
+            }
+
+            if (window.db && typeof window.db.collection === 'function') {
+                await window.db.collection('config').doc('md_analysis').set(payload);
+            }
+            try {
+                sessionStorage.setItem('maulas_md_analysis', JSON.stringify(payload));
+            } catch (e) {}
+
+            textarea.value = '';
+            const withComments = payload.matches.filter(m => m && m.comment).length;
+            if (feedback) {
+                feedback.className = 'text-[11px] font-semibold text-emerald-400';
+                feedback.textContent = `✅ Extraídos ${payload.matches.length}/15 partidos (${withComments} con texto de análisis) y sincronizados en la nube.`;
+            }
+            await this.refreshMDAnalysis(false);
+        } catch (err) {
+            console.error('[JornadasApp] Error en importación manual MD:', err);
+            if (feedback) {
+                feedback.className = 'text-[11px] font-semibold text-rose-400';
+                feedback.textContent = '❌ ' + err.message;
+            }
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    }
+
     openImportMatchesModal() {
         const modal = document.getElementById('modal-import-matches');
         const step1 = document.getElementById('import-matches-step-1');

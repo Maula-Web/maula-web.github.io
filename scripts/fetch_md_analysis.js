@@ -106,131 +106,44 @@ function areTeamsSimilar(teamA, teamB) {
     return false;
 }
 
-async function scrapeMDAnalysis() {
-    console.log('🔍 [MD Bot] Consultando análisis oficial en Mundo Deportivo...');
+async function scrapeMDAnalysis(preferredJornadaNum = null) {
+    console.log('🔍 [MD Bot] Consultando análisis oficial en Mundo Deportivo (incluidos desplegables ocultos)...');
+    const { AppUtils } = require('../js/utils');
     const url = 'https://www.mundodeportivo.com/servicios/quiniela';
     const res = await fetch(url, {
-        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0.0.0 Safari/537.36' }
+        headers: {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            'Accept-Language': 'es-ES,es;q=0.9'
+        }
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} al conectar con Mundo Deportivo`);
 
     const html = await res.text();
 
-    // Detección de jornada y cierre específico de La Quiniela
-    const jNumMatch = html.match(/<h2 class="title-ticket blue">\s*Jornada\s*<span class="js-num-jornada">(\d+)<\/span>/i);
-    const jNum = jNumMatch ? jNumMatch[1] : null;
-
-    // Detección precisa de cierre de La Quiniela dentro de su propio <header> (evitar capturar El Quinigol o La Primitiva)
-    let jClose = null;
-    const quinielaHeader = html.match(/<header[^>]*>\s*<h2>\s*<span>\s*LA QUINIELA\s*<\/span>[\s\S]*?<\/header>/i);
-    if (quinielaHeader) {
-        const cleanHdr = quinielaHeader[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-        const mDay = cleanHdr.match(/((?:lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)\s+\d+\s*\([^)]+\))/i);
-        if (mDay) jClose = mDay[1].trim();
-    }
-    if (!jClose) {
-        const altClose = html.match(/Horario de CIERRE[\s\S]{0,120}?de La Quiniela[\s\S]{0,600}?((?:lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)\s+\d+\s*\([^)]+\))/i);
-        if (altClose) jClose = altClose[1].replace(/\s+/g, ' ').trim();
+    // Usar el extractor unificado multi-estrategia inmune a desplegables cerrados (.closed, display:none, <details>, acordeones)
+    if (AppUtils && typeof AppUtils.parseMDAnalysisHTML === 'function') {
+        const parsed = AppUtils.parseMDAnalysisHTML(html);
+        if (parsed && Array.isArray(parsed.matches) && parsed.matches.length >= 14) {
+            if (typeof AppUtils.enrichMDWithLosillaAPI === 'function') {
+                await AppUtils.enrichMDWithLosillaAPI(parsed);
+            }
+            return parsed;
+        }
     }
 
-    const articleRegex = /<article class="comment-block js-comment-block[^"]*">([\s\S]*?)<\/article>/gi;
-    let matchArt;
-    const analysisList = [];
-
-    while ((matchArt = articleRegex.exec(html)) !== null) {
-        const block = matchArt[1];
-        
-        const titleMatch = block.match(/<h2 class="title-comment">([\s\S]*?)<\/h2>/i);
-        const headerNumMatch = block.match(/data-comment="(\d+)"/i);
-        const num = headerNumMatch ? parseInt(headerNumMatch[1], 10) : (analysisList.length + 1);
-        if (num < 1 || num > 15) continue;
-
-        let homeTeam = '';
-        let awayTeam = '';
-        let homeRank = '';
-        let awayRank = '';
-
-        if (titleMatch) {
-            const rawTitle = titleMatch[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-            // Formato típico: "1. RAYO (13º) - ATH.CLUB (14º)" o "1. BETIS (4 º ) - RAYO (16 º )"
-            const parts = rawTitle.split('-');
-            if (parts.length >= 2) {
-                homeTeam = parts[0].replace(/^\d+[\.\s]*/, '').replace(/\(.*?\)/g, '').trim();
-                awayTeam = parts.slice(1).join('-').replace(/\(.*?\)/g, '').trim();
-
-                const hRankMatch = parts[0].match(/\((\d+)\s*º?\s*\)/);
-                if (hRankMatch) homeRank = hRankMatch[1] + 'º';
-                const aRankMatch = parts.slice(1).join('-').match(/\((\d+)\s*º?\s*\)/);
-                if (aRankMatch) awayRank = aRankMatch[1] + 'º';
-            }
+    // Respaldo directo contra API oficial Eduardo Losilla si la portada HTML de MD estuviera en mantenimiento
+    if (AppUtils && typeof AppUtils.fetchMDFromLosillaDirectAPI === 'function') {
+        const fallbackLosilla = await AppUtils.fetchMDFromLosillaDirectAPI(preferredJornadaNum);
+        if (fallbackLosilla && Array.isArray(fallbackLosilla.matches) && fallbackLosilla.matches.length >= 14) {
+            return fallbackLosilla;
         }
-
-        // Descartar bloques promocionales finales sin equipos
-        if (!homeTeam || !awayTeam) continue;
-
-        const dateMatch = block.match(/<p class="date">([^<]+)<\/p>/i);
-        const dateStr = dateMatch ? dateMatch[1].trim() : '';
-
-        const commentMatch = block.match(/<p class="comment-element">([\s\S]*?)<\/p>/i);
-        const comment = commentMatch ? commentMatch[1].trim().replace(/\s+/g, ' ') : '';
-
-        const qMatch = block.match(/% en quinielista<\/th>\s*<td>(\d+)<\/td>\s*<td>(\d+)<\/td>\s*<td>(\d+)<\/td>/i);
-        const lMatch = block.match(/% en lae<\/th>\s*<td>([^<]+)<\/td>\s*<td>([^<]+)<\/td>\s*<td>([^<]+)<\/td>/i);
-        const rMatch = block.match(/probabilidad real<\/th>\s*<td>(\d+)<\/td>\s*<td>(\d+)<\/td>\s*<td>(\d+)<\/td>/i);
-
-        let recommended = '';
-        if (num === 15) {
-            const p15RecMatches = block.match(/<td class="bg-blue[^"]*">([012M])<\/td>/gi) || [];
-            if (p15RecMatches.length >= 2) {
-                const hRec = p15RecMatches[0].replace(/<[^>]+>/g, '').trim();
-                const aRec = p15RecMatches[1].replace(/<[^>]+>/g, '').trim();
-                recommended = `${hRec}-${aRec}`;
-            }
-        } else {
-            const recRowMatch = block.match(/recomendado<\/th>([\s\S]*?)<\/tr>/i);
-            if (recRowMatch) {
-                const cells = recRowMatch[1].match(/<td class="bg-blue[^"]*">([^<]*)<\/td>/gi) || [];
-                cells.forEach(c => {
-                    const val = c.replace(/<[^>]+>/g, '').trim();
-                    if (val) recommended += val;
-                });
-            }
-            if (!recommended && num < 15) {
-                const pReal = rMatch ? { '1': parseInt(rMatch[1], 10), 'X': parseInt(rMatch[2], 10), '2': parseInt(rMatch[3], 10) } : null;
-                const pQuin = qMatch ? { '1': parseInt(qMatch[1], 10), 'X': parseInt(qMatch[2], 10), '2': parseInt(qMatch[3], 10) } : null;
-                const p = pReal || pQuin;
-                if (p) {
-                    const maxVal = Math.max(p['1'] || 0, p['X'] || 0, p['2'] || 0);
-                    if (maxVal > 0) {
-                        if (p['1'] === maxVal) recommended = '1';
-                        else if (p['2'] === maxVal) recommended = '2';
-                        else if (p['X'] === maxVal) recommended = 'X';
-                    }
-                }
-            }
-        }
-
-        analysisList.push({
-            num,
-            home: homeTeam,
-            away: awayTeam,
-            homeRank,
-            awayRank,
-            schedule: dateStr,
-            comment,
-            percentages: {
-                quinielista: qMatch ? { '1': parseInt(qMatch[1], 10), 'X': parseInt(qMatch[2], 10), '2': parseInt(qMatch[3], 10) } : null,
-                lae: (lMatch && lMatch[1] !== '-') ? { '1': parseInt(lMatch[1], 10), 'X': parseInt(lMatch[2], 10), '2': parseInt(lMatch[3], 10) } : null,
-                real: rMatch ? { '1': parseInt(rMatch[1], 10), 'X': parseInt(rMatch[2], 10), '2': parseInt(rMatch[3], 10) } : null
-            },
-            recommended: recommended || null
-        });
     }
 
     return {
-        detectedJornadaNum: jNum,
-        closingSchedule: jClose,
-        matches: analysisList
+        detectedJornadaNum: null,
+        closingSchedule: null,
+        matches: []
     };
 }
 
@@ -307,7 +220,7 @@ async function main() {
             const { QuinielaService } = require('../js/quiniela-service');
             if (QuinielaService && typeof QuinielaService.fetchUpcomingFromEduardoLosilla === 'function') {
                 console.log('🔄 [MD Bot] La caché local no contiene jornadas futuras vigentes. Consultando Eduardo Losilla...');
-                const liveUpcoming = await QuinielaService.fetchUpcomingFromEduardoLosilla([23, 24, 25, 26, 27]);
+                const liveUpcoming = await QuinielaService.fetchUpcomingFromEduardoLosilla();
                 if (Array.isArray(liveUpcoming) && liveUpcoming.length > 0) {
                     targetJornadas = liveUpcoming;
                     fs.writeFileSync(cacheJornadasPath, JSON.stringify(liveUpcoming, null, 2), 'utf8');
@@ -366,7 +279,7 @@ async function main() {
     // 1. Extraer análisis de Mundo Deportivo
     let mdData = null;
     try {
-        mdData = await scrapeMDAnalysis();
+        mdData = await scrapeMDAnalysis(targetJornadaNum);
         console.log(`✅ [MD Bot] Extraídos ${mdData.matches.length} análisis de Mundo Deportivo.`);
         console.log(`ℹ️ [MD Bot] Jornada detectada en web: ${mdData.detectedJornadaNum || 'N/A'} | Cierre: ${mdData.closingSchedule || 'N/A'}`);
     } catch (e) {

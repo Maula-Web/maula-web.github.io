@@ -3673,3 +3673,46 @@ html.light-theme #md-analysis-sidebar .bg-slate-900 {
     background-color: #f8fafc !important;
     border-color: #cbd5e1 !important;
 }
+
+/* Botón de sincronización e importación manual de desplegables en Modal Mundo Deportivo (Modo Claro) */
+.light-theme #modal-import-md #btn-sync-md-data,
+[data-theme="light"] #modal-import-md #btn-sync-md-data {
+    background: linear-gradient(to right, #0891b2, #2563eb) !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+}
+
+.light-theme #modal-import-md #btn-sync-md-data span,
+.light-theme #modal-import-md #btn-manual-parse-md,
+[data-theme="light"] #modal-import-md #btn-sync-md-data span,
+[data-theme="light"] #modal-import-md #btn-manual-parse-md {
+    color: #ffffff !important;
+}
+
+.light-theme #modal-import-md #md-manual-import-details,
+[data-theme="light"] #modal-import-md #md-manual-import-details {
+    background-color: #f0fdfa !important;
+    border-color: #67e8f9 !important;
+}
+
+.light-theme #modal-import-md #md-manual-import-details summary span,
+[data-theme="light"] #modal-import-md #md-manual-import-details summary span {
+    color: #0e7490 !important;
+}
+
+.light-theme #modal-import-md #md-manual-import-details p,
+[data-theme="light"] #modal-import-md #md-manual-import-details p {
+    color: #334155 !important;
+}
+
+.light-theme #modal-import-md #md-manual-import-details strong,
+[data-theme="light"] #modal-import-md #md-manual-import-details strong {
+    color: #0f172a !important;
+}
+
+.light-theme #modal-import-md #md-manual-paste-textarea,
+[data-theme="light"] #modal-import-md #md-manual-paste-textarea {
+    background-color: #ffffff !important;
+    border-color: #94a3b8 !important;
+    color: #0f172a !important;
+}

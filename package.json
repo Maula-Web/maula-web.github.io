@@ -1,6 +1,6 @@
 {
     "name": "peña-maulas",
-    "version": "2.70.0",
+    "version": "2.71.0",
     "private": true,
     "dependencies": {
         "@google-cloud/firestore": "^9.2.0",

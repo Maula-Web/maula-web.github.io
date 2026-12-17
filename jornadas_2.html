@@ -27,7 +27,7 @@
     <!-- Tailwind CSS & Stylesheets -->
     <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/light-theme.css?v=20261213b">
+    <link rel="stylesheet" href="css/light-theme.css?v=20261217a">
 
     <!-- Firebase SDKs Compat -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -327,7 +327,7 @@
     <script src="js/firebase-init.js"></script>
     <script src="js/db-service.js"></script>
     <script src="js/auth.js"></script>
-    <script src="js/utils.js?v=20261202a"></script>
+    <script src="js/utils.js?v=20261217a"></script>
     <script src="js/scoring.js"></script>
     <script src="js/telegram-service.js?v=20261105c"></script>
     <script src="js/dice-service.js"></script>
@@ -1350,6 +1350,28 @@
                     </div>
                 </div>
 
+                <!-- Contingencia directa para desplegables ocultos: pegar código fuente HTML (Ctrl+U) o texto -->
+                <details id="md-manual-import-details" class="rounded-xl border border-cyan-500/30 bg-slate-900/60 p-2.5 text-xs space-y-2 group">
+                    <summary class="font-bold text-slate-300 cursor-pointer flex items-center justify-between select-none">
+                        <span class="flex items-center gap-1.5 text-cyan-300 group-hover:text-cyan-200 transition">
+                            <span>📂</span> ¿Análisis ocultos en desplegables? Pegar HTML (Ctrl+U) o texto
+                        </span>
+                        <span class="text-[10px] text-cyan-400 font-mono group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="pt-2 text-slate-300 text-[11px] space-y-2 border-t border-slate-800/80">
+                        <p class="leading-snug text-slate-400">
+                            Si Mundo Deportivo muestra los análisis cerrados en desplegables y aún no ha corrido el bot horario, abre la página de Mundo Deportivo, pulsa <strong class="text-white">Ctrl+U</strong> (Ver código fuente), copia todo (<strong class="text-white">Ctrl+A</strong> y <strong class="text-white">Ctrl+C</strong>) y pégalo aquí: la app extraerá automáticamente los 15 desplegables ocultos para todos los socios.
+                        </p>
+                        <textarea id="md-manual-paste-textarea" rows="3" placeholder="Pega aquí el código fuente HTML (Ctrl+U) o el texto de los análisis de Mundo Deportivo..." class="w-full p-2 bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl font-mono text-[11px] text-white placeholder-slate-500 focus:outline-none"></textarea>
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="md-manual-import-feedback" class="text-[11px] font-semibold text-cyan-400"></span>
+                            <button type="button" id="btn-manual-parse-md" onclick="window.JornadasApp.handleManualImportMD()" class="px-3.5 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-black transition shadow cursor-pointer shrink-0">
+                                🔍 Extraer Desplegables y Guardar
+                            </button>
+                        </div>
+                    </div>
+                </details>
+
                 <!-- Ayuda de terminal / automatización -->
                 <details class="rounded-xl border border-slate-800 bg-slate-900/60 p-2.5 text-xs space-y-2 group">
                     <summary class="font-bold text-slate-300 cursor-pointer flex items-center justify-between select-none">
@@ -1507,7 +1529,7 @@
     <!-- Script Ordenación de Tablas Universal -->
     <script src="js/app-table-sorter.js"></script>
     <!-- Script Controlador de Resultados 2.0 -->
-    <script src="js/jornadas_2.js?v=20261213a"></script>
+    <script src="js/jornadas_2.js?v=20261217a"></script>
     <script>
         // Blindaje contra desplazamiento horizontal accidental en WebKit / Safari iOS
         window.addEventListener('DOMContentLoaded', () => {

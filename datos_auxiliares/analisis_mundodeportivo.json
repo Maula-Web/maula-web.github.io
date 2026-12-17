@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T18:59:42.405Z",
+  "updatedAt": "2026-12-17T07:08:01.049Z",
   "available": true,
   "matchCountWithTarget": 15,
   "isMidweek": false,
@@ -21,11 +21,15 @@
           "2": 12,
           "X": 20
         },
-        "lae": null,
+        "lae": {
+          "1": 65,
+          "2": 13,
+          "X": 22
+        },
         "real": {
           "1": 62,
-          "2": 17,
-          "X": 21
+          "2": 18,
+          "X": 20
         }
       },
       "recommended": "1"
@@ -40,15 +44,19 @@
       "comment": "Puado tuvo dos oportunidades desde los once metros para tumbar al Celta en el descuento. Radu paró el primero tras adelantarse y el segundo intento se fue por encima del larguero. Este 1-1 dejó al Espanyol con su tercer empate seguido. Eder Sarabia sigue invicto tras seis jornadas y sus jugadores juegan ahora con más ambición que pegada. Este sábado visitan a un Valencia que les pisa los talones, a un punto, y que sostuvo un 2-2 con diez en el Metropolitano. Son seis compromisos sin perder entre Liga y Copa para los ´ches´. A Javier Aguirre se le resiste el triunfo liguero en Mestalla. Ganar en casa, es ahora una prioridad y supondría, además, adelantar a un rival directo.",
       "percentages": {
         "quinielista": {
-          "1": 46,
-          "2": 18,
+          "1": 48,
+          "2": 16,
           "X": 36
         },
-        "lae": null,
+        "lae": {
+          "1": 51,
+          "2": 16,
+          "X": 33
+        },
         "real": {
           "1": 44,
-          "2": 28,
-          "X": 28
+          "2": 27,
+          "X": 29
         }
       },
       "recommended": "1X"
@@ -64,10 +72,14 @@
       "percentages": {
         "quinielista": {
           "1": 21,
-          "2": 45,
-          "X": 34
+          "2": 46,
+          "X": 33
         },
-        "lae": null,
+        "lae": {
+          "1": 22,
+          "2": 47,
+          "X": 31
+        },
         "real": {
           "1": 32,
           "2": 41,
@@ -87,10 +99,14 @@
       "percentages": {
         "quinielista": {
           "1": 90,
-          "2": 4,
-          "X": 6
+          "2": 3,
+          "X": 7
         },
-        "lae": null,
+        "lae": {
+          "1": 85,
+          "2": 6,
+          "X": 9
+        },
         "real": {
           "1": 85,
           "2": 6,
@@ -110,10 +126,14 @@
       "percentages": {
         "quinielista": {
           "1": 71,
-          "2": 12,
-          "X": 17
+          "2": 11,
+          "X": 18
         },
-        "lae": null,
+        "lae": {
+          "1": 71,
+          "2": 13,
+          "X": 16
+        },
         "real": {
           "1": 59,
           "2": 18,
@@ -132,14 +152,18 @@
       "comment": "Seis jornadas sin conocer la victoria, con cuatro derrotas y dos empates, mantienen al Celta atascado en la quinta plaza por la cola. Su último compromiso fue un 1-1 en el campo del Espanyol, en el que se salvó de la derrota porque Javi Puado desperdició un penalti por duplicado en el tiempo de descuento. Hasta Vigo viajará el Atlético, tercero, que también anda a la caza de un triunfo liguero: encadena tres citas sin ganar, con un empate y dos derrotas. Pese a ello, el equipo de Simeone presume de ser el segundo mejor visitante del campeonato, con siete victorias y dos derrotas lejos de casa.",
       "percentages": {
         "quinielista": {
-          "1": 9,
+          "1": 7,
           "2": 74,
-          "X": 17
+          "X": 19
         },
-        "lae": null,
+        "lae": {
+          "1": 13,
+          "2": 66,
+          "X": 21
+        },
         "real": {
-          "1": 24,
-          "2": 49,
+          "1": 23,
+          "2": 50,
           "X": 27
         }
       },
@@ -155,11 +179,15 @@
       "comment": "Cinco jornadas sin perder ya avalan al Alavés, noveno, como un rival incómodo para cualquiera en LaLiga. El equipo babazorro llega de dos igualadas consecutivas, 2-2 en casa ante el Espanyol y 3-3 en el campo del Levante. En Mendizorroza presenta un saldo de cuatro triunfos, dos empates y dos derrotas. Hasta Vitoria se desplaza un Elche penúltimo, que arrastra seis jornadas sin conocer la victoria, con cuatro derrotas en ese tramo. El mal rumbo costó el puesto al técnico Anselmi. Desde entonces el banquillo franjiverde lo ocupa de forma interina Pepe Contreras, que se estrenó el viernes pasado con un 1-1 en el campo del Sevilla.",
       "percentages": {
         "quinielista": {
-          "1": 65,
-          "2": 13,
-          "X": 22
+          "1": 67,
+          "2": 12,
+          "X": 21
         },
-        "lae": null,
+        "lae": {
+          "1": 65,
+          "2": 11,
+          "X": 24
+        },
         "real": {
           "1": 53,
           "2": 21,
@@ -178,14 +206,18 @@
       "comment": "Riazor se prepara para otra noche grande en el regreso del Deportivo a Primera. El equipo de Antonio Hidalgo, undécimo, vuelve a jugar ante su afición después de igualar a uno con el Athletic Club. En su estadio acumula dos victorias, cuatro empates y dos derrotas. Enfrente llega un Real Madrid que no puede permitirse tropiezos. Los blancos rescataron un 1-1 en San Mamés en su última visita, y son los terceros mejores visitantes del campeonato, con 19 puntos de 27 posibles. El último duelo entre ambos se remonta a 2017 y acabó con un 0-3 para los madrileños.",
       "percentages": {
         "quinielista": {
-          "1": 4,
+          "1": 3,
           "2": 88,
-          "X": 8
+          "X": 9
         },
-        "lae": null,
+        "lae": {
+          "1": 8,
+          "2": 82,
+          "X": 10
+        },
         "real": {
-          "1": 10,
-          "2": 75,
+          "1": 9,
+          "2": 76,
           "X": 15
         }
       },
@@ -201,11 +233,15 @@
       "comment": "Una cita de la parte noble de Segunda División reúne en El Plantío a dos aspirantes al ascenso. El Burgos, que abre la zona de play-off desde la sexta plaza, llega con el recuerdo fresco de la derrota por 1-0 en Son Moix ante el Mallorca, aunque ante su gente su rendimiento es formidable: siete victorias, dos empates y un único revés. Quien se atreve a asaltar ese fortín es el Girona, cuarto y a solo un punto de distancia. El equipo de Quique Álvarez ha puntuado en cuatro de las cinco últimas jornadas, con tres triunfos en ese tramo, y vuelve a salir de casa tras rescatar un 0-0 en Granada.",
       "percentages": {
         "quinielista": {
-          "1": 32,
-          "2": 33,
+          "1": 34,
+          "2": 31,
           "X": 35
         },
-        "lae": null,
+        "lae": {
+          "1": 34,
+          "2": 31,
+          "X": 35
+        },
         "real": {
           "1": 33,
           "2": 38,
@@ -224,15 +260,19 @@
       "comment": "Un nuevo choque de altura en la parte noble de Segunda División tiene como protagonista al Castellón, líder y en un estado de gracia incuestionable: siete triunfos y dos empates en las nueve últimas jornadas. El equipo de Pablo Hernández no sabe lo que es perder desde el 11 de octubre y va a por su cuarta victoria consecutiva. Su nuevo examen llega ante el Granada, tercero en la clasificación, que intenta reencontrarse con el triunfo después de tres jornadas sin ganar, con dos igualadas y un revés. La última de ellas fue el 0-0 que firmó en casa frente al Girona.",
       "percentages": {
         "quinielista": {
-          "1": 80,
-          "2": 7,
-          "X": 13
+          "1": 78,
+          "2": 6,
+          "X": 16
         },
-        "lae": null,
+        "lae": {
+          "1": 67,
+          "2": 12,
+          "X": 21
+        },
         "real": {
           "1": 66,
-          "2": 13,
-          "X": 21
+          "2": 14,
+          "X": 20
         }
       },
       "recommended": "1"
@@ -247,11 +287,15 @@
       "comment": "El Ceuta ha empatado las dos últimas jornadas y, a pesar de acumular once sin ganar, parece que va dejando atrás la losa de ser colista destacado. En casa, demás, ha competido la mayoría de sus apariciones. En la más reciente empató con el Albacete y la anterior vendió cara la derrota ante el Almería. El Eibar, por su parte, ha entrado en crisis. Un triunfo en diez fechas, con cinco empates incluidos, es un botín modesto para mantenerse en plaza de playoff. Está fuera de los seis primeros, aunque es de los primeros actuando de visitante. Ha puntuado en cinco de nueve salidas, ganando cuatro de ellas. Para cubrirse.",
       "percentages": {
         "quinielista": {
-          "1": 23,
-          "2": 48,
-          "X": 29
+          "1": 20,
+          "2": 52,
+          "X": 28
         },
-        "lae": null,
+        "lae": {
+          "1": 16,
+          "2": 61,
+          "X": 23
+        },
         "real": {
           "1": 28,
           "2": 45,
@@ -274,7 +318,11 @@
           "2": 28,
           "X": 38
         },
-        "lae": null,
+        "lae": {
+          "1": 31,
+          "2": 34,
+          "X": 35
+        },
         "real": {
           "1": 48,
           "2": 24,
@@ -293,15 +341,19 @@
       "comment": "Dos clubes que quieren aspirar a la zona alta, pero la irregularidad y la inconsistencia los mantiene lejos de la sexta plaza. El Sporting arrancará la jornada a cinco puntos, en gran parte por sellar una mala racha de seis partidos sin ganar. En Gijón, dos derrotas y un empate en sus últimas tres apariciones. Esta vez recibe al Leganés, todavía más abajo tras una trayectoria muy irregular. De visitante, cinco salidas perdidas de las seis últimas. Uno de los motivos, la defensa. Es la quinta más goleada de la categoría, dato que no se compensa con la llegada de Morata ni los cambios de entrenador.",
       "percentages": {
         "quinielista": {
-          "1": 55,
-          "2": 16,
+          "1": 56,
+          "2": 15,
           "X": 29
         },
-        "lae": null,
+        "lae": {
+          "1": 60,
+          "2": 13,
+          "X": 27
+        },
         "real": {
           "1": 47,
-          "2": 25,
-          "X": 28
+          "2": 24,
+          "X": 29
         }
       },
       "recommended": "1X"
@@ -320,7 +372,11 @@
           "2": 23,
           "X": 33
         },
-        "lae": null,
+        "lae": {
+          "1": 42,
+          "2": 24,
+          "X": 34
+        },
         "real": {
           "1": 43,
           "2": 27,
@@ -340,10 +396,14 @@
       "percentages": {
         "quinielista": {
           "1": 5,
-          "2": 47,
-          "X": 41
+          "2": 44,
+          "X": 44
         },
-        "lae": null,
+        "lae": {
+          "1": 6,
+          "2": 40,
+          "X": 47
+        },
         "real": {
           "1": 22,
           "2": 25,

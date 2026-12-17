@@ -489,6 +489,32 @@ exports.getQuinielaResults = onRequest(
 );
 
 // ============================================================
+// 6b. OBTENER HTML CRUDO DE ANÁLISIS MUNDO DEPORTIVO (SIN BLOQUEO DE DESPLEGABLES)
+// ============================================================
+exports.getMDAnalysis = onRequest(
+    { region: 'europe-west1', cors: true },
+    async (req, res) => {
+        try {
+            const mdRes = await fetch('https://www.mundodeportivo.com/servicios/quiniela', {
+                headers: {
+                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0.0.0 Safari/537.36',
+                    'Accept': 'text/html,application/xhtml+xml'
+                }
+            });
+            if (!mdRes.ok) {
+                res.status(mdRes.status).json({ success: false, error: `HTTP ${mdRes.status}` });
+                return;
+            }
+            const html = await mdRes.text();
+            res.status(200).json({ success: true, fetchedAt: new Date().toISOString(), html });
+        } catch (err) {
+            console.error('[getMDAnalysis] Error:', err);
+            res.status(500).json({ success: false, error: err.message });
+        }
+    }
+);
+
+// ============================================================
 // 7. AUTO-IMPORTACIÓN CRON DESATENDIDA
 //    Se ejecuta automáticamente los domingos a las 23:30 y lunes 09:00.
 //    Si la jornada activa aún no tiene resultados y ya hay escrutinio,
