@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T07:08:01.049Z",
+  "updatedAt": "2026-12-17T19:49:21.598Z",
   "available": true,
   "matchCountWithTarget": 15,
   "isMidweek": false,
@@ -11,15 +11,15 @@
       "num": 1,
       "home": "SEVILLA",
       "away": "RACING S.",
-      "homeRank": "5º",
-      "awayRank": "10º",
+      "homeRank": "",
+      "awayRank": "",
       "schedule": "SÁBADO, 14:00",
-      "comment": "Zabiri ya dio un aviso en La Cartuja. Su gol puso por delante al Racing ante el Betis y los cántabros regresan a la capital andaluza con aquel 1-1 como aval. La visita al Ramón Sánchez-Pizjuán, que abre la jornada 17 de Liga este sábado, enfrenta al décimo con un Sevilla que antes de despedir 2026 está a cinco puntos de la cuarta plaza. Los de Luis García Plaza llevan cinco jornadas sin perder, aunque el empate a cero de Elche cortó dos triunfos consecutivos. En su última cita en casa, los hispalenses le metieron seis al Málaga. Ahora les toca medir su pegada frente al conjunto de José Alberto López, que ha concedido treinta y seis tantos en dieciséis partidos y tendrá que cerrar espacios para frustrar otra tarde de goles en Nervión.",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 68,
-          "2": 12,
-          "X": 20
+          "1": 69,
+          "2": 10,
+          "X": 21
         },
         "lae": {
           "1": 65,
@@ -27,9 +27,9 @@
           "X": 22
         },
         "real": {
-          "1": 62,
-          "2": 18,
-          "X": 20
+          "1": 64,
+          "2": 15,
+          "X": 21
         }
       },
       "recommended": "1"
@@ -38,15 +38,15 @@
       "num": 2,
       "home": "VALENCIA",
       "away": "ESPANYOL",
-      "homeRank": "15º",
-      "awayRank": "13º",
+      "homeRank": "",
+      "awayRank": "",
       "schedule": "SÁBADO, 16:15",
-      "comment": "Puado tuvo dos oportunidades desde los once metros para tumbar al Celta en el descuento. Radu paró el primero tras adelantarse y el segundo intento se fue por encima del larguero. Este 1-1 dejó al Espanyol con su tercer empate seguido. Eder Sarabia sigue invicto tras seis jornadas y sus jugadores juegan ahora con más ambición que pegada. Este sábado visitan a un Valencia que les pisa los talones, a un punto, y que sostuvo un 2-2 con diez en el Metropolitano. Son seis compromisos sin perder entre Liga y Copa para los ´ches´. A Javier Aguirre se le resiste el triunfo liguero en Mestalla. Ganar en casa, es ahora una prioridad y supondría, además, adelantar a un rival directo.",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 48,
-          "2": 16,
-          "X": 36
+          "1": 46,
+          "2": 17,
+          "X": 37
         },
         "lae": {
           "1": 51,
@@ -54,26 +54,26 @@
           "X": 33
         },
         "real": {
-          "1": 44,
+          "1": 43,
           "2": 27,
-          "X": 29
+          "X": 30
         }
       },
-      "recommended": "1X"
+      "recommended": "1"
     },
     {
       "num": 3,
       "home": "OSASUNA",
       "away": "VILLARREAL",
-      "homeRank": "12º",
-      "awayRank": "8º",
+      "homeRank": "",
+      "awayRank": "",
       "schedule": "SÁBADO, 18:30",
-      "comment": "Quince de los diecinueve puntos de Osasuna llevan el sello de El Sadar. Allí, donde apenas ha recibido cuatro goles en ocho partidos, Jagoba Arrasate busca respuesta al 5-0 del Bernabéu, que cortó una serie de cuatro jornadas sin perder. La visita del Villarreal pone a prueba esa solidez. El ´submarino´ acumula seis triunfos entre todas las competiciones y ha sumado de tres en tres en sus últimas citas ligueras. Pépé y Gueye firmaron el 2-0 al Rayo que dejó al equipo de Iñigo Pérez a un punto de la sexta plaza, en poder de la Real Sociedad. A los ´rojillos´ les toca obligar al visitante a jugar con menos espacios de los que encontró en casa y evitar que el encuentro se convierta en un intercambio de golpes.",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 21,
-          "2": 46,
-          "X": 33
+          "1": 22,
+          "2": 45,
+          "X": 32
         },
         "lae": {
           "1": 22,
@@ -86,21 +86,21 @@
           "X": 27
         }
       },
-      "recommended": "1X2"
+      "recommended": "2"
     },
     {
       "num": 4,
       "home": "BARCELONA",
       "away": "R.SOCIEDAD",
-      "homeRank": "1º",
-      "awayRank": "6º",
+      "homeRank": "",
+      "awayRank": "",
       "schedule": "SÁBADO, 21:00",
-      "comment": "Oyarzabal cerró de penalti un 2-0 al Getafe que dio aire a la Real Sociedad tras dos derrotas. Carlos Soler había abierto el marcador de un triunfo que sostiene a los donostiarras en la sexta plaza antes de visitar el Camp Nou. Allí les espera un Barcelona que viene de marcarle seis al Málaga y aventaja en ocho puntos al Real Madrid. Con dieciséis victorias en diecisiete jornadas disputadas, el bloque de Hansi Flick suma 68 tantos y prolonga una rareza estadística. Sus 52 citas ligueras sin empatar, con 45 triunfos y siete derrotas, son récord entre las cinco grandes ligas europeas. Pellegrino Matarazzo tiene un precedente al que agarrarse, el 2-1 de enero en Anoeta. Repetirlo a domicilio exige discutirle el balón al favorito.",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 90,
-          "2": 3,
-          "X": 7
+          "1": 93,
+          "2": 2,
+          "X": 5
         },
         "lae": {
           "1": 85,
@@ -108,9 +108,9 @@
           "X": 9
         },
         "real": {
-          "1": 85,
-          "2": 6,
-          "X": 9
+          "1": 79,
+          "2": 5,
+          "X": 16
         }
       },
       "recommended": "1"
@@ -119,15 +119,15 @@
       "num": 5,
       "home": "RAYO",
       "away": "MÁLAGA",
-      "homeRank": "14º",
-      "awayRank": "20º",
+      "homeRank": "",
+      "awayRank": "",
       "schedule": "DOMINGO, 14:00",
-      "comment": "Cinco puntos y un relevo en el banquillo. Con ese balance comparece en Vallecas un Málaga que persigue su primer triunfo desde que volvió a Primera. La salida de Juanfran Funes se acordó tras el 6-1 de Sevilla y el Barça castigó después a los blanquiazules con otro golpe (0-6). Enfrente, Beñat San José busca recuperar al Rayo que batió a Betis y Levante. Aquellas victorias dieron paso a un 0-5 contra el Athletic, con la grada vacía, y a un 2-0 en Villarreal. La sequía franjirroja y los doce tantos recibidos por el colista en sus dos últimas citas dibujan un duelo en el que ambos tienen cuentas pendientes con las áreas. A los boquerones, últimos tras 16 jornadas, les urge que cada pérdida no se convierta en una ocasión local.",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 71,
-          "2": 11,
-          "X": 18
+          "1": 75,
+          "2": 9,
+          "X": 16
         },
         "lae": {
           "1": 71,
@@ -135,26 +135,26 @@
           "X": 16
         },
         "real": {
-          "1": 59,
+          "1": 57,
           "2": 18,
-          "X": 23
+          "X": 25
         }
       },
-      "recommended": "1X"
+      "recommended": "1"
     },
     {
       "num": 6,
       "home": "CELTA",
       "away": "AT.MADRID",
-      "homeRank": "16º",
-      "awayRank": "3º",
+      "homeRank": "",
+      "awayRank": "",
       "schedule": "DOMINGO, 16:15",
-      "comment": "Seis jornadas sin conocer la victoria, con cuatro derrotas y dos empates, mantienen al Celta atascado en la quinta plaza por la cola. Su último compromiso fue un 1-1 en el campo del Espanyol, en el que se salvó de la derrota porque Javi Puado desperdició un penalti por duplicado en el tiempo de descuento. Hasta Vigo viajará el Atlético, tercero, que también anda a la caza de un triunfo liguero: encadena tres citas sin ganar, con un empate y dos derrotas. Pese a ello, el equipo de Simeone presume de ser el segundo mejor visitante del campeonato, con siete victorias y dos derrotas lejos de casa.",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 7,
-          "2": 74,
-          "X": 19
+          "1": 8,
+          "2": 71,
+          "X": 21
         },
         "lae": {
           "1": 13,
@@ -162,26 +162,26 @@
           "X": 21
         },
         "real": {
-          "1": 23,
-          "2": 50,
+          "1": 24,
+          "2": 49,
           "X": 27
         }
       },
-      "recommended": "1X2"
+      "recommended": "2"
     },
     {
       "num": 7,
       "home": "ALAVÉS",
       "away": "ELCHE",
-      "homeRank": "9º",
-      "awayRank": "19º",
+      "homeRank": "",
+      "awayRank": "",
       "schedule": "DOMINGO, 18:30",
-      "comment": "Cinco jornadas sin perder ya avalan al Alavés, noveno, como un rival incómodo para cualquiera en LaLiga. El equipo babazorro llega de dos igualadas consecutivas, 2-2 en casa ante el Espanyol y 3-3 en el campo del Levante. En Mendizorroza presenta un saldo de cuatro triunfos, dos empates y dos derrotas. Hasta Vitoria se desplaza un Elche penúltimo, que arrastra seis jornadas sin conocer la victoria, con cuatro derrotas en ese tramo. El mal rumbo costó el puesto al técnico Anselmi. Desde entonces el banquillo franjiverde lo ocupa de forma interina Pepe Contreras, que se estrenó el viernes pasado con un 1-1 en el campo del Sevilla.",
+      "comment": "",
       "percentages": {
         "quinielista": {
           "1": 67,
-          "2": 12,
-          "X": 21
+          "2": 10,
+          "X": 23
         },
         "lae": {
           "1": 65,
@@ -194,21 +194,21 @@
           "X": 26
         }
       },
-      "recommended": "1X"
+      "recommended": "1"
     },
     {
       "num": 8,
       "home": "DEPORTIVO",
       "away": "R.MADRID",
-      "homeRank": "11º",
-      "awayRank": "2º",
+      "homeRank": "",
+      "awayRank": "",
       "schedule": "DOMINGO, 21:00",
-      "comment": "Riazor se prepara para otra noche grande en el regreso del Deportivo a Primera. El equipo de Antonio Hidalgo, undécimo, vuelve a jugar ante su afición después de igualar a uno con el Athletic Club. En su estadio acumula dos victorias, cuatro empates y dos derrotas. Enfrente llega un Real Madrid que no puede permitirse tropiezos. Los blancos rescataron un 1-1 en San Mamés en su última visita, y son los terceros mejores visitantes del campeonato, con 19 puntos de 27 posibles. El último duelo entre ambos se remonta a 2017 y acabó con un 0-3 para los madrileños.",
+      "comment": "",
       "percentages": {
         "quinielista": {
           "1": 3,
-          "2": 88,
-          "X": 9
+          "2": 90,
+          "X": 7
         },
         "lae": {
           "1": 8,
@@ -216,9 +216,9 @@
           "X": 10
         },
         "real": {
-          "1": 9,
-          "2": 76,
-          "X": 15
+          "1": 11,
+          "2": 73,
+          "X": 16
         }
       },
       "recommended": "2"
@@ -227,15 +227,15 @@
       "num": 9,
       "home": "BURGOS",
       "away": "GIRONA",
-      "homeRank": "6º",
-      "awayRank": "4º",
+      "homeRank": "",
+      "awayRank": "",
       "schedule": "SÁBADO, 18:30",
-      "comment": "Una cita de la parte noble de Segunda División reúne en El Plantío a dos aspirantes al ascenso. El Burgos, que abre la zona de play-off desde la sexta plaza, llega con el recuerdo fresco de la derrota por 1-0 en Son Moix ante el Mallorca, aunque ante su gente su rendimiento es formidable: siete victorias, dos empates y un único revés. Quien se atreve a asaltar ese fortín es el Girona, cuarto y a solo un punto de distancia. El equipo de Quique Álvarez ha puntuado en cuatro de las cinco últimas jornadas, con tres triunfos en ese tramo, y vuelve a salir de casa tras rescatar un 0-0 en Granada.",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 34,
-          "2": 31,
-          "X": 35
+          "1": 35,
+          "2": 30,
+          "X": 34
         },
         "lae": {
           "1": 34,
@@ -248,16 +248,16 @@
           "X": 29
         }
       },
-      "recommended": "X2"
+      "recommended": "2"
     },
     {
       "num": 10,
       "home": "CASTELLÓN",
       "away": "GRANADA",
-      "homeRank": "1º",
-      "awayRank": "3º",
+      "homeRank": "",
+      "awayRank": "",
       "schedule": "DOMINGO, 21:00",
-      "comment": "Un nuevo choque de altura en la parte noble de Segunda División tiene como protagonista al Castellón, líder y en un estado de gracia incuestionable: siete triunfos y dos empates en las nueve últimas jornadas. El equipo de Pablo Hernández no sabe lo que es perder desde el 11 de octubre y va a por su cuarta victoria consecutiva. Su nuevo examen llega ante el Granada, tercero en la clasificación, que intenta reencontrarse con el triunfo después de tres jornadas sin ganar, con dos igualadas y un revés. La última de ellas fue el 0-0 que firmó en casa frente al Girona.",
+      "comment": "",
       "percentages": {
         "quinielista": {
           "1": 78,
@@ -281,15 +281,15 @@
       "num": 11,
       "home": "CEUTA",
       "away": "EIBAR",
-      "homeRank": "22º",
-      "awayRank": "7º",
+      "homeRank": "",
+      "awayRank": "",
       "schedule": "SÁBADO, 16:15",
-      "comment": "El Ceuta ha empatado las dos últimas jornadas y, a pesar de acumular once sin ganar, parece que va dejando atrás la losa de ser colista destacado. En casa, demás, ha competido la mayoría de sus apariciones. En la más reciente empató con el Albacete y la anterior vendió cara la derrota ante el Almería. El Eibar, por su parte, ha entrado en crisis. Un triunfo en diez fechas, con cinco empates incluidos, es un botín modesto para mantenerse en plaza de playoff. Está fuera de los seis primeros, aunque es de los primeros actuando de visitante. Ha puntuado en cinco de nueve salidas, ganando cuatro de ellas. Para cubrirse.",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 20,
-          "2": 52,
-          "X": 28
+          "1": 18,
+          "2": 55,
+          "X": 27
         },
         "lae": {
           "1": 16,
@@ -297,25 +297,25 @@
           "X": 23
         },
         "real": {
-          "1": 28,
-          "2": 45,
+          "1": 30,
+          "2": 43,
           "X": 27
         }
       },
-      "recommended": "1X2"
+      "recommended": "2"
     },
     {
       "num": 12,
       "home": "SABADELL",
       "away": "LAS PALMAS",
-      "homeRank": "14º",
-      "awayRank": "9º",
+      "homeRank": "",
+      "awayRank": "",
       "schedule": "SÁBADO, 14:00",
-      "comment": "El Sabadell se ha destapado como un equipo rocoso, difícil de batir. Y se confirma con el nivel de empates que lleva: cuatro seguidos y diez en lo que va de liga. En casa, de hecho, se mantiene imbatido, aunque firma cinco equis en ocho compromisos. A pesar de ser recién ascendido, por tanto, es un rival a tener en cuenta, igual que Las Palmas con el cambio de entrenador. Con clara tendencia alcista, la asignatura pendiente es ser más regular fuera. Y es que, en contraste con el cuadro catalán, va por nueve salidas sin igualadas, ganando cuatro y perdiendo cinco. Por el nivel de ambos, todo es posible.",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 34,
-          "2": 28,
+          "1": 37,
+          "2": 26,
           "X": 38
         },
         "lae": {
@@ -324,26 +324,26 @@
           "X": 35
         },
         "real": {
-          "1": 48,
-          "2": 24,
+          "1": 49,
+          "2": 23,
           "X": 28
         }
       },
-      "recommended": "1X2"
+      "recommended": "1"
     },
     {
       "num": 13,
       "home": "SPORTING",
       "away": "LEGANÉS",
-      "homeRank": "12º",
-      "awayRank": "17º",
+      "homeRank": "",
+      "awayRank": "",
       "schedule": "DOMINGO, 18:30",
-      "comment": "Dos clubes que quieren aspirar a la zona alta, pero la irregularidad y la inconsistencia los mantiene lejos de la sexta plaza. El Sporting arrancará la jornada a cinco puntos, en gran parte por sellar una mala racha de seis partidos sin ganar. En Gijón, dos derrotas y un empate en sus últimas tres apariciones. Esta vez recibe al Leganés, todavía más abajo tras una trayectoria muy irregular. De visitante, cinco salidas perdidas de las seis últimas. Uno de los motivos, la defensa. Es la quinta más goleada de la categoría, dato que no se compensa con la llegada de Morata ni los cambios de entrenador.",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 56,
-          "2": 15,
-          "X": 29
+          "1": 55,
+          "2": 14,
+          "X": 31
         },
         "lae": {
           "1": 60,
@@ -352,25 +352,25 @@
         },
         "real": {
           "1": 47,
-          "2": 24,
-          "X": 29
+          "2": 25,
+          "X": 28
         }
       },
-      "recommended": "1X"
+      "recommended": "1"
     },
     {
       "num": 14,
       "home": "TENERIFE",
       "away": "R.OVIEDO",
-      "homeRank": "13º",
-      "awayRank": "11º",
+      "homeRank": "",
+      "awayRank": "",
       "schedule": "DOMINGO, 16:15",
-      "comment": "Separados por dos puntos en media tabla, se ven las caras un Tenerife irregular (un triunfo en las últimas cinco jornadas) y un Oviedo que se liberó de tensiones con la victoria del pasado fin de semana sobre el filial de la Real Sociedad. La primera victoria desde el aterrizaje de Raúl González en un banquillo exigente de un club que, como recién descendido, quiere aspirar al ascenso. Sin embargo, debe mejorar sensaciones fuera, pues con Calero se mantenía en buenos registros y con el nuevo técnico, dos derrotas con más dudas que certezas. En la isla topa con un rival que habrá jugado Copa entre semana. El factor físico, factor importante.",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 44,
-          "2": 23,
-          "X": 33
+          "1": 43,
+          "2": 22,
+          "X": 35
         },
         "lae": {
           "1": 42,
@@ -378,39 +378,31 @@
           "X": 34
         },
         "real": {
-          "1": 43,
-          "2": 27,
+          "1": 44,
+          "2": 26,
           "X": 30
         }
       },
-      "recommended": "X2"
+      "recommended": "1"
     },
     {
       "num": 15,
       "home": "ATH.CLUB",
       "away": "BETIS",
-      "homeRank": "7º",
-      "awayRank": "4º",
+      "homeRank": "",
+      "awayRank": "",
       "schedule": "LUNES, 21:00",
-      "comment": "Un encuentro de históricos en San Mamés que comparten fútbol con vocación ofensiva y presión alta que suelen dejar partidos con protagonismo de las áreas. Para el Athletic, en casa, un duelo perdido en los últimos siete compromisos, anotando dos o más goles en tres de ellos, en lo que se incluye triunfo sobre el Atlético y empate ante el Madrid. Por su parte, el Betis es el cuarto mejor visitante de la liga, con una sola derrota en las ocho salidas disputadas. La más reciente, el espectacular 5-6 en el Metropolitano. Una oda al juego ofensivo que, por calidad y atrevimiento, podría dejar un choque con ocasiones y alternativas.",
+      "comment": "",
       "percentages": {
-        "quinielista": {
-          "1": 5,
-          "2": 44,
-          "X": 44
-        },
-        "lae": {
-          "1": 6,
-          "2": 40,
-          "X": 47
-        },
+        "quinielista": null,
+        "lae": null,
         "real": {
-          "1": 22,
-          "2": 25,
-          "X": 34
+          "1": 0,
+          "2": 0,
+          "X": 0
         }
       },
-      "recommended": "2-2"
+      "recommended": "1-1"
     }
   ],
   "standings": {
