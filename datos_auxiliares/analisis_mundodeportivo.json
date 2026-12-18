@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T18:13:38.748Z",
+  "updatedAt": "2026-12-18T22:13:27.139Z",
   "available": true,
   "matchCountWithTarget": 15,
   "isMidweek": false,
@@ -17,8 +17,8 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 66,
-          "2": 11,
+          "1": 64,
+          "2": 12,
           "X": 23
         },
         "lae": {
@@ -44,9 +44,9 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 47,
+          "1": 46,
           "2": 20,
-          "X": 34
+          "X": 33
         },
         "lae": {
           "1": 52,
@@ -72,7 +72,7 @@
       "percentages": {
         "quinielista": {
           "1": 24,
-          "2": 45,
+          "2": 44,
           "X": 32
         },
         "lae": {
@@ -99,7 +99,7 @@
       "percentages": {
         "quinielista": {
           "1": 93,
-          "2": 2,
+          "2": 3,
           "X": 5
         },
         "lae": {
@@ -179,8 +179,8 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 66,
-          "2": 10,
+          "1": 65,
+          "2": 11,
           "X": 24
         },
         "lae": {
@@ -207,8 +207,8 @@
       "percentages": {
         "quinielista": {
           "1": 3,
-          "2": 91,
-          "X": 6
+          "2": 90,
+          "X": 7
         },
         "lae": {
           "1": 7,
@@ -234,8 +234,8 @@
       "percentages": {
         "quinielista": {
           "1": 36,
-          "2": 30,
-          "X": 35
+          "2": 29,
+          "X": 34
         },
         "lae": {
           "1": 35,
@@ -260,9 +260,9 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 79,
+          "1": 78,
           "2": 7,
-          "X": 14
+          "X": 15
         },
         "lae": {
           "1": 70,
@@ -287,9 +287,9 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 17,
+          "1": 18,
           "2": 55,
-          "X": 28
+          "X": 27
         },
         "lae": {
           "1": 15,
@@ -316,7 +316,7 @@
         "quinielista": {
           "1": 39,
           "2": 26,
-          "X": 35
+          "X": 34
         },
         "lae": {
           "1": 30,
@@ -341,9 +341,9 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 55,
+          "1": 56,
           "2": 14,
-          "X": 31
+          "X": 30
         },
         "lae": {
           "1": 62,
@@ -369,8 +369,8 @@
       "percentages": {
         "quinielista": {
           "1": 41,
-          "2": 24,
-          "X": 35
+          "2": 25,
+          "X": 34
         },
         "lae": {
           "1": 42,
