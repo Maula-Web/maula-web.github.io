@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T22:13:00.679Z",
+  "updatedAt": "2026-12-23T02:38:05.564Z",
   "available": false,
   "matchCountWithTarget": 0,
   "isMidweek": false,
@@ -18,8 +18,8 @@
       "percentages": {
         "quinielista": {
           "1": 64,
-          "2": 16,
-          "X": 20
+          "2": 15,
+          "X": 21
         },
         "lae": {
           "1": 56,
@@ -44,9 +44,9 @@
       "comment": "Al Sunderland le sentó bien el 2-2 con el Crystal Palace. Venía de perder ante Liverpool y Tottenham y ahora tiene la oportunidad de acercarse a un Everton que tampoco encuentra la victoria. Los Toffees, decimocuartos con 18 puntos, han sumado dos de los últimos doce. Empataron en el derbi y frente al Fulham en casa, y luego cayeron por idéntico 2-1 en Brighton y Nottingham. Delap llegó a igualar ante el Forest, pero su gol se quedó sin premio. Este sábado toca volver al Hill Dickinson Stadium, donde los Black Cats pueden apretar la parte baja de la Premier. Para los locales, la ocasión es doble. Pueden romper una racha de cuatro jornadas sin ganar y dejar a los visitantes todavía más lejos.",
       "percentages": {
         "quinielista": {
-          "1": 72,
-          "2": 8,
-          "X": 20
+          "1": 74,
+          "2": 7,
+          "X": 19
         },
         "lae": {
           "1": 57,
@@ -71,9 +71,9 @@
       "comment": "Diego Gómez firmó dos de los cuatro tantos con los que el Brighton despachó al Ipswich. A los de Hürzeler les había bastado un 2-1 ante el Everton en la jornada anterior y ahora se presentan en Londres como terceros, con treinta puntos. Las Gaviotas llevan 32 goles a favor y solo once en contra tras dieciséis jornadas, el mejor registro defensivo de la Premier. Con esa defensa se las verá un Fulham que sigue anclado en trece puntos. Los de Arbeloa encadenan ocho jornadas sin ganar y no vieron puerta ni ante el Brentford (0-2) ni en Leeds (3-0), donde fue expulsado Antonee Robinson. Para los Cottagers, adelantarse serviría para sacudirse la urgencia y obligar a un visitante lanzado a irse arriba.",
       "percentages": {
         "quinielista": {
-          "1": 18,
-          "2": 61,
-          "X": 21
+          "1": 17,
+          "2": 63,
+          "X": 20
         },
         "lae": {
           "1": 27,
@@ -99,8 +99,8 @@
       "percentages": {
         "quinielista": {
           "1": 9,
-          "2": 69,
-          "X": 22
+          "2": 70,
+          "X": 21
         },
         "lae": {
           "1": 27,
@@ -126,8 +126,8 @@
       "percentages": {
         "quinielista": {
           "1": 64,
-          "2": 16,
-          "X": 20
+          "2": 15,
+          "X": 21
         },
         "lae": {
           "1": 54,
@@ -152,9 +152,9 @@
       "comment": "Sin conocer la derrota en su estadio, el Hull City, octavo en la Premier, busca mantener ese registro: como local suma tres victorias y cinco empates. El equipo de Jakirovic llega tras caer por 2-0 en el campo del Manchester City, y ahora le toca medirse a otro peso pesado del campeonato inglés. Enfrente se presenta el Liverpool, cuarto y último inquilino de la zona Champions, que aspira a enlazar su segundo triunfo consecutivo después de imponerse al Tottenham por 2-1. Fuera de Anfield, los de Iraola han recogido 14 puntos de 21 posibles, aunque arrastran dos salidas sin ganar: derrota ante el Chelsea (3-0) y empate frente al Everton (1-1).",
       "percentages": {
         "quinielista": {
-          "1": 6,
-          "2": 80,
-          "X": 14
+          "1": 5,
+          "2": 82,
+          "X": 13
         },
         "lae": {
           "1": 23,
@@ -190,8 +190,8 @@
         },
         "real": {
           "1": 25,
-          "2": 52,
-          "X": 23
+          "2": 51,
+          "X": 24
         }
       },
       "recommended": "1X2"
@@ -206,8 +206,8 @@
       "comment": "Cuatro puntos de ventaja sobre el descenso, tras 16 jornadas, es todo el margen del que dispone el Coventry, decimoquinto, para seguir alejándose de los puestos de peligro. El equipo de Lampard rescató el sábado un valioso 1-1 en el campo del Bournemouth, un resultado que frenó una serie de dos reveses consecutivos: 3-1 frente al Manchester United y 0-6 ante el Aston Villa. Enfrente aparece el Chelsea, que intenta engancharse a la zona europea. Fuera de Stamford Bridge, los blues presentan un saldo de dos victorias, un empate y cuatro derrotas. Su última visita liguera al campo del Coventry se remonta a 2001 y se saldó con un reparto de puntos sin goles (0-0).",
       "percentages": {
         "quinielista": {
-          "1": 6,
-          "2": 80,
+          "1": 7,
+          "2": 79,
           "X": 14
         },
         "lae": {
@@ -261,8 +261,8 @@
       "percentages": {
         "quinielista": {
           "1": 95,
-          "2": 0,
-          "X": 5
+          "2": 1,
+          "X": 4
         },
         "lae": {
           "1": 67,
@@ -288,8 +288,8 @@
       "percentages": {
         "quinielista": {
           "1": 48,
-          "2": 27,
-          "X": 25
+          "2": 26,
+          "X": 26
         },
         "lae": {
           "1": 45,
@@ -378,8 +378,8 @@
           "X": 20
         },
         "real": {
-          "1": 12,
-          "2": 71,
+          "1": 11,
+          "2": 72,
           "X": 17
         }
       },
