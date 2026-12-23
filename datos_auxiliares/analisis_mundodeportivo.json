@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T02:38:05.564Z",
+  "updatedAt": "2026-12-23T10:29:47.885Z",
   "available": false,
   "matchCountWithTarget": 0,
   "isMidweek": false,
@@ -22,9 +22,9 @@
           "X": 21
         },
         "lae": {
-          "1": 56,
-          "2": 19,
-          "X": 25
+          "1": 60,
+          "2": 17,
+          "X": 23
         },
         "real": {
           "1": 43,
@@ -49,9 +49,9 @@
           "X": 19
         },
         "lae": {
-          "1": 57,
-          "2": 17,
-          "X": 26
+          "1": 63,
+          "2": 14,
+          "X": 23
         },
         "real": {
           "1": 52,
@@ -71,14 +71,14 @@
       "comment": "Diego Gómez firmó dos de los cuatro tantos con los que el Brighton despachó al Ipswich. A los de Hürzeler les había bastado un 2-1 ante el Everton en la jornada anterior y ahora se presentan en Londres como terceros, con treinta puntos. Las Gaviotas llevan 32 goles a favor y solo once en contra tras dieciséis jornadas, el mejor registro defensivo de la Premier. Con esa defensa se las verá un Fulham que sigue anclado en trece puntos. Los de Arbeloa encadenan ocho jornadas sin ganar y no vieron puerta ni ante el Brentford (0-2) ni en Leeds (3-0), donde fue expulsado Antonee Robinson. Para los Cottagers, adelantarse serviría para sacudirse la urgencia y obligar a un visitante lanzado a irse arriba.",
       "percentages": {
         "quinielista": {
-          "1": 17,
+          "1": 16,
           "2": 63,
-          "X": 20
+          "X": 21
         },
         "lae": {
-          "1": 27,
-          "2": 47,
-          "X": 26
+          "1": 21,
+          "2": 56,
+          "X": 23
         },
         "real": {
           "1": 24,
@@ -103,9 +103,9 @@
           "X": 21
         },
         "lae": {
-          "1": 27,
-          "2": 49,
-          "X": 24
+          "1": 20,
+          "2": 60,
+          "X": 20
         },
         "real": {
           "1": 21,
@@ -125,14 +125,14 @@
       "comment": "Diecisiete goles a favor y otros tantos en contra. Las cuentas del Tottenham tras dieciséis jornadas explican por qué sigue en la mitad baja de la Premier. Apenas ha sumado un punto en sus tres últimas citas, el del derbi con el Arsenal (1-1), antes de caer en Hull (2-0) y Anfield (2-1). El Boxing Day le devuelve a casa con el Bournemouth enfrente. Los Cherries son décimos con 23 puntos y también tienen a cero su diferencia de goles. Vienen de igualar a uno con el Coventry en su estadio y ponen a prueba a unos Spurs que se han quedado en veinte. Si ganan los londinenses, además de frenar la caída, alcanzarán a un adversario que hoy les mira desde arriba. Para los visitantes, el premio es abrir brecha en la zona media.",
       "percentages": {
         "quinielista": {
-          "1": 64,
-          "2": 15,
+          "1": 63,
+          "2": 16,
           "X": 21
         },
         "lae": {
-          "1": 54,
-          "2": 19,
-          "X": 27
+          "1": 58,
+          "2": 17,
+          "X": 25
         },
         "real": {
           "1": 43,
@@ -152,14 +152,14 @@
       "comment": "Sin conocer la derrota en su estadio, el Hull City, octavo en la Premier, busca mantener ese registro: como local suma tres victorias y cinco empates. El equipo de Jakirovic llega tras caer por 2-0 en el campo del Manchester City, y ahora le toca medirse a otro peso pesado del campeonato inglés. Enfrente se presenta el Liverpool, cuarto y último inquilino de la zona Champions, que aspira a enlazar su segundo triunfo consecutivo después de imponerse al Tottenham por 2-1. Fuera de Anfield, los de Iraola han recogido 14 puntos de 21 posibles, aunque arrastran dos salidas sin ganar: derrota ante el Chelsea (3-0) y empate frente al Everton (1-1).",
       "percentages": {
         "quinielista": {
-          "1": 5,
-          "2": 82,
+          "1": 6,
+          "2": 81,
           "X": 13
         },
         "lae": {
-          "1": 23,
-          "2": 55,
-          "X": 22
+          "1": 17,
+          "2": 65,
+          "X": 18
         },
         "real": {
           "1": 15,
@@ -180,13 +180,13 @@
       "percentages": {
         "quinielista": {
           "1": 16,
-          "2": 61,
-          "X": 23
+          "2": 62,
+          "X": 22
         },
         "lae": {
-          "1": 27,
-          "2": 48,
-          "X": 25
+          "1": 22,
+          "2": 56,
+          "X": 22
         },
         "real": {
           "1": 25,
@@ -211,13 +211,13 @@
           "X": 14
         },
         "lae": {
-          "1": 22,
-          "2": 57,
-          "X": 21
+          "1": 16,
+          "2": 68,
+          "X": 16
         },
         "real": {
-          "1": 20,
-          "2": 58,
+          "1": 21,
+          "2": 57,
           "X": 22
         }
       },
@@ -233,14 +233,14 @@
       "comment": "Una campaña de pesadilla en Old Trafford mantiene al Manchester United en el sótano: los diablos rojos son colistas con solo 11 puntos en 16 jornadas, a dos de la salvación. La llegada de Pochettino no ha obrado, de momento, el efecto deseado, y el equipo apenas ha recogido tres de los últimos 18 puntos, con cinco derrotas y una victoria. Le toca recibir a un Nottingham decimotercero que acumula cinco jornadas sin perder, con dos triunfos y tres empates. El Forest se impuso el domingo al Everton y alcanzó así los dieciocho puntos.",
       "percentages": {
         "quinielista": {
-          "1": 59,
-          "2": 17,
+          "1": 60,
+          "2": 16,
           "X": 24
         },
         "lae": {
-          "1": 52,
-          "2": 21,
-          "X": 27
+          "1": 55,
+          "2": 20,
+          "X": 25
         },
         "real": {
           "1": 45,
@@ -265,14 +265,14 @@
           "X": 4
         },
         "lae": {
-          "1": 67,
-          "2": 15,
-          "X": 18
+          "1": 78,
+          "2": 10,
+          "X": 12
         },
         "real": {
-          "1": 78,
+          "1": 77,
           "2": 9,
-          "X": 13
+          "X": 14
         }
       },
       "recommended": "1"
@@ -287,14 +287,14 @@
       "comment": "El Dundee ha entrado en crisis de resultados tras un muy buen arranque de temporada. La igualdad de la Premier escocesa, no obstante, aún mantiene a todos en la lucha por terminar entre los seis primeros, los que juegan por el título y plazas europeas. Los otros seis conforman el grupo de descenso. Entre ellos, tanto el cuadro local (con siete derrotas en ocho jornadas) como el St Mirren, que ha sumado en tres de los últimos cuatro partidos y ya se impuso en el primer antecedente entre ellos en la presente campaña (2-1). Viaja con un punto más que su rival y, sobre todo, en un mejor momento de confianza. Al menos, deben cubrirse las variantes.",
       "percentages": {
         "quinielista": {
-          "1": 48,
-          "2": 26,
-          "X": 26
+          "1": 46,
+          "2": 27,
+          "X": 27
         },
         "lae": {
-          "1": 45,
-          "2": 24,
-          "X": 31
+          "1": 47,
+          "2": 23,
+          "X": 30
         },
         "real": {
           "1": 41,
@@ -319,13 +319,13 @@
           "X": 31
         },
         "lae": {
-          "1": 38,
+          "1": 39,
           "2": 29,
-          "X": 33
+          "X": 32
         },
         "real": {
-          "1": 35,
-          "2": 39,
+          "1": 36,
+          "2": 38,
           "X": 26
         }
       },
@@ -341,14 +341,14 @@
       "comment": "Otro duelo entre clubes que quieren evitar las seis plazas posteriores de la tabla que juegan el playoff de descenso. Sin embargo, la igualdad reinante da premio a los que sean más regulares. La prueba, que entre el St Johnstone, que es sexto, y el Aberdeen, penúltimo e igualado con el colista, sólo hay tres puntos de margen. Los locales, una derrota en sus últimas cinco apariciones, pero sumando un único punto de los nueve más recientes. Por su parte, el cuadro visitante llega algo peor, con un punto de doce en la mochila, pero habiendo puntuado en dos de sus últimas cuatro salidas. En el primer antecedente (de tres) entre ellos esta temporada, triunfo por la mínima del St Johnstone a domicilio.",
       "percentages": {
         "quinielista": {
-          "1": 47,
+          "1": 46,
           "2": 24,
-          "X": 29
+          "X": 30
         },
         "lae": {
-          "1": 44,
-          "2": 27,
-          "X": 29
+          "1": 49,
+          "2": 25,
+          "X": 26
         },
         "real": {
           "1": 39,
@@ -369,17 +369,17 @@
       "percentages": {
         "quinielista": {
           "1": 4,
-          "2": 91,
-          "X": 5
+          "2": 92,
+          "X": 4
         },
         "lae": {
-          "1": 23,
-          "2": 57,
-          "X": 20
+          "1": 16,
+          "2": 70,
+          "X": 14
         },
         "real": {
-          "1": 11,
-          "2": 72,
+          "1": 12,
+          "2": 71,
           "X": 17
         }
       },
@@ -400,9 +400,9 @@
           "X": 56
         },
         "lae": {
-          "1": 22,
-          "2": 19,
-          "X": 50
+          "1": 24,
+          "2": 15,
+          "X": 54
         },
         "real": {
           "1": 42,
