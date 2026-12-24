@@ -1,1 +1,101 @@
-[]
+[
+  {
+    "number": 33,
+    "dateStr": "03/01/2027",
+    "season": "2026-2027",
+    "isSunday": true,
+    "source": "Eduardo Losilla Oficial",
+    "matches": [
+      {
+        "position": 1,
+        "home": "Rayo Vallecano",
+        "away": "Atlético de Madrid",
+        "result": ""
+      },
+      {
+        "position": 2,
+        "home": "Levante",
+        "away": "Valencia",
+        "result": ""
+      },
+      {
+        "position": 3,
+        "home": "Real Sociedad",
+        "away": "Osasuna",
+        "result": ""
+      },
+      {
+        "position": 4,
+        "home": "Villarreal",
+        "away": "Sevilla",
+        "result": ""
+      },
+      {
+        "position": 5,
+        "home": "Real Madrid",
+        "away": "Getafe",
+        "result": ""
+      },
+      {
+        "position": 6,
+        "home": "Málaga",
+        "away": "Elche",
+        "result": ""
+      },
+      {
+        "position": 7,
+        "home": "Racing Santander",
+        "away": "Athletic Club",
+        "result": ""
+      },
+      {
+        "position": 8,
+        "home": "Celta",
+        "away": "Deportivo",
+        "result": ""
+      },
+      {
+        "position": 9,
+        "home": "Betis",
+        "away": "Alavés",
+        "result": ""
+      },
+      {
+        "position": 10,
+        "home": "Girona",
+        "away": "Sabadell",
+        "result": ""
+      },
+      {
+        "position": 11,
+        "home": "Valladolid",
+        "away": "Burgos",
+        "result": ""
+      },
+      {
+        "position": 12,
+        "home": "Granada",
+        "away": "Almería",
+        "result": ""
+      },
+      {
+        "position": 13,
+        "home": "Las Palmas",
+        "away": "Tenerife",
+        "result": ""
+      },
+      {
+        "position": 14,
+        "home": "Oviedo",
+        "away": "Castellón",
+        "result": ""
+      },
+      {
+        "position": 15,
+        "home": "Espanyol",
+        "away": "Barcelona",
+        "result": ""
+      }
+    ]
+  }
+]
