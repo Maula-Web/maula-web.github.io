@@ -1,416 +1,408 @@
 {
-  "updatedAt": "2026-12-25T06:30:34.928Z",
-  "available": false,
-  "matchCountWithTarget": 0,
-  "isMidweek": false,
-  "detectedJornadaNum": "32",
-  "closingSchedule": "Sábado 26 (12:00)",
-  "reason": "Los análisis de la próxima jornada aún no han sido publicados por Mundo Deportivo.",
+  "updatedAt": "2026-12-25T14:55:06.993Z",
+  "available": true,
+  "matchCountWithTarget": 15,
+  "isMidweek": null,
+  "detectedJornadaNum": "33",
+  "closingSchedule": null,
+  "reason": "Análisis disponible y verificado para la próxima jornada oficial.",
   "matches": [
     {
       "num": 1,
-      "home": "ASTON VILLA",
-      "away": "LEEDS",
-      "homeRank": "0º",
-      "awayRank": "0º",
-      "schedule": "SÁBADO, 13:30",
-      "comment": "Dos puntos de ventaja defiende el Leeds en su visita al Aston Villa. Los de Daniel Farke llegan tras un 3-0 al Fulham, su tercera victoria en cinco partidos. Han concedido doce goles en dieciséis jornadas disputadas, un registro que explica buena parte de su posición en la tabla. Esa defensa se pone ahora a prueba frente a unos ´villanos´ que ya llevan doce citas de Premier sin perder. El último triunfo de los de Unai Emery fue un 0-2 en Stamford Bridge pese a jugar con diez desde el minuto 55 por la expulsión de João Gomes. Fue su segunda victoria liguera consecutiva. Con 25 puntos y a dos de la zona europea, el conjunto local tiene una cuenta sencilla. Si gana, dejará por debajo al equipo que hoy tiene justo a su alcance.",
+      "home": "RAYO",
+      "away": "AT.MADRID",
+      "homeRank": "",
+      "awayRank": "",
+      "schedule": "SÁBADO, 14:00",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 63,
-          "2": 15,
-          "X": 22
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "lae": {
-          "1": 61,
-          "2": 16,
-          "X": 23
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "real": {
-          "1": 44,
-          "2": 29,
-          "X": 27
+          "1": 0,
+          "2": 0,
+          "X": 0
         }
       },
-      "recommended": "1X"
+      "recommended": null
     },
     {
       "num": 2,
-      "home": "EVERTON",
-      "away": "SUNDERLAND",
-      "homeRank": "0º",
-      "awayRank": "0º",
-      "schedule": "SÁBADO, 16:00",
-      "comment": "Al Sunderland le sentó bien el 2-2 con el Crystal Palace. Venía de perder ante Liverpool y Tottenham y ahora tiene la oportunidad de acercarse a un Everton que tampoco encuentra la victoria. Los Toffees, decimocuartos con 18 puntos, han sumado dos de los últimos doce. Empataron en el derbi y frente al Fulham en casa, y luego cayeron por idéntico 2-1 en Brighton y Nottingham. Delap llegó a igualar ante el Forest, pero su gol se quedó sin premio. Este sábado toca volver al Hill Dickinson Stadium, donde los Black Cats pueden apretar la parte baja de la Premier. Para los locales, la ocasión es doble. Pueden romper una racha de cuatro jornadas sin ganar y dejar a los visitantes todavía más lejos.",
+      "home": "LEVANTE",
+      "away": "VALENCIA",
+      "homeRank": "",
+      "awayRank": "",
+      "schedule": "SÁBADO, 16:15",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 69,
-          "2": 9,
-          "X": 22
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "lae": {
-          "1": 65,
-          "2": 12,
-          "X": 23
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "real": {
-          "1": 51,
-          "2": 21,
-          "X": 28
+          "1": 0,
+          "2": 0,
+          "X": 0
         }
       },
-      "recommended": "1X"
+      "recommended": null
     },
     {
       "num": 3,
-      "home": "FULHAM",
-      "away": "BRIGHTON",
-      "homeRank": "0º",
-      "awayRank": "0º",
-      "schedule": "SÁBADO, 16:00",
-      "comment": "Diego Gómez firmó dos de los cuatro tantos con los que el Brighton despachó al Ipswich. A los de Hürzeler les había bastado un 2-1 ante el Everton en la jornada anterior y ahora se presentan en Londres como terceros, con treinta puntos. Las Gaviotas llevan 32 goles a favor y solo once en contra tras dieciséis jornadas, el mejor registro defensivo de la Premier. Con esa defensa se las verá un Fulham que sigue anclado en trece puntos. Los de Arbeloa encadenan ocho jornadas sin ganar y no vieron puerta ni ante el Brentford (0-2) ni en Leeds (3-0), donde fue expulsado Antonee Robinson. Para los Cottagers, adelantarse serviría para sacudirse la urgencia y obligar a un visitante lanzado a irse arriba.",
+      "home": "R.SOCIEDAD",
+      "away": "OSASUNA",
+      "homeRank": "",
+      "awayRank": "",
+      "schedule": "SÁBADO, 18:30",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 16,
-          "2": 61,
-          "X": 23
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "lae": {
-          "1": 19,
-          "2": 59,
-          "X": 22
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "real": {
-          "1": 24,
-          "2": 50,
-          "X": 26
+          "1": 0,
+          "2": 0,
+          "X": 0
         }
       },
-      "recommended": "X2"
+      "recommended": null
     },
     {
       "num": 4,
-      "home": "IPSWICH",
-      "away": "BRENTFORD",
-      "homeRank": "0º",
-      "awayRank": "0º",
-      "schedule": "SÁBADO, 16:00",
-      "comment": "Dos partidos sin marcar y un solo triunfo en Portman Road. El Ipswich busca alivio ante un Brentford que ya ganó a domicilio al Fulham (0-2). Los Tractor Boys han perdido tres jornadas seguidas y ocupan la penúltima plaza con doce puntos. Del 0-3 frente al Newcastle pasaron al 4-0 en Brighton y ya suman 35 goles en contra en dieciséis partidos. También las Urracas hicieron daño a las Abejas. El 1-4 cortó el buen tramo de los londinenses, sextos con veinticinco puntos y veintinueve tantos a favor. Antes de ese tropiezo llevaban cuatro jornadas sin perder. A Gary O’Neil le toca encontrar la manera de que su equipo vuelva a marcar y evite otro duelo a remolque ante un visitante con pegada.",
+      "home": "VILLARREAL",
+      "away": "SEVILLA",
+      "homeRank": "",
+      "awayRank": "",
+      "schedule": "DOMINGO, 14:00",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 9,
-          "2": 70,
-          "X": 21
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "lae": {
-          "1": 17,
-          "2": 64,
-          "X": 19
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "real": {
-          "1": 21,
-          "2": 56,
-          "X": 23
+          "1": 0,
+          "2": 0,
+          "X": 0
         }
       },
-      "recommended": "X2"
+      "recommended": null
     },
     {
       "num": 5,
-      "home": "TOTTENHAM",
-      "away": "BOURNEMOUTH",
-      "homeRank": "0º",
-      "awayRank": "0º",
-      "schedule": "SÁBADO, 16:00",
-      "comment": "Diecisiete goles a favor y otros tantos en contra. Las cuentas del Tottenham tras dieciséis jornadas explican por qué sigue en la mitad baja de la Premier. Apenas ha sumado un punto en sus tres últimas citas, el del derbi con el Arsenal (1-1), antes de caer en Hull (2-0) y Anfield (2-1). El Boxing Day le devuelve a casa con el Bournemouth enfrente. Los Cherries son décimos con 23 puntos y también tienen a cero su diferencia de goles. Vienen de igualar a uno con el Coventry en su estadio y ponen a prueba a unos Spurs que se han quedado en veinte. Si ganan los londinenses, además de frenar la caída, alcanzarán a un adversario que hoy les mira desde arriba. Para los visitantes, el premio es abrir brecha en la zona media.",
+      "home": "R.MADRID",
+      "away": "GETAFE",
+      "homeRank": "",
+      "awayRank": "",
+      "schedule": "DOMINGO, 16:15",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 62,
-          "2": 15,
-          "X": 23
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "lae": {
-          "1": 59,
-          "2": 16,
-          "X": 25
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "real": {
-          "1": 42,
-          "2": 31,
-          "X": 27
+          "1": 0,
+          "2": 0,
+          "X": 0
         }
       },
-      "recommended": "1X"
+      "recommended": null
     },
     {
       "num": 6,
-      "home": "HULL",
-      "away": "LIVERPOOL",
-      "homeRank": "0º",
-      "awayRank": "0º",
-      "schedule": "SÁBADO, 18:30",
-      "comment": "Sin conocer la derrota en su estadio, el Hull City, octavo en la Premier, busca mantener ese registro: como local suma tres victorias y cinco empates. El equipo de Jakirovic llega tras caer por 2-0 en el campo del Manchester City, y ahora le toca medirse a otro peso pesado del campeonato inglés. Enfrente se presenta el Liverpool, cuarto y último inquilino de la zona Champions, que aspira a enlazar su segundo triunfo consecutivo después de imponerse al Tottenham por 2-1. Fuera de Anfield, los de Iraola han recogido 14 puntos de 21 posibles, aunque arrastran dos salidas sin ganar: derrota ante el Chelsea (3-0) y empate frente al Everton (1-1).",
+      "home": "MÁLAGA",
+      "away": "ELCHE",
+      "homeRank": "",
+      "awayRank": "",
+      "schedule": "DOMINGO, 18:30",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 6,
-          "2": 80,
-          "X": 14
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "lae": {
-          "1": 14,
-          "2": 69,
-          "X": 17
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "real": {
-          "1": 15,
-          "2": 63,
-          "X": 22
+          "1": 0,
+          "2": 0,
+          "X": 0
         }
       },
-      "recommended": "X2"
+      "recommended": null
     },
     {
       "num": 7,
-      "home": "NEWCASTLE",
-      "away": "MAN.CITY",
-      "homeRank": "0º",
-      "awayRank": "0º",
-      "schedule": "SÁBADO, 21:00",
-      "comment": "Doce de los últimos quince puntos avalan el buen momento del Newcastle, séptimo clasificado en la Premier, que pretende alargar la racha. El conjunto de Matthias Jaissle llega con dos triunfos consecutivos lejos de casa, 0-3 ante el Ipswich y 1-4 frente al Brentford, aunque en St James Park se muestra titubeante: dos victorias, tres empates y tres derrotas. Le espera un City que se mide a un examen de enjundia. El equipo de Maresca es segundo y no quiere ceder terreno en su persecución del líder, el Arsenal. Los citizens llevan seis jornadas sin perder, si bien cuatro de esos partidos acabaron en tablas. Su última partido fue una victoria por 2-1 sobre el Hull, con un doblete de Haaland.",
+      "home": "RACING S.",
+      "away": "ATH.CLUB",
+      "homeRank": "",
+      "awayRank": "",
+      "schedule": "DOMINGO, 18:30",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 18,
-          "2": 59,
-          "X": 23
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "lae": {
-          "1": 20,
-          "2": 58,
-          "X": 22
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "real": {
-          "1": 25,
-          "2": 51,
-          "X": 24
+          "1": 0,
+          "2": 0,
+          "X": 0
         }
       },
-      "recommended": "1X2"
+      "recommended": null
     },
     {
       "num": 8,
-      "home": "COVENTRY",
-      "away": "CHELSEA",
-      "homeRank": "0º",
-      "awayRank": "0º",
-      "schedule": "DOMINGO, 15:00",
-      "comment": "Cuatro puntos de ventaja sobre el descenso, tras 16 jornadas, es todo el margen del que dispone el Coventry, decimoquinto, para seguir alejándose de los puestos de peligro. El equipo de Lampard rescató el sábado un valioso 1-1 en el campo del Bournemouth, un resultado que frenó una serie de dos reveses consecutivos: 3-1 frente al Manchester United y 0-6 ante el Aston Villa. Enfrente aparece el Chelsea, que intenta engancharse a la zona europea. Fuera de Stamford Bridge, los blues presentan un saldo de dos victorias, un empate y cuatro derrotas. Su última visita liguera al campo del Coventry se remonta a 2001 y se saldó con un reparto de puntos sin goles (0-0).",
+      "home": "CELTA",
+      "away": "DEPORTIVO",
+      "homeRank": "",
+      "awayRank": "",
+      "schedule": "DOMINGO, 21:00",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 7,
-          "2": 78,
-          "X": 15
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "lae": {
-          "1": 13,
-          "2": 72,
-          "X": 15
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "real": {
-          "1": 20,
-          "2": 58,
-          "X": 22
+          "1": 0,
+          "2": 0,
+          "X": 0
         }
       },
-      "recommended": "X2"
+      "recommended": null
     },
     {
       "num": 9,
-      "home": "MAN.UNITED",
-      "away": "NOTTINGHAM",
-      "homeRank": "0º",
-      "awayRank": "0º",
-      "schedule": "DOMINGO, 17:30",
-      "comment": "Una campaña de pesadilla en Old Trafford mantiene al Manchester United en el sótano: los diablos rojos son colistas con solo 11 puntos en 16 jornadas, a dos de la salvación. La llegada de Pochettino no ha obrado, de momento, el efecto deseado, y el equipo apenas ha recogido tres de los últimos 18 puntos, con cinco derrotas y una victoria. Le toca recibir a un Nottingham decimotercero que acumula cinco jornadas sin perder, con dos triunfos y tres empates. El Forest se impuso el domingo al Everton y alcanzó así los dieciocho puntos.",
+      "home": "BETIS",
+      "away": "ALAVÉS",
+      "homeRank": "",
+      "awayRank": "",
+      "schedule": "LUNES, 21:00",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 59,
-          "2": 17,
-          "X": 24
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "lae": {
-          "1": 57,
-          "2": 19,
-          "X": 24
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "real": {
-          "1": 46,
-          "2": 28,
-          "X": 26
+          "1": 0,
+          "2": 0,
+          "X": 0
         }
       },
-      "recommended": "1X"
+      "recommended": null
     },
     {
       "num": 10,
-      "home": "CELTIC",
-      "away": "MOTHERWELL",
+      "home": "GIRONA",
+      "away": "SABADELL",
       "homeRank": "",
       "awayRank": "",
-      "schedule": "SÁBADO, 16:00",
-      "comment": "La batalla por el título en Escocia tiene en el Celtic, como es habitual, a uno de sus grandes animadores: segundo en la clasificación, mantiene un bonito pulso con el Rangers. Los verdiblancos pretenden enlazar la cuarta victoria seguida, después de superar al Dundee FC (1-3), al St. Johnstone (5-1) y al Aberdeen (0-3). Como local apenas han cedido un empate y un revés. Les aguarda un Motherwell octavo, a un solo punto de las plazas que dan derecho a pelear por el campeonato y por Europa. El equipo de North Lanarkshire llega de imponerse al Dundee FC por 2-0, tras haber encadenado dos derrotas. Como precedente, en octubre ambos se midieron con triunfo del Celtic a domicilio (0-2).",
+      "schedule": "SÁBADO, 16:15",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 95,
-          "2": 1,
-          "X": 4
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "lae": {
-          "1": 82,
-          "2": 8,
-          "X": 10
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "real": {
-          "1": 78,
-          "2": 9,
-          "X": 13
+          "1": 0,
+          "2": 0,
+          "X": 0
         }
       },
-      "recommended": "1"
+      "recommended": null
     },
     {
       "num": 11,
-      "home": "DUNDEE",
-      "away": "ST. MIRREN",
+      "home": "VALLADOLID",
+      "away": "BURGOS",
       "homeRank": "",
       "awayRank": "",
-      "schedule": "SÁBADO, 16:00",
-      "comment": "El Dundee ha entrado en crisis de resultados tras un muy buen arranque de temporada. La igualdad de la Premier escocesa, no obstante, aún mantiene a todos en la lucha por terminar entre los seis primeros, los que juegan por el título y plazas europeas. Los otros seis conforman el grupo de descenso. Entre ellos, tanto el cuadro local (con siete derrotas en ocho jornadas) como el St Mirren, que ha sumado en tres de los últimos cuatro partidos y ya se impuso en el primer antecedente entre ellos en la presente campaña (2-1). Viaja con un punto más que su rival y, sobre todo, en un mejor momento de confianza. Al menos, deben cubrirse las variantes.",
+      "schedule": "SÁBADO, 18:30",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 45,
-          "2": 28,
-          "X": 27
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "lae": {
-          "1": 46,
-          "2": 24,
-          "X": 30
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "real": {
-          "1": 41,
-          "2": 34,
-          "X": 25
+          "1": 0,
+          "2": 0,
+          "X": 0
         }
       },
-      "recommended": "X2"
+      "recommended": null
     },
     {
       "num": 12,
-      "home": "FALKIRK",
-      "away": "DUNDEE UNITED",
+      "home": "GRANADA",
+      "away": "ALMERÍA",
       "homeRank": "",
       "awayRank": "",
-      "schedule": "SÁBADO, 16:00",
-      "comment": "Sin contar los tres grandes, los dos de siempre y el Hearts, se augura un encuentro entre clubes que, separados por un punto, quieren luchar por la cuarta plaza. El Falkirk lo hace en mal momento: cinco jornadas sin ganar, aunque tres selladas con empate. En casa, de hecho, acumula cinco apariciones sin perder. Esta vez recibe al Dundee United, que le igualó en el descuento el primer antecedente entre ellos de esta liga a principios de setiembre. A domicilio, además, ha puntuado en cinco de las últimas seis salidas, aunque ha perdido tres de sus últimos cinco encuentros ligueros. Con todo, si se puede, conviene cubrirse.",
+      "schedule": "SÁBADO, 21:00",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 36,
-          "2": 32,
-          "X": 32
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "lae": {
-          "1": 38,
-          "2": 29,
-          "X": 33
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "real": {
-          "1": 36,
-          "2": 38,
-          "X": 26
+          "1": 0,
+          "2": 0,
+          "X": 0
         }
       },
-      "recommended": "1X2"
+      "recommended": null
     },
     {
       "num": 13,
-      "home": "ST.JOHNSTONE",
-      "away": "ABERDEEN",
+      "home": "LAS PALMAS",
+      "away": "TENERIFE",
       "homeRank": "",
       "awayRank": "",
-      "schedule": "SÁBADO, 16:00",
-      "comment": "Otro duelo entre clubes que quieren evitar las seis plazas posteriores de la tabla que juegan el playoff de descenso. Sin embargo, la igualdad reinante da premio a los que sean más regulares. La prueba, que entre el St Johnstone, que es sexto, y el Aberdeen, penúltimo e igualado con el colista, sólo hay tres puntos de margen. Los locales, una derrota en sus últimas cinco apariciones, pero sumando un único punto de los nueve más recientes. Por su parte, el cuadro visitante llega algo peor, con un punto de doce en la mochila, pero habiendo puntuado en dos de sus últimas cuatro salidas. En el primer antecedente (de tres) entre ellos esta temporada, triunfo por la mínima del St Johnstone a domicilio.",
+      "schedule": "DOMINGO, 18:30",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 47,
-          "2": 24,
-          "X": 29
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "lae": {
-          "1": 50,
-          "2": 24,
-          "X": 26
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "real": {
-          "1": 39,
-          "2": 34,
-          "X": 27
+          "1": 0,
+          "2": 0,
+          "X": 0
         }
       },
-      "recommended": "1X"
+      "recommended": null
     },
     {
       "num": 14,
-      "home": "KILMARNOCK",
-      "away": "RANGERS",
+      "home": "R.OVIEDO",
+      "away": "CASTELLÓN",
       "homeRank": "",
       "awayRank": "",
-      "schedule": "SÁBADO, 18:45",
-      "comment": "Choque entre colista y líder de la Premier escocesa. Sin embargo, el Kilmarnock iguala a puntos con los dos clubes precedentes y está a sólo tres del sexto puesto. Mucha igualdad que también se ve por arriba, pues Rangers es líder con solamente dos puntos de margen sobre el Celtic. Y lo es por firmar siete victorias seguidas y una sola derrota en todo el campeonato. Eso sí, ya sabe lo que es tropezar ante modestos, rivales directos del Kilmarnock, como Hibernian (1-2) y el Dunde (2-2). Dos sorpresas que, precisamente, minimizan la capacidad de sorpesa de un equipo que arrancó mal el curso, especialmente en casa, donde ha sumado cuatro de los últimos seis compromisos.",
+      "schedule": "DOMINGO, 18:30",
+      "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 3,
-          "2": 92,
-          "X": 5
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "lae": {
-          "1": 13,
-          "2": 75,
-          "X": 12
+          "1": 0,
+          "2": 0,
+          "X": 0
         },
         "real": {
-          "1": 11,
-          "2": 72,
-          "X": 17
+          "1": 0,
+          "2": 0,
+          "X": 0
         }
       },
-      "recommended": "2"
+      "recommended": null
     },
     {
       "num": 15,
-      "home": "CRYSTAL PALACE",
-      "away": "ARSENAL",
-      "homeRank": "0º",
-      "awayRank": "0º",
-      "schedule": "DOMINGO, 20:00",
-      "comment": "Dos clubes que juegan en Europa y que se ven las caras con el contraste de la tabla de Premier. Mientras el Palace sigue vivo en Europa League, ocupa plaza de descenso en la tabla, mientras el Arsenal defiende liderato con buenos números defensivos. En los locales, gran parte del problema son los goles encajados. Han perdido cinco de las siete apariciones ligueras en casa, recibiendo tres o más goles en cuatro de ellas. El once de Arteta, en cambio, sigue tirando de consistencia para subrayar su candidatura al título. De visitante solamente ha perdido una vez, ganando la mitad de sus salidas (4) con portería a cero y solamente en dos se vieron más de dos goles. El último antecedente aquí es de mayo, con triunfo gunner por 1-2.",
+      "home": "ESPANYOL",
+      "away": "BARCELONA",
+      "homeRank": "",
+      "awayRank": "",
+      "schedule": "SÁBADO, 21:00",
+      "comment": "",
       "percentages": {
-        "quinielista": {
-          "1": 34,
-          "2": 11,
-          "X": 54
-        },
-        "lae": {
-          "1": 24,
-          "2": 15,
-          "X": 56
-        },
+        "quinielista": null,
+        "lae": null,
         "real": {
-          "1": 43,
-          "2": 15,
-          "X": 36
+          "1": 0,
+          "2": 0,
+          "X": 0
         }
       },
-      "recommended": "1-2"
+      "recommended": "1-1"
     }
   ],
   "standings": {
