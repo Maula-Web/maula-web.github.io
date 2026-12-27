@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T13:40:36.016Z",
+  "updatedAt": "2026-12-27T18:58:18.180Z",
   "available": true,
   "matchCountWithTarget": 15,
   "isMidweek": false,
@@ -18,8 +18,8 @@
       "percentages": {
         "quinielista": {
           "1": 8,
-          "2": 74,
-          "X": 18
+          "2": 75,
+          "X": 17
         },
         "lae": {
           "1": 0,
@@ -44,8 +44,8 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 33,
-          "2": 38,
+          "1": 32,
+          "2": 39,
           "X": 29
         },
         "lae": {
@@ -71,9 +71,9 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 73,
-          "2": 10,
-          "X": 17
+          "1": 77,
+          "2": 8,
+          "X": 15
         },
         "lae": {
           "1": 0,
@@ -98,9 +98,9 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 51,
-          "2": 21,
-          "X": 28
+          "1": 53,
+          "2": 19,
+          "X": 27
         },
         "lae": {
           "1": 0,
@@ -152,9 +152,9 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 38,
-          "2": 28,
-          "X": 34
+          "1": 37,
+          "2": 26,
+          "X": 37
         },
         "lae": {
           "1": 0,
@@ -180,8 +180,8 @@
       "percentages": {
         "quinielista": {
           "1": 22,
-          "2": 48,
-          "X": 29
+          "2": 51,
+          "X": 27
         },
         "lae": {
           "1": 0,
@@ -206,9 +206,9 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 50,
-          "2": 18,
-          "X": 32
+          "1": 46,
+          "2": 20,
+          "X": 34
         },
         "lae": {
           "1": 0,
@@ -233,9 +233,9 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 83,
+          "1": 82,
           "2": 4,
-          "X": 13
+          "X": 14
         },
         "lae": {
           "1": 0,
@@ -260,9 +260,9 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 67,
+          "1": 64,
           "2": 10,
-          "X": 23
+          "X": 26
         },
         "lae": {
           "1": 0,
@@ -287,9 +287,9 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 48,
+          "1": 47,
           "2": 25,
-          "X": 27
+          "X": 28
         },
         "lae": {
           "1": 0,
@@ -314,8 +314,8 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 33,
-          "2": 35,
+          "1": 31,
+          "2": 37,
           "X": 32
         },
         "lae": {
@@ -341,9 +341,9 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 52,
+          "1": 51,
           "2": 15,
-          "X": 32
+          "X": 33
         },
         "lae": {
           "1": 0,
@@ -368,8 +368,8 @@
       "comment": "",
       "percentages": {
         "quinielista": {
-          "1": 9,
-          "2": 73,
+          "1": 12,
+          "2": 71,
           "X": 18
         },
         "lae": {
