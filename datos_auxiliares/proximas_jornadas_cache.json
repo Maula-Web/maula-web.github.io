@@ -97,5 +97,104 @@
         "result": ""
       }
     ]
+  },
+  {
+    "number": 35,
+    "dateStr": "10/01/2027",
+    "season": "2026-2027",
+    "isSunday": true,
+    "source": "Eduardo Losilla Oficial",
+    "matches": [
+      {
+        "position": 1,
+        "home": "Atlético de Madrid",
+        "away": "Racing",
+        "result": ""
+      },
+      {
+        "position": 2,
+        "home": "Deportivo",
+        "away": "Rayo Vallecano",
+        "result": ""
+      },
+      {
+        "position": 3,
+        "home": "Valencia",
+        "away": "Málaga",
+        "result": ""
+      },
+      {
+        "position": 4,
+        "home": "Real Madrid",
+        "away": "Levante",
+        "result": ""
+      },
+      {
+        "position": 5,
+        "home": "Alavés",
+        "away": "Real Sociedad",
+        "result": ""
+      },
+      {
+        "position": 6,
+        "home": "RCD Espanyol",
+        "away": "Betis",
+        "result": ""
+      },
+      {
+        "position": 7,
+        "home": "Athletic Club",
+        "away": "Villarreal",
+        "result": ""
+      },
+      {
+        "position": 8,
+        "home": "Celta B",
+        "away": "Granada",
+        "result": ""
+      },
+      {
+        "position": 9,
+        "home": "Ceuta",
+        "away": "Girona",
+        "result": ""
+      },
+      {
+        "position": 10,
+        "home": "Leganés",
+        "away": "Eibar",
+        "result": ""
+      },
+      {
+        "position": 11,
+        "home": "Athletic Club (f)",
+        "away": "Deportivo (f)",
+        "result": ""
+      },
+      {
+        "position": 12,
+        "home": "Granada (f)",
+        "away": "Tenerife (f)",
+        "result": ""
+      },
+      {
+        "position": 13,
+        "home": "Madrid CFF (f)",
+        "away": "Real Sociedad (f)",
+        "result": ""
+      },
+      {
+        "position": 14,
+        "home": "Sevilla (f)",
+        "away": "Valencia (f)",
+        "result": ""
+      },
+      {
+        "position": 15,
+        "home": "Osasuna",
+        "away": "Barcelona",
+        "result": ""
+      }
+    ]
   }
 ]
