@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T21:22:09.760Z",
+  "updatedAt": "2026-12-30T09:35:56.573Z",
   "available": true,
   "matchCountWithTarget": 15,
   "isMidweek": false,
@@ -18,18 +18,18 @@
       "percentages": {
         "quinielista": {
           "1": 8,
-          "2": 77,
-          "X": 15
+          "2": 76,
+          "X": 16
         },
         "lae": {
-          "1": 16,
-          "2": 67,
-          "X": 17
+          "1": 12,
+          "2": 72,
+          "X": 16
         },
         "real": {
           "1": 21,
-          "2": 54,
-          "X": 25
+          "2": 55,
+          "X": 24
         }
       },
       "recommended": "2"
@@ -44,13 +44,13 @@
       "comment": "Un derbi para salir del descenso y estrechar la distancia. Así recibe el Levante al Valencia en el Ciutat, con trece puntos y dos avisos seguidos sobre lo que cuesta cerrar un partido. Los de Luís Castro dejaron escapar un 3-0 ante el Alavés pese al triplete de Ratkov y se quedaron sin nada en Getafe (1-0) por un gol de Enes Ünal en el minuto 90. Los ´ches´ rescataron un 2-2 en el Metropolitano antes de caer ante el Espanyol (0-2). El tropiezo en Mestalla puso fin a una racha de seis partidos sin perder. El equipo de Javier Aguirre sigue sin ganar en su campo, pero nadie le ha batido como visitante. Los ´granotas´ tienen la ocasión de acabar con ese registro y avivar la lucha por la salvación.",
       "percentages": {
         "quinielista": {
-          "1": 27,
-          "2": 40,
+          "1": 28,
+          "2": 39,
           "X": 33
         },
         "lae": {
-          "1": 28,
-          "2": 38,
+          "1": 27,
+          "2": 39,
           "X": 34
         },
         "real": {
@@ -72,13 +72,13 @@
       "percentages": {
         "quinielista": {
           "1": 80,
-          "2": 4,
-          "X": 16
+          "2": 5,
+          "X": 15
         },
         "lae": {
-          "1": 71,
-          "2": 11,
-          "X": 18
+          "1": 74,
+          "2": 9,
+          "X": 17
         },
         "real": {
           "1": 58,
@@ -98,18 +98,18 @@
       "comment": "A Mikautadze le bastaron pocos minutos para firmar un doblete en Pamplona. Carlos Romero completó el 1-3 que dejó al Villarreal a dos puntos del Sevilla antes de recibirlo en la Cerámica. Los groguets llevan pleno en sus últimos cuatro compromisos ligueros, pese al golpe de Antequera, donde quedaron fuera de la Copa por penaltis tras empatar con un tanto de Gerard Moreno (1-1). Los de Luis García Plaza sí pasaron la tanda en Cartagena y suman seis jornadas sin perder. El 4-0 frente al Racing y el 6-1 al Málaga explican su pegada, aunque entre medias se quedaron en blanco en Elche (0-0). A los nervionenses les basta sumar para mantener la ventaja en la pelea por ir a Europa, que perderán si gana el Submarino.",
       "percentages": {
         "quinielista": {
-          "1": 56,
-          "2": 20,
-          "X": 24
-        },
-        "lae": {
           "1": 55,
           "2": 20,
           "X": 25
         },
+        "lae": {
+          "1": 56,
+          "2": 19,
+          "X": 25
+        },
         "real": {
-          "1": 50,
-          "2": 25,
+          "1": 49,
+          "2": 26,
           "X": 25
         }
       },
@@ -130,9 +130,9 @@
           "X": 2
         },
         "lae": {
-          "1": 84,
-          "2": 7,
-          "X": 9
+          "1": 88,
+          "2": 5,
+          "X": 7
         },
         "real": {
           "1": 87,
@@ -153,8 +153,8 @@
       "percentages": {
         "quinielista": {
           "1": 37,
-          "2": 31,
-          "X": 32
+          "2": 30,
+          "X": 33
         },
         "lae": {
           "1": 38,
@@ -184,13 +184,13 @@
           "X": 26
         },
         "lae": {
-          "1": 22,
+          "1": 21,
           "2": 52,
-          "X": 26
+          "X": 27
         },
         "real": {
-          "1": 23,
-          "2": 54,
+          "1": 22,
+          "2": 55,
           "X": 23
         }
       },
@@ -206,14 +206,14 @@
       "comment": "El Abanca Balaídos acoge un derbi gallego de enorme atractivo, con un Celta apurado que, sin embargo, cuenta con argumentos para levantar cabeza. Los celestes son los primeros de la zona de permanencia, aunque con un único punto de margen sobre el descenso. El equipo de Claudio Giráldez despidió 2026 en plena sequía: no gana en Liga desde el 18 de octubre (2-1 al Alavés) y solo ha recogido un punto de los últimos quince, con cuatro derrotas y un empate. Enfrente estará el Deportivo, decimotercero y con cinco puntos más, que no quiere confiarse. El equipo de Antonio Hidalgo se fue al parón con una derrota en casa ante el Real Madrid (0-3), pero en su última salida a domicilio se impuso al Racing (1-2), una de las dos únicas victorias que suma lejos de Riazor. En las otras seis visitas cosechó tres empates y tres derrotas.",
       "percentages": {
         "quinielista": {
-          "1": 50,
-          "2": 17,
-          "X": 33
+          "1": 49,
+          "2": 19,
+          "X": 32
         },
         "lae": {
           "1": 44,
-          "2": 23,
-          "X": 33
+          "2": 22,
+          "X": 34
         },
         "real": {
           "1": 50,
@@ -233,14 +233,14 @@
       "comment": "Recuperar las mejores sensaciones es el objetivo del Betis, cuarto clasificado, que en las cinco últimas jornadas solo ha ganado una vez: el recordado 5-6 en el Metropolitano frente al Atlético. Los verdiblancos pretenden asentarse en la zona Champions en este 2027. En su estadio presentan un saldo de cinco triunfos, un empate y dos derrotas. Enfrente tendrá al Alavés, noveno, que se fue al parón navideño convertido en un rival incómodo: encadena seis jornadas sin perder, con tres victorias y tres empates. Fuera de Mendizorroza, el equipo de Quique Sánchez Flores suma un triunfo, cuatro empates y tres derrotas.",
       "percentages": {
         "quinielista": {
-          "1": 85,
+          "1": 84,
           "2": 4,
-          "X": 11
+          "X": 12
         },
         "lae": {
-          "1": 76,
-          "2": 10,
-          "X": 14
+          "1": 79,
+          "2": 8,
+          "X": 13
         },
         "real": {
           "1": 56,
@@ -261,12 +261,12 @@
       "percentages": {
         "quinielista": {
           "1": 70,
-          "2": 8,
-          "X": 22
+          "2": 9,
+          "X": 21
         },
         "lae": {
-          "1": 69,
-          "2": 11,
+          "1": 71,
+          "2": 9,
           "X": 20
         },
         "real": {
@@ -287,13 +287,13 @@
       "comment": "Duelo de clubes que se consolidan en la parte alta de la tabla, especialmente el Burgos, consolidado en zona de playoff con un gran rendimiento de local. El Valladolid, mientras, arranca el nuevo año a cuatro puntos del sexto y con tres victorias en las últimas cuatro apariciones en casa pone a prueba un rival que, a domicilio, baja prestaciones: cinco derrotas en ocho salidas, incluidas las tres últimas. Aquí, sin los sancionados Lizancos, Galdames y Vencedor. El cuadro pucelano, por su parte, firma cinco victorias en las últimas ocho jornadas que le han permitido poner once puntos de distancia sobre el descenso.",
       "percentages": {
         "quinielista": {
-          "1": 54,
+          "1": 53,
           "2": 20,
-          "X": 26
+          "X": 27
         },
         "lae": {
-          "1": 44,
-          "2": 25,
+          "1": 45,
+          "2": 24,
           "X": 31
         },
         "real": {
@@ -314,14 +314,14 @@
       "comment": "Choque andaluz entre dos aspirantes al ascenso que quiere revertir la dinámica con la terminaron el año. El Granada, con dos puntos de doce, cedió puntos en sus dos últimos partidos en casa, cuando había ganado los cuatro anteriores. Una fortaleza que deberá recuperar si quiere mantenerse en puestos de playoff. El Almería será un buen examen. Llega segundo, en ascenso directo y seis puntos de margen sobre el tercero. Antes del parón navideño sumó un punto de los nueve últimos, con derrota en su última salida en feudo del Castellón, rival directo por el liderato que ahora tiene a siete puntos. La visita al sexto, otra prueba de nivel para medir recursos propios.",
       "percentages": {
         "quinielista": {
-          "1": 30,
-          "2": 38,
+          "1": 29,
+          "2": 39,
           "X": 32
         },
         "lae": {
-          "1": 31,
+          "1": 30,
           "2": 37,
-          "X": 32
+          "X": 33
         },
         "real": {
           "1": 37,
@@ -346,8 +346,8 @@
           "X": 32
         },
         "lae": {
-          "1": 56,
-          "2": 14,
+          "1": 57,
+          "2": 13,
           "X": 30
         },
         "real": {
@@ -373,8 +373,8 @@
           "X": 23
         },
         "lae": {
-          "1": 22,
-          "2": 57,
+          "1": 20,
+          "2": 59,
           "X": 21
         },
         "real": {
@@ -395,19 +395,19 @@
       "comment": "Un derbi catalán que se presenta apasionante. El Espanyol de Sarabia es un bloque que sabe competir y el once de Flick es poco más que una apisonadora. Los pericos acumulan siete jornadas sin perder, seis desde que el nuevo técnico se sentó en el banquillo. Curiosamente, cinco sin encajar gol, un rendimiento defensivo casi inédito en los últimos cursos del equipo. Esta vez recibe al líder y mejor visitante de la liga. Pleno de triunfos, con ocho en ocho salidas, concediendo gol en cinco de ellas y anotando tres o más goles en siete. Un conjunto con enormes recursos ofensivos que tiene las dudas de Lamine y Joan García.",
       "percentages": {
         "quinielista": {
-          "1": 35,
+          "1": 34,
           "2": 12,
           "X": 52
         },
         "lae": {
-          "1": 27,
+          "1": 26,
           "2": 15,
-          "X": 53
+          "X": 55
         },
         "real": {
-          "1": 50,
+          "1": 51,
           "2": 12,
-          "X": 35
+          "X": 34
         }
       },
       "recommended": "1-2"
